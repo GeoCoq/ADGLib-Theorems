@@ -20,9 +20,16 @@ For each theorem, `adglib/theorems_larus_geo` contains two files:
 See [adglib/README.md](adglib/README.md) for the lemmas and their models, and
 [adglib/larus_geo/README.md](adglib/larus_geo/README.md) for the translation of the proofs.
 
+## Authors
+
+This work was done by Predrag Janičić (University of Belgrade) and Julien Narboux (IRIF, Université Paris Cité). It is
+described in the article:
+
+> Predrag Janičić and Julien Narboux. *Building Verified Geometry Knowledge: From Tarski's Axioms to IMO Problems*.
+
 ## Installation
 
-The library needs Rocq 9.1 or later, version 9.1 or later of its standard library, and the package `coq-geocoq-main`
+The library needs Rocq 9.0 or later, version 9.1 or later of its standard library, and the package `coq-geocoq-main`
 of GeoCoq (development version). With [opam](https://opam.ocaml.org), which also installs GeoCoq:
 
 ```

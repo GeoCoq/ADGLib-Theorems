@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        rocq: ['9.1', '9.2', '9.3']
+        rocq: ['9.0', '9.1', '9.2', '9.3']
     steps:
       - uses: actions/checkout@v7
       - uses: coq-community/docker-coq-action@v1
@@ -37,9 +37,9 @@ jobs:
             startGroup "Install GeoCoq and the other dependencies"
               sudo apt-get update -y -q
               opam update -y
-              # The image of Rocq 9.1 pins version 9.0 of the standard library,
-              # with which GeoCoq does not compile.
-              opam pin remove -n -y rocq-stdlib
+              # The images pin versions of dune and of the standard library that
+              # can be older than those that GeoCoq needs (3.23 and 9.1).
+              opam pin remove -n -y dune rocq-stdlib
               opam pin add -n -y -k path $PACKAGE $WORKDIR
               opam install --confirm-level=unsafe-yes -j "$(nproc)" $PACKAGE --deps-only
             endGroup

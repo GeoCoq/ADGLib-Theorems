@@ -16,8 +16,8 @@ by Rocq."""
 
 build:   ["dune" "build" "-p" name "-j" jobs]
 depends: [
-  "dune"              { >= "3.21"  }
-  "rocq-core"         { >= "9.1"   }
+  "dune"              { >= "3.23"  }
+  "rocq-core"         { >= "9.0"   }
   "rocq-stdlib"       { >= "9.1"   }
   "coq-geocoq-coinc"  { >= "2.7~"  }
   "coq-geocoq-axioms" { >= "2.7~"  }
