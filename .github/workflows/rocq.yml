@@ -1,0 +1,57 @@
+# Installs the opam package, with GeoCoq (branch master), for several versions
+# of Rocq. The compilation of all the theorems takes about two hours of CPU.
+
+name: Rocq
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'LICENSE']
+  pull_request:
+    paths-ignore: ['**.md', 'LICENSE']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Rocq ${{ matrix.rocq }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        rocq: ['9.0', '9.1', '9.2', '9.3']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: coq-community/docker-coq-action@v1
+        with:
+          opam_file: coq-adglib-theorems.opam
+          custom_image: rocq/rocq-prover:${{ matrix.rocq }}
+          install: |
+            startGroup "Install GeoCoq and the other dependencies"
+              sudo apt-get update -y -q
+              opam update -y
+              opam pin add -n -y -k path $PACKAGE $WORKDIR
+              opam install --confirm-level=unsafe-yes -j "$(nproc)" $PACKAGE --deps-only
+            endGroup
+          script: |
+            startGroup "Build and install the theorems"
+              opam install -y -j "$(nproc)" $PACKAGE
+            endGroup
+          after_script: |
+            startGroup "Use the installed library"
+              cd "$(mktemp -d)"
+              cat > test.v <<'EOF'
+              From ADGlib.theorems_larus_geo Require Import T_gclc_thm_orthocenter.
+              Check gclc_thm_orthocenter.
+              Print Assumptions gclc_thm_orthocenter.
+              EOF
+              rocq compile test.v | tee test.out
+              grep -q 'Closed under the global context' test.out
+            endGroup

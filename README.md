@@ -1,5 +1,7 @@
 # ADGLib-Theorems
 
+[![Rocq](https://github.com/GeoCoq/ADGLib-Theorems/actions/workflows/rocq.yml/badge.svg)](https://github.com/GeoCoq/ADGLib-Theorems/actions/workflows/rocq.yml)
+
 Theorems of plane geometry proved automatically and checked by [Rocq](https://rocq-prover.org), from Tarski's axioms.
 
 - **The lemmas of ADGlib**, the TPTP library of the [ADG Foundation](https://github.com/ADG-Foundation/ADG-Lib), are
