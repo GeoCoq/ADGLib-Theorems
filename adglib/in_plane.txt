@@ -1,0 +1,96 @@
+# Axioms on points of the neutral classes and of ADGlib_euclidean (any dimension) whose proof in the
+# model of points of their geometry (ADGlib_point_model.v) is not done yet: the tactic of the model of
+# the Euclidean plane uses lemmas in coordinates, and the generic automation (point_auto) fails.
+# They are proved in the model of the Euclidean plane, in the classes <class>_in_plane.
+# Generated on 2026-12-14 from the failures of tptp2rocq.py --proofs --dev; remove a name once its
+# proof in the model of points is written in ADGlib_<class>_GeoCoq.v.
+
+# ADGlib_neutral
+os_transfer
+nos_of_bet
+nbet_of_tangent
+perp_touch_chord
+orthocenter_perp_2
+cyc_perm_1
+cyc_perm_2
+diff_of_tangent
+ncoll_of_feet_circle
+diff_of_mids
+congruent_of_mid_halves
+congruent_of_perp_center
+quad_of_pgram
+cyc_swap
+cyc_trans
+bet4_elim_2
+bet4_elim_3
+
+# ADGlib_neutral_2D
+ss_of_iso_apex
+sor_trans
+sor_of_bet_1
+sor_along_line
+sor_of_opposite_side
+simd_perm_2
+sor_perm_1
+sor_perm_3
+sor_perm_4
+diff_of_chords
+ss_intro
+ss_elim
+os_intro
+os_elim
+simd_intro
+simr_intro
+
+# ADGlib_euclidean
+cyc_of_radical_axis
+cyc_of_secants
+
+# ADGlib_unused_neutral
+nos_of_bets
+ss_of_bet
+os_of_pgram_1
+os_of_pgram_2
+ss_of_pgram
+cgt_of_ssa_right
+cgt_of_sas_right
+pgram_perm_1
+pgram_perm_2
+ncoll_of_pgram_sides
+diff_of_mid
+diff_of_para_off_line
+diff_of_para_through
+diff_of_two_lines
+diff_of_two_sides
+congruent_of_symmetric_pairs
+midline_para_2
+pgram_of_congruent_para
+midline_para_3
+circ_transfer
+circ_unique
+
+# ADGlib_unused_neutral_2D
+bet_of_crossing
+sor_of_bet_2
+sor_vertical
+cgd_perm
+cgr_perm
+sor_perm_2
+simd_perm_1
+simr_perm_1
+simr_perm_2
+simr_perm_3
+ncoll_of_arc_midpoint
+radical_center
+
+# ADGlib_unused_euclidean
+cgt_of_pgram
+midline_converse
+mid_of_reflection
+mid_of_pgram_diags
+sq_congruent_2
+sq_congruent_3
+sq_congruent_4
+sq_perp_2
+sq_perp_3
+sq_perp_4

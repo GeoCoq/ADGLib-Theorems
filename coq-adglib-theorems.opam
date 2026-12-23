@@ -1,0 +1,45 @@
+opam-version: "2.0"
+maintainer:   "Julien Narboux <narboux@irif.fr>"
+version:      "dev"
+
+homepage:     "https://github.com/GeoCoq/ADGLib-Theorems"
+dev-repo:     "git+https://github.com/GeoCoq/ADGLib-Theorems.git"
+bug-reports:  "https://github.com/GeoCoq/ADGLib-Theorems/issues"
+license:      "GPL-3.0-or-later"
+
+synopsis:     "Theorems of plane geometry proved automatically, from Tarski's axioms"
+description: """
+The lemmas of ADGlib, the TPTP library of the ADG Foundation, proved in Rocq
+from Tarski's axioms with GeoCoq, and 660 theorems of plane geometry proved
+from these lemmas by the automated prover Larus/geo, whose proofs are checked
+by Rocq."""
+
+build:   ["dune" "build" "-p" name "-j" jobs]
+depends: [
+  "dune"              { >= "3.21"  }
+  "rocq-core"         { >= "9.0"   }
+  "rocq-stdlib"
+  "coq-geocoq-coinc"  { >= "2.7~"  }
+  "coq-geocoq-axioms" { >= "2.7~"  }
+  "coq-geocoq-main"   { >= "2.7~"  }
+]
+
+# Until a release of GeoCoq contains the files that this library uses.
+pin-depends: [
+  ["coq-geocoq-coinc.dev" "git+https://github.com/GeoCoq/GeoCoq.git#master"]
+  ["coq-geocoq-axioms.dev" "git+https://github.com/GeoCoq/GeoCoq.git#master"]
+  ["coq-geocoq-main.dev" "git+https://github.com/GeoCoq/GeoCoq.git#master"]
+]
+
+tags: [
+  "category:Mathematics/Geometry/General"
+  "keyword:geometry"
+  "keyword:Euclidean geometry"
+  "keyword:Tarski"
+  "keyword:automated deduction in geometry"
+  "keyword:TPTP"
+  "keyword:automation"
+]
+authors: [
+  "Julien Narboux <narboux@irif.fr>"
+]

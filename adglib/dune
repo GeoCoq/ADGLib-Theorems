@@ -1,0 +1,8 @@
+(rocq.theory
+ (name ADGlib)
+ (package coq-adglib-theorems)
+ (synopsis "The lemmas of ADGlib and theorems of plane geometry, proved from Tarski's axioms.")
+ (flags -w -notation-overridden -w -ambiguous-paths)
+ (theories Stdlib GeoCoq.Coinc GeoCoq.Axioms GeoCoq.Main))
+
+(include_subdirs qualified)

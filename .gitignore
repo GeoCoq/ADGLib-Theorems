@@ -1,0 +1,13 @@
+_build/
+*.install
+*.vo
+*.vok
+*.vos
+*.glob
+.*.aux
+.lia.cache
+.nia.cache
+.nra.cache
+__pycache__/
+.DS_Store
+.vscode/

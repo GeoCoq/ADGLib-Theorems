@@ -1,0 +1,2 @@
+; The runs of Larus/geo and the proofs it generates are not part of the library.
+(dirs :standard \ work bin)
