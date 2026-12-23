@@ -29,9 +29,14 @@ Theorem worlds_hardest_easy_geometry_problem1_with_construction :
   fullAngle A B B O =A= deg_120 ->
   fullAngle A O A C =A= deg_10 ->
   fullAngle B O B C =A= deg_160 ->
+  not_equal A B ->
+  not_equal A O ->
+  not_equal B O ->
+  not_equal A C ->
+  not_equal B C ->
   fullAngle A C B C =A= deg_20.
 Proof using All.
-intros A B O C Hyp0 Hyp1 Hyp2 Hyp3.
+intros A B O C Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8.
 assert (s1 : fullAngle A C B C =A= fullAngleLines (direction A C) (direction B C))
   by exact (fang_intro A C B C).
 assert (s2 : fullAngleLines (direction A C) (direction B C) =A= inverse (fullAngleLines (direction B C) (direction A C)))

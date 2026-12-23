@@ -52,9 +52,11 @@ Theorem imo_sl_2007_g2 :
   not_equal M T ->
   not_equal M N1 ->
   not_equal M T1 ->
+  not_equal T U ->
+  not_equal T1 U1 ->
   fullAngle B T T U =A= fullAngle B T1 T1 U1.
 Proof using All.
-intros A C B X T X1 T1 M U U1 N N1 Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 Hyp24 Hyp25 Hyp26.
+intros A C B X T X1 T1 M U U1 N N1 Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 Hyp24 Hyp25 Hyp26 Hyp27 Hyp28.
 assert (s1 : fullAngle B T T U =A= fullAngleLines (direction B T) (direction T U))
   by exact (fang_intro B T T U).
 assert (s2 : collinear B B X)

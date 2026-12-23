@@ -79,9 +79,10 @@ Theorem ninepoints_2 :
   C <> F2 ->
   C <> F3 ->
   N <> F1 ->
+  B <> F2 ->
   concyclic N F1 F2 F3.
 Proof.
-intros F3 A B F2 C F1 N Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18.
+intros F3 A B F2 C F1 N Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -115,6 +116,7 @@ cut (forall (F3 A B F2 C F1 N : Point),
   not_equal C F2 ->
   not_equal C F3 ->
   not_equal N F1 ->
+  not_equal B F2 ->
   adg_concyclic N F1 F2 F3).
 { intro hm0.
   pose proof (hm0 (pt F3) (pt A) (pt B) (pt F2) (pt C) (pt F1) (pt N)
@@ -136,9 +138,10 @@ cut (forall (F3 A B F2 C F1 N : Point),
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C F1) Hyp15)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C F2) Hyp16)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C F3) Hyp17)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og N F1) Hyp18)) as hm.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og N F1) Hyp18)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B F2) Hyp19)) as hm.
   exact (proj1 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og Definitions.concyclic N F1 F2 F3) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 F3 A B F2 C F1 N.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 F3 A B F2 C F1 N.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_ninepoints_2.ninepoints_2 adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

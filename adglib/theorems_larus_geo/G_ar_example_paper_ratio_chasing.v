@@ -4,7 +4,7 @@
     (TPTP-ADGlib).  Each step is a step of Larus/geo: an axiom of ADGlib
     (a field of the classes of ADGlib split by geometry) applied to terms and to earlier facts, or an
     equality step (symmetry, transitivity, substitution: the morphisms of
-    [ADGlib_equality]).  84 steps. *)
+    [ADGlib_equality]).  83 steps. *)
 
 From ADGlib Require Import ADGlib_signature.
 From ADGlib Require Import ADGlib_neutral ADGlib_neutral_2D ADGlib_euclidean ADGlib_euclidean_2D.
@@ -38,9 +38,11 @@ Theorem ar_example_paper_ratio_chasing :
   not_equal B F ->
   not_equal C F ->
   not_equal D F ->
+  not_equal A B ->
+  not_equal C E ->
   congruent A B C F.
 Proof using All.
-intros F A C E B D Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12.
+intros F A C E B D Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14.
 assert (s1 : length A D =N= length D A)
   by exact (len_perm A D).
 assert (s2 : length D A =N= length D C)
@@ -191,25 +193,23 @@ assert (s74 : ratio (length E B) (length E D) =N= ratio (length A B) (length A D
   by exact (bisector_ratio A B E D s71 s73 Hyp5 Hyp8 Hyp9 s35).
 assert (s75 : ratio (length F C) (length A D) =N= ratio (length A B) (length A D))
   by exact (transitivity s53 s74).
-assert (s76 : not_equal A B)
-  by exact (diff_of_ncoll_1 A B D Hyp5).
-assert (s77 : nonzero (length A B))
-  by exact (nz_intro A B s76).
-assert (s78 : ratio (length F C) (length A B) =N= ratio (length A D) (length A D))
-  by exact (ratio_swap_means F C A D A B A D s75 s52 s77).
-assert (s79 : ratio (length A D) (length A D) =N= one)
+assert (s76 : nonzero (length A B))
+  by exact (nz_intro A B Hyp13).
+assert (s77 : ratio (length F C) (length A B) =N= ratio (length A D) (length A D))
+  by exact (ratio_swap_means F C A D A B A D s75 s52 s76).
+assert (s78 : ratio (length A D) (length A D) =N= one)
   by exact (ratio_self A D).
-assert (s80 : ratio (length F C) (length A B) =N= one)
-  by exact (transitivity s78 s79).
-assert (s81 : length F C =N= length A B)
-  by exact (ratio_one F C A B s80).
-assert (s82 : length A B =N= length F C)
-  by exact (symmetry s81).
-assert (s83 : length A B =N= length C F)
-  by exact (transitivity s82 s32).
-assert (s84 : congruent A B C F)
-  by exact (len_elim A B C F s83).
-exact s84.
+assert (s79 : ratio (length F C) (length A B) =N= one)
+  by exact (transitivity s77 s78).
+assert (s80 : length F C =N= length A B)
+  by exact (ratio_one F C A B s79).
+assert (s81 : length A B =N= length F C)
+  by exact (symmetry s80).
+assert (s82 : length A B =N= length C F)
+  by exact (transitivity s81 s32).
+assert (s83 : congruent A B C F)
+  by exact (len_elim A B C F s82).
+exact s83.
 Qed.
 
 End ar_example_paper_ratio_chasing.

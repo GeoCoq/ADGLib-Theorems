@@ -110,9 +110,10 @@ assert (s33 : direction D Q =D= direction Q D)
   by exact (symmetry s32).
 assert (s34 : fullAngleLines (direction D Q) (direction A B) =A= fullAngleLines (direction Q D) (direction A B))
   by exact (fullAngleLines_morphism _ _ _ _ s33 (reflexivity _)).
-destruct (foot_elim Q D A B Hyp2 s31 Hyp6) as [s35_1 s35_2].
+assert (s35 : perpendicular Q D A B)
+  by exact (foot_elim Q D A B Hyp2 s31 Hyp6).
 assert (s36 : fullAngleLines (direction Q D) (direction A B) =A= deg_90)
-  by exact (perp_elim Q D A B s35_2).
+  by exact (perp_elim Q D A B s35).
 assert (s37 : fullAngleLines (direction D Q) (direction A B) =A= deg_90)
   by exact (transitivity s34 s36).
 assert (s38 : inverse (fullAngleLines (direction D Q) (direction A B)) =A= inverse deg_90)
@@ -177,9 +178,10 @@ assert (s67 : fullAngleLines (direction P D) (direction P A) =A= fullAngleLines 
   by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s66).
 assert (s68 : fullAngleLines (direction D P) (direction P A) =A= fullAngleLines (direction P D) (direction A C))
   by exact (transitivity s62 s67).
-destruct (foot_elim P D A C Hyp1 s59 Hyp7) as [s69_1 s69_2].
+assert (s69 : perpendicular P D A C)
+  by exact (foot_elim P D A C Hyp1 s59 Hyp7).
 assert (s70 : fullAngleLines (direction P D) (direction A C) =A= deg_90)
-  by exact (perp_elim P D A C s69_2).
+  by exact (perp_elim P D A C s69).
 assert (s71 : fullAngleLines (direction D P) (direction P A) =A= deg_90)
   by exact (transitivity s68 s70).
 assert (s72 : concyclic P D A Q)

@@ -69,9 +69,11 @@ Theorem thm_7_book_00ee_09_e071_5 :
   C <> D ->
   C <> E ->
   C <> F ->
+  C <> B ->
+  C <> A ->
   equalLineAngles C B C F C F C A.
 Proof.
-intros D A B C E F Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8.
+intros D A B C E F Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -95,6 +97,8 @@ cut (forall (D A B C E F : Point),
   not_equal C D ->
   not_equal C E ->
   not_equal C F ->
+  not_equal C B ->
+  not_equal C A ->
   fullAngle C B C F =A= fullAngle C F C A).
 { intro hm0.
   pose proof (hm0 (pt D) (pt A) (pt B) (pt C) (pt E) (pt F)
@@ -106,9 +110,11 @@ cut (forall (D A B C E F : Point),
     (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og (fun A B C => ~ collinear A B C) A B C) Hyp5)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C D) Hyp6)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C E) Hyp7)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C F) Hyp8)) as hm.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C F) Hyp8)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C B) Hyp9)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C A) Hyp10)) as hm.
   exact (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og C B C F C F C A (not_eq_sym (proj1 (proj2 (proj2 (not_col_distincts A B C Hyp5))))) Hyp8 Hyp8 (not_eq_sym (proj2 (proj2 (proj2 (not_col_distincts A B C Hyp5)))))) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 D A B C E F.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 D A B C E F.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_thm_7_Book_00EE_09_E071_5.thm_7_book_00ee_09_e071_5 adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

@@ -70,9 +70,14 @@ Theorem worlds_hardest_easy_geometry_problem1_with_construction :
   lineAngleDegrees 120 A B B O ->
   lineAngleDegrees 10 A O A C ->
   lineAngleDegrees 160 B O B C ->
+  A <> B ->
+  A <> O ->
+  B <> O ->
+  A <> C ->
+  B <> C ->
   lineAngleDegrees 20 A C B C.
 Proof.
-intros A B O C Hyp0 Hyp1 Hyp2 Hyp3.
+intros A B O C Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -96,15 +101,25 @@ cut (forall (A B O C : Point),
   fullAngle A B B O =A= deg_120 ->
   fullAngle A O A C =A= deg_10 ->
   fullAngle B O B C =A= deg_160 ->
+  not_equal A B ->
+  not_equal A O ->
+  not_equal B O ->
+  not_equal A C ->
+  not_equal B C ->
   fullAngle A C B C =A= deg_20).
 { intro hm0.
   pose proof (hm0 (pt A) (pt B) (pt O) (pt C)
     (proj2 (proj2 Hyp0))
     (proj2 (proj2 Hyp1))
     (proj2 (proj2 Hyp2))
-    (proj2 (proj2 Hyp3))) as hm.
+    (proj2 (proj2 Hyp3))
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A B) Hyp4)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A O) Hyp5)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B O) Hyp6)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A C) Hyp7)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B C) Hyp8)) as hm.
   exact (proj2 (hk 2%nat eq_refl A C B C) (conj (proj1 (proj2 Hyp2)) (conj (proj1 (proj2 Hyp3)) hm))). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 A B O C.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 A B O C.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_worlds_hardest_easy_geometry_problem1_with_construction.worlds_hardest_easy_geometry_problem1_with_construction adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

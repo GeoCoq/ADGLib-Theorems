@@ -76,9 +76,12 @@ Theorem imo_sl_2007_g2_cheated :
   M <> N ->
   M <> T ->
   N <> X ->
+  A <> B ->
+  A <> M ->
+  T <> U ->
   equalLineAngles B T T U M T C T.
 Proof.
-intros A C B X T M U N Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15.
+intros A C B X T M U N Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -109,6 +112,9 @@ cut (forall (A C B X T M U N : Point),
   not_equal M N ->
   not_equal M T ->
   not_equal N X ->
+  not_equal A B ->
+  not_equal A M ->
+  not_equal T U ->
   fullAngle B T T U =A= fullAngle M T C T).
 { intro hm0.
   pose proof (hm0 (pt A) (pt C) (pt B) (pt X) (pt T) (pt M) (pt U) (pt N)
@@ -127,9 +133,12 @@ cut (forall (A C B X T M U N : Point),
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C T) Hyp12)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og M N) Hyp13)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og M T) Hyp14)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og N X) Hyp15)) as hm.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og N X) Hyp15)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A B) Hyp16)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A M) Hyp17)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og T U) Hyp18)) as hm.
   exact (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og B T T U M T C T Hyp8 (proj1 (proj2 (proj2 Hyp2))) (proj1 (proj2 (proj2 (proj2 Hyp2)))) Hyp12) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 A C B X T M U N.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 A C B X T M U N.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_imo_sl_2007_g2_cheated.imo_sl_2007_g2_cheated adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

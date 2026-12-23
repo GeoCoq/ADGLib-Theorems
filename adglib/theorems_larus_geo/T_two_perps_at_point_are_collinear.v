@@ -64,9 +64,10 @@ Theorem two_perps_at_point_are_collinear :
   perpendicular A B A O1 ->
   A <> O ->
   A <> O1 ->
+  A <> B ->
   collinear O1 A O.
 Proof.
-intros A B O O1 Hyp0 Hyp1 Hyp2 Hyp3.
+intros A B O O1 Hyp0 Hyp1 Hyp2 Hyp3 Hyp4.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -85,15 +86,17 @@ cut (forall (A B O O1 : Point),
   adg_perpendicular A B A O1 ->
   not_equal A O ->
   not_equal A O1 ->
+  not_equal A B ->
   adg_collinear O1 A O).
 { intro hm0.
   pose proof (hm0 (pt A) (pt B) (pt O) (pt O1)
     (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og perpendicular A B A O) Hyp0)
     (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og perpendicular A B A O1) Hyp1)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A O) Hyp2)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A O1) Hyp3)) as hm.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A O1) Hyp3)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A B) Hyp4)) as hm.
   exact (proj1 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og collinear O1 A O) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 A B O O1.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 A B O O1.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_two_perps_at_point_are_collinear.two_perps_at_point_are_collinear adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

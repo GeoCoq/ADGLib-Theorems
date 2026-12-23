@@ -4,7 +4,7 @@
     (TPTP-ADGlib).  Each step is a step of Larus/geo: an axiom of ADGlib
     (a field of the classes of ADGlib split by geometry) applied to terms and to earlier facts, or an
     equality step (symmetry, transitivity, substitution: the morphisms of
-    [ADGlib_equality]).  27 steps. *)
+    [ADGlib_equality]).  25 steps. *)
 
 From ADGlib Require Import ADGlib_signature.
 From ADGlib Require Import ADGlib_neutral ADGlib_neutral_2D ADGlib_euclidean ADGlib_euclidean_2D.
@@ -28,9 +28,13 @@ Theorem incenter_excenter :
   fullAngle A C C D =A= fullAngle C D B C ->
   fullAngle A C C E =A= fullAngle C E B C ->
   not_collinear C D E ->
+  not_equal A C ->
+  not_equal C D ->
+  not_equal B C ->
+  not_equal C E ->
   perpendicular C D C E.
 Proof using All.
-intros A B C D E Hyp0 Hyp1 Hyp2.
+intros A B C D E Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6.
 assert (s1 : fullAngleLines (direction C D) (direction A C) =A= inverse (fullAngleLines (direction A C) (direction C D)))
   by exact (ang_antisym A C C D).
 assert (s2 : fullAngle A C C D =A= fullAngleLines (direction A C) (direction C D))
@@ -77,15 +81,11 @@ assert (s22 : plus (fullAngleLines (direction C D) (direction C E)) (fullAngleLi
   by exact (transitivity s21 s20).
 assert (s23 : not_parallel C D C E)
   by exact (npara_of_ncoll C D E Hyp2).
-assert (s24 : not_equal C D)
-  by exact (diff_of_ncoll_1 C D E Hyp2).
-assert (s25 : not_equal C E)
-  by exact (diff_of_ncoll_2 C D E Hyp2).
-assert (s26 : fullAngleLines (direction C D) (direction C E) =A= deg_90)
-  by exact (perp_of_double_angle C D C E s22 s23 s24 s25).
-assert (s27 : perpendicular C D C E)
-  by exact (perp_intro C D C E s26 s24 s25).
-exact s27.
+assert (s24 : fullAngleLines (direction C D) (direction C E) =A= deg_90)
+  by exact (perp_of_double_angle C D C E s22 s23 Hyp4 Hyp6).
+assert (s25 : perpendicular C D C E)
+  by exact (perp_intro C D C E s24 Hyp4 Hyp6).
+exact s25.
 Qed.
 
 End incenter_excenter.

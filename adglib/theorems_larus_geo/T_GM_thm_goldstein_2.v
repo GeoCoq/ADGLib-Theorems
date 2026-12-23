@@ -64,9 +64,12 @@ Theorem gm_thm_goldstein_2 :
   congruent M P Q N ->
   equalLineAngles P K P Q Q P Q K ->
   ~ collinear K P Q ->
+  P <> K ->
+  P <> Q ->
+  Q <> K ->
   congruent K M K N.
 Proof.
-intros M N P Q K Hyp0 Hyp1 Hyp2 Hyp3.
+intros M N P Q K Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -85,15 +88,21 @@ cut (forall (M N P Q K : Point),
   adg_congruent M P Q N ->
   fullAngle P K P Q =A= fullAngle Q P Q K ->
   not_collinear K P Q ->
+  not_equal P K ->
+  not_equal P Q ->
+  not_equal Q K ->
   adg_congruent K M K N).
 { intro hm0.
   pose proof (hm0 (pt M) (pt N) (pt P) (pt Q) (pt K)
     (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og (fun X Y Z U => between X Y Z /\ between Y Z U) M P Q N) Hyp0)
     (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og congruent M P Q N) Hyp1)
     (proj2 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og P K P Q Q P Q K (proj1 Hyp2) (proj1 (proj2 Hyp2)) (not_eq_sym (proj1 (proj2 Hyp2))) (proj1 (proj2 (proj2 (proj2 Hyp2))))) Hyp2)
-    (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og (fun A B C => ~ collinear A B C) K P Q) Hyp3)) as hm.
+    (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og (fun A B C => ~ collinear A B C) K P Q) Hyp3)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og P K) Hyp4)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og P Q) Hyp5)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og Q K) Hyp6)) as hm.
   exact (proj1 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og congruent K M K N) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 M N P Q K.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 M N P Q K.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_GM_thm_goldstein_2.gm_thm_goldstein_2 adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

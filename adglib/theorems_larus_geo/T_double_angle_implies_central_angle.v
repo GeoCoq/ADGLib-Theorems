@@ -67,9 +67,12 @@ Theorem double_angle_implies_central_angle :
   ~ collinear B C O ->
   A <> C ->
   O <> Y ->
+  B <> C ->
+  A <> O ->
+  O <> X ->
   congruent B O A O.
 Proof.
-intros Y B O C A X Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6.
+intros Y B O C A X Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -91,6 +94,9 @@ cut (forall (Y B O C A X : Point),
   not_collinear B C O ->
   not_equal A C ->
   not_equal O Y ->
+  not_equal B C ->
+  not_equal A O ->
+  not_equal O X ->
   adg_congruent B O A O).
 { intro hm0.
   pose proof (hm0 (pt Y) (pt B) (pt O) (pt C) (pt A) (pt X)
@@ -100,9 +106,12 @@ cut (forall (Y B O C A X : Point),
     (proj2 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og A O O X O X O Y (proj1 (proj2 (proj2 Hyp2))) (proj1 (proj2 (proj2 (proj2 Hyp2)))) (proj1 (proj2 (proj2 (proj2 Hyp2)))) (proj1 (proj2 (proj2 (proj2 Hyp3))))) Hyp3)
     (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og (fun A B C => ~ collinear A B C) B C O) Hyp4)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A C) Hyp5)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og O Y) Hyp6)) as hm.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og O Y) Hyp6)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B C) Hyp7)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A O) Hyp8)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og O X) Hyp9)) as hm.
   exact (proj1 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og congruent B O A O) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Y B O C A X.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Y B O C A X.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_double_angle_implies_central_angle.double_angle_implies_central_angle adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

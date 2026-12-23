@@ -67,9 +67,11 @@ Theorem ex_gao_ex160_002 :
   circumcenter H F D E ->
   ~ collinear A B C ->
   ~ collinear D E F ->
+  A <> G ->
+  H <> D ->
   parallel A G H D.
 Proof.
-intros D C B E A F G H Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6.
+intros D C B E A F G H Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -91,6 +93,8 @@ cut (forall (D C B E A F G H : Point),
   adg_circumcenter H F D E ->
   not_collinear A B C ->
   not_collinear D E F ->
+  not_equal A G ->
+  not_equal H D ->
   adg_parallel A G H D).
 { intro hm0.
   pose proof (hm0 (pt D) (pt C) (pt B) (pt E) (pt A) (pt F) (pt G) (pt H)
@@ -100,9 +104,11 @@ cut (forall (D C B E A F G H : Point),
     (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og circumcenter G A B C) Hyp3)
     (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og circumcenter H F D E) Hyp4)
     (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og (fun A B C => ~ collinear A B C) A B C) Hyp5)
-    (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og (fun A B C => ~ collinear A B C) D E F) Hyp6)) as hm.
+    (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og (fun A B C => ~ collinear A B C) D E F) Hyp6)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A G) Hyp7)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og H D) Hyp8)) as hm.
   exact (proj1 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og parallel A G H D) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 D C B E A F G H.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 D C B E A F G H.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_ex_gao_ex160_002.ex_gao_ex160_002 adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

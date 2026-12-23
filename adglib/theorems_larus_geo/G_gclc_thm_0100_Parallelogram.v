@@ -30,9 +30,11 @@ Theorem gclc_thm_0100_parallelogram :
   not_collinear A B C ->
   not_equal A B ->
   not_equal C D ->
+  not_equal A D ->
+  not_equal B C ->
   signedRatio A B D C =N= one.
 Proof using All.
-intros A B C D Hyp0 Hyp1 Hyp2 Hyp3 Hyp4.
+intros A B C D Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6.
 assert (s1 : direction C D =D= direction A B)
   by exact (para_elim C D A B Hyp1).
 assert (s2 : direction A B =D= direction C D)

@@ -74,9 +74,11 @@ Theorem thm_3_jar_jar02_new_fig208 :
   ~ collinear C G H ->
   A <> C ->
   B <> C ->
+  G <> H ->
+  E <> F ->
   parallel G H E F.
 Proof.
-intros B D C A E F G H Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13.
+intros B D C A E F G H Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -105,6 +107,8 @@ cut (forall (B D C A E F G H : Point),
   not_collinear C G H ->
   not_equal A C ->
   not_equal B C ->
+  not_equal G H ->
+  not_equal E F ->
   adg_parallel G H E F).
 { intro hm0.
   pose proof (hm0 (pt B) (pt D) (pt C) (pt A) (pt E) (pt F) (pt G) (pt H)
@@ -121,9 +125,11 @@ cut (forall (B D C A E F G H : Point),
     (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og (fun A B C => ~ collinear A B C) C E F) Hyp10)
     (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og (fun A B C => ~ collinear A B C) C G H) Hyp11)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A C) Hyp12)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B C) Hyp13)) as hm.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B C) Hyp13)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og G H) Hyp14)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og E F) Hyp15)) as hm.
   exact (proj1 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og parallel G H E F) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 B D C A E F G H.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 B D C A E F G H.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_thm_3_JAR_JAR02_new_fig208.thm_3_jar_jar02_new_fig208 adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

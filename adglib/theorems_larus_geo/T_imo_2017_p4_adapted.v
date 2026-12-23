@@ -76,9 +76,11 @@ Theorem imo_2017_p4_adapted :
   A <> J ->
   O <> R ->
   A <> R ->
+  K <> T ->
+  O1 <> T ->
   perpendicular K T O1 T.
 Proof.
-intros O1 J S T K A R O Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15.
+intros O1 J S T K A R O Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -109,6 +111,8 @@ cut (forall (O1 J S T K A R O : Point),
   not_equal A J ->
   not_equal O R ->
   not_equal A R ->
+  not_equal K T ->
+  not_equal O1 T ->
   adg_perpendicular K T O1 T).
 { intro hm0.
   pose proof (hm0 (pt O1) (pt J) (pt S) (pt T) (pt K) (pt A) (pt R) (pt O)
@@ -127,9 +131,11 @@ cut (forall (O1 J S T K A R O : Point),
     (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og (fun A B C => ~ collinear A B C) K R S) Hyp12)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A J) Hyp13)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og O R) Hyp14)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A R) Hyp15)) as hm.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A R) Hyp15)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og K T) Hyp16)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og O1 T) Hyp17)) as hm.
   exact (proj1 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og perpendicular K T O1 T) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 O1 J S T K A R O.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 O1 J S T K A R O.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_imo_2017_p4_adapted.imo_2017_p4_adapted adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

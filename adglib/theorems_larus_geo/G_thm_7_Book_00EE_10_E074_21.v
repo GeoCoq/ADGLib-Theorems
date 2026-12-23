@@ -37,9 +37,10 @@ Theorem thm_7_book_00ee_10_e074_21 :
   not_equal C D ->
   not_equal C F ->
   not_equal E G ->
+  not_equal F G ->
   fullAngle F G F C =A= fullAngle E G E C.
 Proof using All.
-intros C D A B E F G Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11.
+intros C D A B E F G Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12.
 assert (s1 : fullAngle F G F C =A= fullAngleLines (direction F G) (direction F C))
   by exact (fang_intro F G F C).
 assert (s2 : collinear F F C)

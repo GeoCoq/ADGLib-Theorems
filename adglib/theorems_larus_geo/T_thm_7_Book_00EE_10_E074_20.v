@@ -75,9 +75,11 @@ Theorem thm_7_book_00ee_10_e074_20_needed_axioms :
   E <> G ->
   F <> H ->
   F <> I ->
+  D <> G ->
+  D <> H ->
   equalLineAngles D G D H F I F D.
 Proof.
-intros B D A C G E F H I Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14.
+intros B D A C G E F H I Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -107,6 +109,8 @@ cut (forall (B D A C G E F H I : Point),
   not_equal E G ->
   not_equal F H ->
   not_equal F I ->
+  not_equal D G ->
+  not_equal D H ->
   fullAngle D G D H =A= fullAngle F I F D).
 { intro hm0.
   pose proof (hm0 (pt B) (pt D) (pt A) (pt C) (pt G) (pt E) (pt F) (pt H) (pt I)
@@ -124,9 +128,11 @@ cut (forall (B D A C G E F H I : Point),
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og E F) Hyp11)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og E G) Hyp12)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og F H) Hyp13)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og F I) Hyp14)) as hm.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og F I) Hyp14)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og D G) Hyp15)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og D H) Hyp16)) as hm.
   exact (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og D G D H F I F D (proj1 (proj2 (not_col_distincts D G H Hyp6))) (proj2 (proj2 (proj2 (not_col_distincts D G H Hyp6)))) Hyp14 (not_eq_sym Hyp10)) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 B D A C G E F H I.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 B D A C G E F H I.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_thm_7_Book_00EE_10_E074_20.thm_7_book_00ee_10_e074_20_needed_axioms adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

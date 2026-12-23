@@ -63,9 +63,10 @@ Theorem testing_on_aline0 :
   equalLineAngles A B A X A B B Y ->
   B <> Y ->
   A <> X ->
+  A <> B ->
   parallel B Y A X.
 Proof.
-intros A B X Y Hyp0 Hyp1 Hyp2.
+intros A B X Y Hyp0 Hyp1 Hyp2 Hyp3.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -83,14 +84,16 @@ cut (forall (A B X Y : Point),
   fullAngle A B A X =A= fullAngle A B B Y ->
   not_equal B Y ->
   not_equal A X ->
+  not_equal A B ->
   adg_parallel B Y A X).
 { intro hm0.
   pose proof (hm0 (pt A) (pt B) (pt X) (pt Y)
     (proj2 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og A B A X A B B Y (proj1 Hyp0) (proj1 (proj2 Hyp0)) (proj1 Hyp0) (proj1 (proj2 (proj2 (proj2 Hyp0))))) Hyp0)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B Y) Hyp1)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A X) Hyp2)) as hm.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A X) Hyp2)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A B) Hyp3)) as hm.
   exact (proj1 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og parallel B Y A X) hm). }
-clear Hyp0 Hyp1 Hyp2 A B X Y.
+clear Hyp0 Hyp1 Hyp2 Hyp3 A B X Y.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_testing_on_aline0.testing_on_aline0 adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

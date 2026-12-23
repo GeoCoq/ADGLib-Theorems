@@ -70,9 +70,11 @@ Theorem thm_6_gdd_full_41_60_58 :
   A <> E ->
   B <> F ->
   C <> E ->
-  (F <> G -> equalLineAngles F G F B C F C B).
+  F <> G ->
+  C <> B ->
+  equalLineAngles F G F B C F C B.
 Proof.
-intros D A B C E F G Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9.
+intros D A B C E F G Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -97,6 +99,8 @@ cut (forall (D A B C E F G : Point),
   not_equal A E ->
   not_equal B F ->
   not_equal C E ->
+  not_equal F G ->
+  not_equal C B ->
   fullAngle F G F B =A= fullAngle C F C B).
 { intro hm0.
   pose proof (hm0 (pt D) (pt A) (pt B) (pt C) (pt E) (pt F) (pt G)
@@ -109,9 +113,11 @@ cut (forall (D A B C E F G : Point),
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og F C) Hyp6)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A E) Hyp7)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B F) Hyp8)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C E) Hyp9)) as hm.
-  exact (fun g0_0 => (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og F G F B C F C B g0_0 (not_eq_sym Hyp8) (not_eq_sym Hyp6) (not_eq_sym (proj1 (proj2 (proj2 (not_col_distincts A B C Hyp5)))))) hm)). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 D A B C E F G.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C E) Hyp9)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og F G) Hyp10)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C B) Hyp11)) as hm.
+  exact (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og F G F B C F C B Hyp10 (not_eq_sym Hyp8) (not_eq_sym Hyp6) (not_eq_sym (proj1 (proj2 (proj2 (not_col_distincts A B C Hyp5)))))) hm). }
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 D A B C E F G.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_thm_6_GDD_FULL_41_60_58.thm_6_gdd_full_41_60_58 adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

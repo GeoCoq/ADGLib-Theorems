@@ -30,9 +30,15 @@ Theorem ar_construction_tester :
   fullAngle C D D E =A= deg_1 ->
   fullAngle D E E F =A= deg_1 ->
   fullAngle E F F G =A= deg_1 ->
+  not_equal A B ->
+  not_equal B C ->
+  not_equal C D ->
+  not_equal D E ->
+  not_equal E F ->
+  not_equal F G ->
   fullAngle A B F G =A= deg_5.
 Proof using All.
-intros A B C D E F G Hyp0 Hyp1 Hyp2 Hyp3 Hyp4.
+intros A B C D E F G Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10.
 assert (s1 : fullAngle A B F G =A= fullAngleLines (direction A B) (direction F G))
   by exact (fang_intro A B F G).
 assert (s2 : plus (fullAngleLines (direction A B) (direction E F)) (fullAngleLines (direction E F) (direction F G)) =A= fullAngleLines (direction A B) (direction F G))

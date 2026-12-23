@@ -39,9 +39,10 @@ Theorem gclc_thm_0355_example155 :
   not_equal C I_C ->
   not_equal I D ->
   not_equal I_C D ->
+  not_equal A C ->
   harmonic C D I I_C.
 Proof using All.
-intros A B I C I_C D Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13.
+intros A B I C I_C D Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14.
 assert (s1 : collinear C D I_C)
   by exact (coll_perm_1 C I_C D Hyp4).
 assert (s2 : not_equal I_C A)

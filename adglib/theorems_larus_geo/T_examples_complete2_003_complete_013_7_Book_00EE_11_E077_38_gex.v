@@ -69,9 +69,13 @@ Theorem examples_complete2_003_complete_013_7_book_00ee_11_e077_38_gex :
   A <> F ->
   B <> D ->
   B <> F ->
+  B <> C ->
+  B <> E ->
+  A <> B ->
+  A <> C ->
   equalLineAngles A B A F A F A C.
 Proof.
-intros A D B C F E Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8.
+intros A D B C F E Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -95,6 +99,10 @@ cut (forall (A D B C F E : Point),
   not_equal A F ->
   not_equal B D ->
   not_equal B F ->
+  not_equal B C ->
+  not_equal B E ->
+  not_equal A B ->
+  not_equal A C ->
   fullAngle A B A F =A= fullAngle A F A C).
 { intro hm0.
   pose proof (hm0 (pt A) (pt D) (pt B) (pt C) (pt F) (pt E)
@@ -106,9 +114,13 @@ cut (forall (A D B C F E : Point),
     (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og (fun A B C => ~ collinear A B C) A B C) Hyp5)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A F) Hyp6)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B D) Hyp7)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B F) Hyp8)) as hm.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B F) Hyp8)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B C) Hyp9)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B E) Hyp10)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A B) Hyp11)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A C) Hyp12)) as hm.
   exact (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og A B A F A F A C (proj1 (proj2 (not_col_distincts A B C Hyp5))) Hyp6 Hyp6 (proj2 (proj2 (proj2 (not_col_distincts A B C Hyp5))))) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 A D B C F E.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 A D B C F E.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_examples_complete2_003_complete_013_7_Book_00EE_11_E077_38_gex.examples_complete2_003_complete_013_7_book_00ee_11_e077_38_gex adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

@@ -83,9 +83,11 @@ Theorem examples_complete2_004_complete_006_other_auxiliary_e092_5_gex :
   C <> H ->
   D <> H ->
   G <> H ->
+  A <> D ->
+  E <> G ->
   parallel A B E G.
 Proof.
-intros F A E G B H C D Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22.
+intros F A E G B H C D Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 Hyp24.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -123,6 +125,8 @@ cut (forall (F A E G B H C D : Point),
   not_equal C H ->
   not_equal D H ->
   not_equal G H ->
+  not_equal A D ->
+  not_equal E G ->
   adg_parallel A B E G).
 { intro hm0.
   pose proof (hm0 (pt F) (pt A) (pt E) (pt G) (pt B) (pt H) (pt C) (pt D)
@@ -148,9 +152,11 @@ cut (forall (F A E G B H C D : Point),
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C D) Hyp19)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C H) Hyp20)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og D H) Hyp21)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og G H) Hyp22)) as hm.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og G H) Hyp22)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A D) Hyp23)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og E G) Hyp24)) as hm.
   exact (proj1 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og parallel A B E G) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 F A E G B H C D.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 Hyp24 F A E G B H C D.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_examples_complete2_004_complete_006_Other_Auxiliary_E092_5_gex.examples_complete2_004_complete_006_other_auxiliary_e092_5_gex adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

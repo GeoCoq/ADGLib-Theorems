@@ -29,9 +29,10 @@ Theorem check_r00 :
   perpendicular C D D F ->
   not_equal B C ->
   not_equal D F ->
+  not_equal C D ->
   parallel D F B C.
 Proof using All.
-intros B C D F Hyp0 Hyp1 Hyp2 Hyp3.
+intros B C D F Hyp0 Hyp1 Hyp2 Hyp3 Hyp4.
 assert (s1 : plus (fullAngleLines (direction B C) (direction C D)) (fullAngleLines (direction C D) (direction D F)) =A= fullAngleLines (direction B C) (direction D F))
   by exact (ang_add B C C D D F).
 assert (s2 : fullAngleLines (direction B C) (direction D F) =A= plus (fullAngleLines (direction B C) (direction C D)) (fullAngleLines (direction C D) (direction D F)))

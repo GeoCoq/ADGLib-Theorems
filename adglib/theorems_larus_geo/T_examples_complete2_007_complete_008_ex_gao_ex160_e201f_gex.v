@@ -70,9 +70,11 @@ Theorem examples_complete2_007_complete_008_ex_gao_ex160_e201f_gex :
   A <> B ->
   B <> C ->
   B <> D ->
+  B <> G ->
+  C <> D ->
   perpendicular B G C D.
 Proof.
-intros G A F B D C Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9.
+intros G A F B D C Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -97,6 +99,8 @@ cut (forall (G A F B D C : Point),
   not_equal A B ->
   not_equal B C ->
   not_equal B D ->
+  not_equal B G ->
+  not_equal C D ->
   adg_perpendicular B G C D).
 { intro hm0.
   pose proof (hm0 (pt G) (pt A) (pt F) (pt B) (pt D) (pt C)
@@ -109,9 +113,11 @@ cut (forall (G A F B D C : Point),
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A F) Hyp6)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A B) Hyp7)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B C) Hyp8)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B D) Hyp9)) as hm.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B D) Hyp9)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B G) Hyp10)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C D) Hyp11)) as hm.
   exact (proj1 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og perpendicular B G C D) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 G A F B D C.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 G A F B D C.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_examples_complete2_007_complete_008_ex_gao_ex160_e201f_gex.examples_complete2_007_complete_008_ex_gao_ex160_e201f_gex adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

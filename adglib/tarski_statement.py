@@ -688,6 +688,8 @@ def tarski_theorem(thm, cvars, chyps, cgoals, env, skip=()):
     stmt += ''.join('  %s ->\n' % l for l in lines)
     stmt += '  ' + (concl[0] if len(concl) == 1 else ' /\\ '.join(
         '(%s)' % c if ' ' in c else c for c in concl))
+    # hm0, hm1, ... are also the parts of a conjunctive conclusion
+    hmodel = 'hm0' if len(gs) == 1 else 'hmodel'
     proof = ['intros %s.' % ' '.join((['rl', 'hrl'] if rul else []) +
                                      (['hunit'] if unit else []) + cvars + intros),
              '(* A grid, and the model of ADGlib built from its coordinates. *)',
@@ -708,8 +710,8 @@ def tarski_theorem(thm, cvars, chyps, cgoals, env, skip=()):
              '   in the plane: the hypotheses and the conclusion are transported\n'
              '   between the points and their coordinates. *)',
              'cut (@MODEL@).',
-             '{ intro hm0.',
-             '  pose proof (hm0 %s\n    %s) as hm.' % (
+             '{ intro %s.' % hmodel,
+             '  pose proof (%s %s\n    %s) as hm.' % (hmodel,
                  ' '.join('(pt %s)' % v for v in cvars), '\n    '.join(args))]
     if len(gs) == 1:
         proof.append('  exact %s. }' % conv[0])

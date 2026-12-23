@@ -4,7 +4,7 @@
     (TPTP-ADGlib).  Each step is a step of Larus/geo: an axiom of ADGlib
     (a field of the classes of ADGlib split by geometry) applied to terms and to earlier facts, or an
     equality step (symmetry, transitivity, substitution: the morphisms of
-    [ADGlib_equality]).  661 steps. *)
+    [ADGlib_equality]).  657 steps. *)
 
 From ADGlib Require Import ADGlib_signature.
 From ADGlib Require Import ADGlib_neutral ADGlib_neutral_2D ADGlib_euclidean ADGlib_euclidean_2D.
@@ -1353,93 +1353,85 @@ assert (s617 : concyclic M2 P5 M5 Q1)
   by exact (cyc_perm_2 M2 P5 Q1 M5 s616).
 assert (s618 : concyclic M2 M5 P5 Q1)
   by exact (cyc_perm_1 M2 P5 M5 Q1 s617).
-assert (s619 : direction P5 M5 =D= direction P5 M5)
-  by exact (reflexivity (direction P5 M5)).
-assert (s620 : parallel P5 M5 P5 M5)
-  by exact (para_intro P5 M5 P5 M5 s619 Hyp61 Hyp61).
-assert (s621 : direction Q1 P2 =D= direction P5 Q5)
-  by exact (dir_of_coll P5 Q5 Q1 P2 Hyp0 s267 Hyp59 Hyp33).
-assert (s622 : direction P5 Q1 =D= direction P5 Q5)
-  by exact (transitivity s477 s621).
-assert (s623 : parallel P5 Q1 P5 Q5)
-  by exact (para_intro P5 Q1 P5 Q5 s622 Hyp57 Hyp59).
-assert (s624 : length O5 P5 =N= length O5 M5)
-  by exact (transitivity s544 s546).
-assert (s625 : not_collinear P5 M5 Q5)
-  by exact (ncoll_of_circle O5 P5 M5 Q5 Hyp61 Hyp59 s508 s624 s545).
-assert (s626 : not_collinear P5 M5 Q1)
-  by exact (ncoll_of_parallels P5 M5 Q1 P5 M5 Q5 s620 s623 s625 Hyp61 Hyp57).
-assert (s627 : not_collinear M5 P5 Q1)
-  by exact (ncoll_perm_1 P5 M5 Q1 s626).
-assert (s628 : fullAngleLines (direction Q1 M5) (direction Q1 P5) =A= fullAngleLines (direction M2 M5) (direction M2 P5))
-  by exact (cyc_elim_1 M5 P5 Q1 M2 s618 s627 s615 s614 Hyp67).
-assert (s629 : fullAngleLines (direction M2 M5) (direction P5 M2) =A= fullAngleLines (direction M2 M5) (direction M2 P5))
+assert (s619 : collinear Q1 Q1 Q5)
+  by exact (coll_triv Q1 Q5).
+assert (s620 : collinear Q1 Q5 Q1)
+  by exact (coll_perm_1 Q1 Q1 Q5 s619).
+assert (s621 : not_collinear Q5 M5 Q1)
+  by exact (ncoll_of_circle O1 Q5 M5 Q1 Hyp85 s324 s509 s521 s524).
+assert (s622 : not_collinear P5 M5 Q1)
+  by exact (ncoll_lines_meet_once Q1 Q5 Q1 M5 Q1 P5 s620 s527 s611 Hyp57 s621 s324).
+assert (s623 : not_collinear M5 P5 Q1)
+  by exact (ncoll_perm_1 P5 M5 Q1 s622).
+assert (s624 : fullAngleLines (direction Q1 M5) (direction Q1 P5) =A= fullAngleLines (direction M2 M5) (direction M2 P5))
+  by exact (cyc_elim_1 M5 P5 Q1 M2 s618 s623 s615 s614 Hyp67).
+assert (s625 : fullAngleLines (direction M2 M5) (direction P5 M2) =A= fullAngleLines (direction M2 M5) (direction M2 P5))
   by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s415).
-assert (s630 : fullAngleLines (direction M2 M5) (direction M2 P5) =A= fullAngleLines (direction M2 M5) (direction P5 M2))
-  by exact (symmetry s629).
-assert (s631 : fullAngleLines (direction M1 M5) (direction Q5 M1) =A= fullAngleLines (direction Q1 M5) (direction Q1 Q5))
+assert (s626 : fullAngleLines (direction M2 M5) (direction M2 P5) =A= fullAngleLines (direction M2 M5) (direction P5 M2))
+  by exact (symmetry s625).
+assert (s627 : fullAngleLines (direction M1 M5) (direction Q5 M1) =A= fullAngleLines (direction Q1 M5) (direction Q1 Q5))
   by exact (transitivity s505 s517).
-assert (s632 : fullAngleLines (direction M1 M5) (direction Q5 M1) =A= fullAngleLines (direction Q1 M5) (direction Q1 P5))
-  by exact (transitivity s631 s518).
-assert (s633 : fullAngleLines (direction M1 M5) (direction Q5 M1) =A= fullAngleLines (direction M2 M5) (direction M2 P5))
-  by exact (transitivity s632 s628).
-assert (s634 : fullAngleLines (direction M1 M5) (direction Q5 M1) =A= fullAngleLines (direction M2 M5) (direction P5 M2))
-  by exact (transitivity s633 s630).
-assert (s635 : fullAngleLines (direction P5 M2) (direction Q5 M1) =A= fullAngleLines (direction M2 M5) (direction M1 M5))
-  by exact (ang_exchange P5 M2 M1 M5 P5 M2 M1 M5 Q5 M1 M2 M5 s504 s634).
-assert (s636 : fullAngleLines (direction M2 M3) (direction M1 M3) =A= fullAngleLines (direction P5 M2) (direction Q5 M1))
+assert (s628 : fullAngleLines (direction M1 M5) (direction Q5 M1) =A= fullAngleLines (direction Q1 M5) (direction Q1 P5))
+  by exact (transitivity s627 s518).
+assert (s629 : fullAngleLines (direction M1 M5) (direction Q5 M1) =A= fullAngleLines (direction M2 M5) (direction M2 P5))
+  by exact (transitivity s628 s624).
+assert (s630 : fullAngleLines (direction M1 M5) (direction Q5 M1) =A= fullAngleLines (direction M2 M5) (direction P5 M2))
+  by exact (transitivity s629 s626).
+assert (s631 : fullAngleLines (direction P5 M2) (direction Q5 M1) =A= fullAngleLines (direction M2 M5) (direction M1 M5))
+  by exact (ang_exchange P5 M2 M1 M5 P5 M2 M1 M5 Q5 M1 M2 M5 s504 s630).
+assert (s632 : fullAngleLines (direction M2 M3) (direction M1 M3) =A= fullAngleLines (direction P5 M2) (direction Q5 M1))
   by exact (transitivity s414 s503).
-assert (s637 : fullAngleLines (direction M2 M3) (direction M1 M3) =A= fullAngleLines (direction M2 M5) (direction M1 M5))
-  by exact (transitivity s636 s635).
-assert (s638 : inverse (fullAngleLines (direction M2 M3) (direction M1 M3)) =A= inverse (fullAngleLines (direction M2 M5) (direction M1 M5)))
-  by exact (inverse_morphism _ _ s637).
-assert (s639 : fullAngleLines (direction M1 M5) (direction M2 M5) =A= inverse (fullAngleLines (direction M2 M5) (direction M1 M5)))
+assert (s633 : fullAngleLines (direction M2 M3) (direction M1 M3) =A= fullAngleLines (direction M2 M5) (direction M1 M5))
+  by exact (transitivity s632 s631).
+assert (s634 : inverse (fullAngleLines (direction M2 M3) (direction M1 M3)) =A= inverse (fullAngleLines (direction M2 M5) (direction M1 M5)))
+  by exact (inverse_morphism _ _ s633).
+assert (s635 : fullAngleLines (direction M1 M5) (direction M2 M5) =A= inverse (fullAngleLines (direction M2 M5) (direction M1 M5)))
   by exact (ang_antisym M2 M5 M1 M5).
-assert (s640 : inverse (fullAngleLines (direction M2 M5) (direction M1 M5)) =A= fullAngleLines (direction M1 M5) (direction M2 M5))
-  by exact (symmetry s639).
-assert (s641 : collinear M1 M1 M5)
+assert (s636 : inverse (fullAngleLines (direction M2 M5) (direction M1 M5)) =A= fullAngleLines (direction M1 M5) (direction M2 M5))
+  by exact (symmetry s635).
+assert (s637 : collinear M1 M1 M5)
   by exact (coll_triv M1 M5).
-assert (s642 : collinear M1 M5 M1)
-  by exact (coll_perm_1 M1 M1 M5 s641).
-assert (s643 : collinear M5 M5 M1)
+assert (s638 : collinear M1 M5 M1)
+  by exact (coll_perm_1 M1 M1 M5 s637).
+assert (s639 : collinear M5 M5 M1)
   by exact (coll_triv M5 M1).
-assert (s644 : direction M5 M1 =D= direction M1 M5)
-  by exact (dir_of_coll M1 M5 M5 M1 s642 s643 Hyp86 s515).
-assert (s645 : direction M1 M5 =D= direction M5 M1)
-  by exact (symmetry s644).
-assert (s646 : fullAngleLines (direction M1 M5) (direction M2 M5) =A= fullAngleLines (direction M5 M1) (direction M2 M5))
-  by exact (fullAngleLines_morphism _ _ _ _ s645 (reflexivity _)).
-assert (s647 : collinear M2 M2 M5)
+assert (s640 : direction M5 M1 =D= direction M1 M5)
+  by exact (dir_of_coll M1 M5 M5 M1 s638 s639 Hyp86 s515).
+assert (s641 : direction M1 M5 =D= direction M5 M1)
+  by exact (symmetry s640).
+assert (s642 : fullAngleLines (direction M1 M5) (direction M2 M5) =A= fullAngleLines (direction M5 M1) (direction M2 M5))
+  by exact (fullAngleLines_morphism _ _ _ _ s641 (reflexivity _)).
+assert (s643 : collinear M2 M2 M5)
   by exact (coll_triv M2 M5).
-assert (s648 : collinear M2 M5 M2)
-  by exact (coll_perm_1 M2 M2 M5 s647).
-assert (s649 : collinear M5 M5 M2)
+assert (s644 : collinear M2 M5 M2)
+  by exact (coll_perm_1 M2 M2 M5 s643).
+assert (s645 : collinear M5 M5 M2)
   by exact (coll_triv M5 M2).
-assert (s650 : direction M5 M2 =D= direction M2 M5)
-  by exact (dir_of_coll M2 M5 M5 M2 s648 s649 Hyp87 s615).
-assert (s651 : direction M2 M5 =D= direction M5 M2)
-  by exact (symmetry s650).
-assert (s652 : fullAngleLines (direction M5 M1) (direction M2 M5) =A= fullAngleLines (direction M5 M1) (direction M5 M2))
-  by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s651).
-assert (s653 : fullAngleLines (direction M1 M5) (direction M2 M5) =A= fullAngleLines (direction M5 M1) (direction M5 M2))
-  by exact (transitivity s646 s652).
-assert (s654 : fullAngleLines (direction M3 M1) (direction M3 M2) =A= inverse (fullAngleLines (direction M2 M3) (direction M1 M3)))
+assert (s646 : direction M5 M2 =D= direction M2 M5)
+  by exact (dir_of_coll M2 M5 M5 M2 s644 s645 Hyp87 s615).
+assert (s647 : direction M2 M5 =D= direction M5 M2)
+  by exact (symmetry s646).
+assert (s648 : fullAngleLines (direction M5 M1) (direction M2 M5) =A= fullAngleLines (direction M5 M1) (direction M5 M2))
+  by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s647).
+assert (s649 : fullAngleLines (direction M1 M5) (direction M2 M5) =A= fullAngleLines (direction M5 M1) (direction M5 M2))
+  by exact (transitivity s642 s648).
+assert (s650 : fullAngleLines (direction M3 M1) (direction M3 M2) =A= inverse (fullAngleLines (direction M2 M3) (direction M1 M3)))
   by exact (transitivity s18 s19).
-assert (s655 : fullAngleLines (direction M3 M1) (direction M3 M2) =A= inverse (fullAngleLines (direction M2 M5) (direction M1 M5)))
-  by exact (transitivity s654 s638).
-assert (s656 : fullAngleLines (direction M3 M1) (direction M3 M2) =A= fullAngleLines (direction M1 M5) (direction M2 M5))
-  by exact (transitivity s655 s640).
-assert (s657 : fullAngleLines (direction M3 M1) (direction M3 M2) =A= fullAngleLines (direction M5 M1) (direction M5 M2))
-  by exact (transitivity s656 s653).
-assert (s658 : not_collinear M1 M3 M2)
+assert (s651 : fullAngleLines (direction M3 M1) (direction M3 M2) =A= inverse (fullAngleLines (direction M2 M5) (direction M1 M5)))
+  by exact (transitivity s650 s634).
+assert (s652 : fullAngleLines (direction M3 M1) (direction M3 M2) =A= fullAngleLines (direction M1 M5) (direction M2 M5))
+  by exact (transitivity s651 s636).
+assert (s653 : fullAngleLines (direction M3 M1) (direction M3 M2) =A= fullAngleLines (direction M5 M1) (direction M5 M2))
+  by exact (transitivity s652 s649).
+assert (s654 : not_collinear M1 M3 M2)
   by exact (ncoll_perm_2 M1 M2 M3 Hyp32).
-assert (s659 : not_collinear M3 M1 M2)
-  by exact (ncoll_perm_1 M1 M3 M2 s658).
-assert (s660 : not_collinear4 M3 M5 M1 M2)
-  by exact (ncoll4_of_acd M3 M5 M1 M2 s659).
-assert (s661 : concyclic M5 M1 M2 M3)
-  by exact (cyc_intro_1 M3 M1 M2 M5 s657 s660 Hyp32 Hyp86 Hyp87 Hyp88).
-exact s661.
+assert (s655 : not_collinear M3 M1 M2)
+  by exact (ncoll_perm_1 M1 M3 M2 s654).
+assert (s656 : not_collinear4 M3 M5 M1 M2)
+  by exact (ncoll4_of_acd M3 M5 M1 M2 s655).
+assert (s657 : concyclic M5 M1 M2 M3)
+  by exact (cyc_intro_1 M3 M1 M2 M5 s653 s656 Hyp32 Hyp86 Hyp87 Hyp88).
+exact s657.
 Qed.
 
 End thm_1_top_ten_10_5cir.

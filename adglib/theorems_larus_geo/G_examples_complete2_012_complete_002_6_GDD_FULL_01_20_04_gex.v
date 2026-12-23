@@ -4,7 +4,7 @@
     (TPTP-ADGlib).  Each step is a step of Larus/geo: an axiom of ADGlib
     (a field of the classes of ADGlib split by geometry) applied to terms and to earlier facts, or an
     equality step (symmetry, transitivity, substitution: the morphisms of
-    [ADGlib_equality]).  51 steps. *)
+    [ADGlib_equality]).  50 steps. *)
 
 From ADGlib Require Import ADGlib_signature.
 From ADGlib Require Import ADGlib_neutral ADGlib_neutral_2D ADGlib_euclidean ADGlib_euclidean_2D.
@@ -36,9 +36,10 @@ Theorem examples_complete2_012_complete_002_6_gdd_full_01_20_04_gex :
   not_equal M O ->
   not_equal M S ->
   not_equal O Q ->
+  not_equal B C ->
   perpendicular B C M S.
 Proof using All.
-intros O A B C J M Q S Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10.
+intros O A B C J M Q S Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11.
 assert (s1 : collinear M M S)
   by exact (coll_triv M S).
 assert (s2 : collinear M S M)
@@ -115,33 +116,31 @@ assert (s37 : length B O =N= length C O)
   by exact (transitivity s36 s34).
 assert (s38 : length B Q =N= length Q B)
   by exact (len_perm B Q).
-assert (s39 : not_equal B C)
-  by exact (diff_of_ncoll_3 A B C Hyp5).
-assert (s40 : length Q B =N= length Q C)
-  by exact (mid_elim_1 Q B C Hyp4 s39).
-assert (s41 : length C Q =N= length Q C)
+assert (s39 : length Q B =N= length Q C)
+  by exact (mid_elim_1 Q B C Hyp4 Hyp11).
+assert (s40 : length C Q =N= length Q C)
   by exact (len_perm C Q).
-assert (s42 : length Q C =N= length C Q)
-  by exact (symmetry s41).
-assert (s43 : length B Q =N= length Q C)
-  by exact (transitivity s38 s40).
-assert (s44 : length B Q =N= length C Q)
-  by exact (transitivity s43 s42).
-assert (s45 : midpoint Q C B)
+assert (s41 : length Q C =N= length C Q)
+  by exact (symmetry s40).
+assert (s42 : length B Q =N= length Q C)
+  by exact (transitivity s38 s39).
+assert (s43 : length B Q =N= length C Q)
+  by exact (transitivity s42 s41).
+assert (s44 : midpoint Q C B)
   by exact (mid_perm Q B C Hyp4).
-assert (s46 : not_equal C B)
-  by exact (diff_perm B C s39).
-assert (s47 : between C Q B)
-  by exact (bet_of_mid C B Q s45 s46).
-assert (s48 : not_equal C Q)
-  by exact (diff_of_bet_1 C Q B s47).
-assert (s49 : fullAngleLines (direction B C) (direction O Q) =A= deg_90)
-  by exact (perp_bisector B O C Q s37 s44 s39 s26 Hyp7 s28 s48 Hyp10).
-assert (s50 : fullAngleLines (direction B C) (direction M S) =A= deg_90)
-  by exact (transitivity s20 s49).
-assert (s51 : perpendicular B C M S)
-  by exact (perp_intro B C M S s50 s39 Hyp9).
-exact s51.
+assert (s45 : not_equal C B)
+  by exact (diff_perm B C Hyp11).
+assert (s46 : between C Q B)
+  by exact (bet_of_mid C B Q s44 s45).
+assert (s47 : not_equal C Q)
+  by exact (diff_of_bet_1 C Q B s46).
+assert (s48 : fullAngleLines (direction B C) (direction O Q) =A= deg_90)
+  by exact (perp_bisector B O C Q s37 s43 Hyp11 s26 Hyp7 s28 s47 Hyp10).
+assert (s49 : fullAngleLines (direction B C) (direction M S) =A= deg_90)
+  by exact (transitivity s20 s48).
+assert (s50 : perpendicular B C M S)
+  by exact (perp_intro B C M S s49 Hyp11 Hyp9).
+exact s50.
 Qed.
 
 End examples_complete2_012_complete_002_6_gdd_full_01_20_04_gex.

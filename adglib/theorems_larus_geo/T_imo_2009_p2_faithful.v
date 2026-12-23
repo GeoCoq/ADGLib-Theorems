@@ -70,9 +70,10 @@ Theorem imo_2009_p2_faithful :
   circumcenter W K L M ->
   perpendicular W M P Q ->
   W <> M ->
+  P <> Q ->
   congruent O P O Q.
 Proof.
-intros A B C O P Q K L M W Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9.
+intros A B C O P Q K L M W Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -97,6 +98,7 @@ cut (forall (A B C O P Q K L M W : Point),
   adg_circumcenter W K L M ->
   adg_perpendicular W M P Q ->
   not_equal W M ->
+  not_equal P Q ->
   adg_congruent O P O Q).
 { intro hm0.
   pose proof (hm0 (pt A) (pt B) (pt C) (pt O) (pt P) (pt Q) (pt K) (pt L) (pt M) (pt W)
@@ -109,9 +111,10 @@ cut (forall (A B C O P Q K L M W : Point),
     (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og midpoint M P Q) Hyp6)
     (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og circumcenter W K L M) Hyp7)
     (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og perpendicular W M P Q) Hyp8)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og W M) Hyp9)) as hm.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og W M) Hyp9)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og P Q) Hyp10)) as hm.
   exact (proj1 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og congruent O P O Q) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 A B C O P Q K L M W.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 A B C O P Q K L M W.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_imo_2009_p2_faithful.imo_2009_p2_faithful adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

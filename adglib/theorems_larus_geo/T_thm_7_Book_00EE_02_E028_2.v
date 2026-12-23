@@ -69,9 +69,11 @@ Theorem thm_7_book_00ee_02_e028_2 :
   C <> D ->
   C <> F ->
   eqo A C F B D C ->
+  D <> B ->
+  F <> A ->
   perpendicular D B F A.
 Proof.
-intros A C D B F Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8.
+intros A C D B F Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -95,6 +97,8 @@ cut (forall (A C D B F : Point),
   not_equal C D ->
   not_equal C F ->
   sameOrientation A C F B D C ->
+  not_equal D B ->
+  not_equal F A ->
   adg_perpendicular D B F A).
 { intro hm0.
   pose proof (hm0 (pt A) (pt C) (pt D) (pt B) (pt F)
@@ -106,9 +110,11 @@ cut (forall (A C D B F : Point),
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B C) Hyp5)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C D) Hyp6)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C F) Hyp7)
-    (proj2 (ADGlib.ADGlib_model.lift6_pt s0 u1 u2 og GeoCoq.Main.Annexes.line_angles_ratios.sameOrientation A C F B D C) Hyp8)) as hm.
+    (proj2 (ADGlib.ADGlib_model.lift6_pt s0 u1 u2 og GeoCoq.Main.Annexes.line_angles_ratios.sameOrientation A C F B D C) Hyp8)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og D B) Hyp9)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og F A) Hyp10)) as hm.
   exact (proj1 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og perpendicular D B F A) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 A C D B F.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 A C D B F.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_thm_7_Book_00EE_02_E028_2.thm_7_book_00ee_02_e028_2 adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

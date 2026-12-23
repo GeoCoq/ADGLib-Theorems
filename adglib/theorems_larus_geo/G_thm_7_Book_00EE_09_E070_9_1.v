@@ -40,9 +40,10 @@ Theorem thm_7_book_00ee_09_e070_9_1 :
   not_equal C D ->
   not_equal D E ->
   not_equal C H ->
+  not_equal C F ->
   fullAngle C F C D =A= fullAngle C D C G.
 Proof using All.
-intros B D C E A F G H Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14.
+intros B D C E A F G H Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15.
 assert (s1 : fullAngle C F C D =A= fullAngleLines (direction C F) (direction C D))
   by exact (fang_intro C F C D).
 assert (s2 : collinear D D C)
@@ -165,9 +166,10 @@ assert (s60 : direction B C =D= direction A B)
   by exact (transitivity s59 s58).
 assert (s61 : fullAngleLines (direction C H) (direction B C) =A= fullAngleLines (direction C H) (direction A B))
   by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s60).
-destruct (foot_elim C H A B Hyp6 Hyp14 Hyp10) as [s62_1 s62_2].
+assert (s62 : perpendicular C H A B)
+  by exact (foot_elim C H A B Hyp6 Hyp14 Hyp10).
 assert (s63 : fullAngleLines (direction C H) (direction A B) =A= deg_90)
-  by exact (perp_elim C H A B s62_2).
+  by exact (perp_elim C H A B s62).
 assert (s64 : plus deg_0 deg_90 =A= deg_90)
   by exact d0_plus_d90.
 assert (s65 : deg_90 =A= plus deg_0 deg_90)

@@ -13,7 +13,8 @@ From ADGlib Require Import ADGlib_signature.
 Local Open Scope ADGlib_scope.
 
 (* File     : ADGlib_unused_euclidean_2D.ax (2026-12-17)
-   Content  : 176 axioms, not included by any conjecture,
+   Content  : 176 axioms, not included by any conjecture, except that 9 conjectures of Unknown include
+              by name d10_plus_d10, d10_plus_d20, d10_plus_d120, d15_plus_d15, d15_plus_d30, inv_d45 (2026-12-21),
               valid in Euclidean plane geometry only.
               Split on 2026-12-17 from ADGlib_unused.ax by tools/split_adglib_by_geometry.py.
               An axiom is neutral if it holds in the hyperbolic plane and uses only points and their

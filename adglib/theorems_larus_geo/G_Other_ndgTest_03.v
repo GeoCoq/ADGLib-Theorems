@@ -4,7 +4,7 @@
     (TPTP-ADGlib).  Each step is a step of Larus/geo: an axiom of ADGlib
     (a field of the classes of ADGlib split by geometry) applied to terms and to earlier facts, or an
     equality step (symmetry, transitivity, substitution: the morphisms of
-    [ADGlib_equality]).  601 steps. *)
+    [ADGlib_equality]).  624 steps. *)
 
 From ADGlib Require Import ADGlib_signature.
 From ADGlib Require Import ADGlib_neutral ADGlib_neutral_2D ADGlib_euclidean ADGlib_euclidean_2D.
@@ -355,12 +355,14 @@ assert (s151 : fullAngleLines (direction E B) (direction A C) =A= fullAngleLines
   by exact (transitivity s147 s150).
 assert (s152 : fullAngleLines (direction E H) (direction E C) =A= fullAngleLines (direction E B) (direction A C))
   by exact (symmetry s151).
-destruct (foot_elim E B A C Hyp6 s21 Hyp13) as [s153_1 s153_2].
+assert (s153 : perpendicular E B A C)
+  by exact (foot_elim E B A C Hyp6 s21 Hyp13).
 assert (s154 : fullAngleLines (direction E B) (direction A C) =A= deg_90)
-  by exact (perp_elim E B A C s153_2).
-destruct (foot_elim F C B A s97 s34 s98) as [s155_1 s155_2].
+  by exact (perp_elim E B A C s153).
+assert (s155 : perpendicular F C B A)
+  by exact (foot_elim F C B A s97 s34 s98).
 assert (s156 : fullAngleLines (direction F C) (direction B A) =A= deg_90)
-  by exact (perp_elim F C B A s155_2).
+  by exact (perp_elim F C B A s155).
 assert (s157 : deg_90 =A= fullAngleLines (direction F C) (direction B A))
   by exact (symmetry s156).
 assert (s158 : direction H C =D= direction F C)
@@ -571,9 +573,10 @@ assert (s260 : direction A D =D= direction D A)
   by exact (dir_of_coll D A A D s257 s258 s259 Hyp14).
 assert (s261 : fullAngleLines (direction H A) (direction D A) =A= inverse (fullAngleLines (direction D A) (direction H A)))
   by exact (ang_antisym D A H A).
-destruct (foot_elim D A B C Hyp5 s259 Hyp15) as [s262_1 s262_2].
+assert (s262 : perpendicular D A B C)
+  by exact (foot_elim D A B C Hyp5 s259 Hyp15).
 assert (s263 : fullAngleLines (direction D A) (direction B C) =A= deg_90)
-  by exact (perp_elim D A B C s262_2).
+  by exact (perp_elim D A B C s262).
 assert (s264 : fullAngleLines (direction H A) (direction H A) =A= deg_0)
   by exact (ang_self H A).
 assert (s265 : plus (fullAngleLines (direction H A) (direction H A)) deg_90 =A= plus deg_0 deg_90)
@@ -1202,55 +1205,101 @@ assert (s576 : concyclic H D P A1)
   by exact (cyc_intro_1 A1 D P H s561 s566 s575 Hyp18 s213 s218).
 assert (s577 : concyclic H D A1 P)
   by exact (cyc_perm_2 H D P A1 s576).
-assert (s578 : direction H A =D= direction D A)
-  by exact (symmetry s301).
-assert (s579 : direction A H =D= direction D A)
-  by exact (transitivity s306 s578).
-assert (s580 : direction A H =D= direction A D)
-  by exact (transitivity s579 s342).
-assert (s581 : collinear D A H)
-  by exact (coll_of_dir A H D s580 s305 Hyp14).
-assert (s582 : collinear D D Q)
-  by exact (coll_triv D Q).
-assert (s583 : collinear D Q D)
-  by exact (coll_perm_1 D D Q s582).
-assert (s584 : direction A Q =D= direction A Q)
-  by exact (reflexivity (direction A Q)).
-assert (s585 : not_equal Q A)
-  by exact (diff_off_line Q A F C s32 s141).
-assert (s586 : not_equal A Q)
-  by exact (diff_perm Q A s585).
-assert (s587 : parallel A Q A Q)
-  by exact (para_intro A Q A Q s584 s586 s586).
-assert (s588 : parallel A D A H)
-  by exact (para_intro A D A H s309 Hyp14 s305).
-assert (s589 : not_collinear A Q D)
-  by exact (ncoll_of_parallels A Q D A Q H s587 s588 s443 s586 Hyp14).
-assert (s590 : not_collinear H Q D)
-  by exact (ncoll_lines_meet_once D A H Q D H s581 s583 s303 s250 s589 s305).
-assert (s591 : not_collinear Q H D)
-  by exact (ncoll_perm_1 H Q D s590).
-assert (s592 : collinear D D P)
-  by exact (coll_triv D P).
-assert (s593 : collinear D P D)
-  by exact (coll_perm_1 D D P s592).
-assert (s594 : not_collinear B H D)
+assert (s578 : collinear H C H)
+  by exact (coll_perm_1 H H C s39).
+assert (s579 : collinear Q C H)
+  by exact (coll_trans C F H Q s70 s438 s33).
+assert (s580 : collinear D H D)
+  by exact (coll_perm_1 D D H s249).
+assert (s581 : collinear C E C)
+  by exact (coll_perm_1 C C E s45).
+assert (s582 : collinear C E A)
+  by exact (coll_trans E C A C s58 s581 s54).
+assert (s583 : collinear B F A)
+  by exact (coll_trans F B A B s107 s4 s104).
+assert (s584 : collinear F F A)
+  by exact (coll_triv F A).
+assert (s585 : not_collinear H F A)
+  by exact (ncoll_lines_meet_once F C F F A H s68 s584 s70 s37 s439 s33).
+assert (s586 : not_equal B H)
+  by exact (diff_off_line B H F A s583 s585).
+assert (s587 : direction B H =D= direction E B)
+  by exact (dir_of_coll E B B H s59 s128 s21 s586).
+assert (s588 : direction E B =D= direction B H)
+  by exact (symmetry s587).
+assert (s589 : collinear B B E)
+  by exact (coll_triv B E).
+assert (s590 : direction B E =D= direction B H)
+  by exact (dir_of_coll B H B E s589 s20 s586 Hyp16).
+assert (s591 : direction B H =D= direction B E)
+  by exact (symmetry s590).
+assert (s592 : direction E H =D= direction E B)
+  by exact (transitivity s179 s139).
+assert (s593 : direction E H =D= direction B H)
+  by exact (transitivity s592 s588).
+assert (s594 : direction E H =D= direction B E)
+  by exact (transitivity s593 s591).
+assert (s595 : fullAngleLines (direction B C) (direction E H) =A= fullAngleLines (direction B C) (direction B E))
+  by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s594).
+assert (s596 : direction B C =D= direction B D)
+  by exact (dir_of_coll B D B C s406 s131 s11 Hyp15).
+assert (s597 : direction B D =D= direction B C)
+  by exact (symmetry s596).
+assert (s598 : fullAngleLines (direction B D) (direction B E) =A= fullAngleLines (direction B C) (direction B E))
+  by exact (fullAngleLines_morphism _ _ _ _ s597 (reflexivity _)).
+assert (s599 : fullAngleLines (direction B C) (direction B E) =A= fullAngleLines (direction B D) (direction B E))
+  by exact (symmetry s598).
+assert (s600 : fullAngleLines (direction A D) (direction A E) =A= plus (fullAngleLines (direction B C) (direction E C)) deg_90)
+  by exact (transitivity s508 s513).
+assert (s601 : fullAngleLines (direction A D) (direction A E) =A= fullAngleLines (direction B C) (direction E H))
+  by exact (transitivity s600 s518).
+assert (s602 : fullAngleLines (direction A D) (direction A E) =A= fullAngleLines (direction B C) (direction B E))
+  by exact (transitivity s601 s595).
+assert (s603 : fullAngleLines (direction A D) (direction A E) =A= fullAngleLines (direction B D) (direction B E))
+  by exact (transitivity s602 s599).
+assert (s604 : not_collinear A B D)
+  by exact (ncoll_lines_meet_once B F B B D A s4 s1 s107 Hyp12 s136 s104).
+assert (s605 : not_collinear4 A E B D)
+  by exact (ncoll4_of_acd A E B D s604).
+assert (s606 : not_collinear4 E A B D)
+  by exact (ncoll4_perm_1 A E B D s605).
+assert (s607 : not_collinear4 A B D E)
+  by exact (ncoll4_perm_2 E A B D s606).
+assert (s608 : collinear D B D)
+  by exact (coll_trans B C D D s131 s131 Hyp15).
+assert (s609 : not_collinear E B D)
+  by exact (ncoll_lines_meet_once B H E B D E s61 s1 s67 s21 s137 s76).
+assert (s610 : not_equal D E)
+  by exact (diff_off_line D E B D s608 s609).
+assert (s611 : not_collinear D E A)
+  by exact (ncoll_of_eqangle_1 A D E B s603 s607 s610 s259 s78 s12 s21).
+assert (s612 : not_equal C D)
+  by exact (diff_off_line C D E A s582 s611).
+assert (s613 : not_collinear B H D)
   by exact (ncoll_perm_1 H B D s137).
-assert (s595 : collinear B H P)
+assert (s614 : not_collinear C H D)
+  by exact (ncoll_lines_meet_once D B C H D C s131 s580 s133 s612 s613 Hyp15).
+assert (s615 : not_collinear Q H D)
+  by exact (ncoll_lines_meet_once H C H H D Q s578 s247 s579 s214 s614 s16).
+assert (s616 : collinear D D P)
+  by exact (coll_triv D P).
+assert (s617 : collinear D P D)
+  by exact (coll_perm_1 D D P s616).
+assert (s618 : collinear B H P)
   by exact (coll_perm_2 H B P s562).
-assert (s596 : not_collinear B P D)
-  by exact (ncoll_of_coll B H D P s594 s595 s570).
-assert (s597 : not_collinear A1 P D)
-  by exact (ncoll_lines_meet_once D B C P D A1 s131 s593 s216 s394 s596 Hyp15).
-assert (s598 : not_collinear A1 D P)
-  by exact (ncoll_perm_2 A1 P D s597).
-assert (s599 : not_collinear D A1 P)
-  by exact (ncoll_perm_1 A1 D P s598).
-assert (s600 : concyclic D P H Q)
-  by exact (cyc_three_circles C B H P H Q H D A1 s18 s24 s26 s38 s39 s7 s41 s223 s448 s577 s220 s591 s599).
-assert (s601 : concyclic D P Q H)
-  by exact (cyc_perm_2 D P H Q s600).
-exact s601.
+assert (s619 : not_collinear B P D)
+  by exact (ncoll_of_coll B H D P s613 s618 s570).
+assert (s620 : not_collinear A1 P D)
+  by exact (ncoll_lines_meet_once D B C P D A1 s131 s617 s216 s394 s619 Hyp15).
+assert (s621 : not_collinear A1 D P)
+  by exact (ncoll_perm_2 A1 P D s620).
+assert (s622 : not_collinear D A1 P)
+  by exact (ncoll_perm_1 A1 D P s621).
+assert (s623 : concyclic D P H Q)
+  by exact (cyc_three_circles C B H P H Q H D A1 s18 s24 s26 s38 s39 s7 s41 s223 s448 s577 s220 s615 s622).
+assert (s624 : concyclic D P Q H)
+  by exact (cyc_perm_2 D P H Q s623).
+exact s624.
 Qed.
 
 End other_ndgtest_03.

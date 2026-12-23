@@ -67,9 +67,13 @@ Theorem thm_flenner_4 :
   equalLineAngles A B A C E F E D ->
   congruent F G C F ->
   congruent D G B C ->
+  A <> B ->
+  A <> C ->
+  E <> F ->
+  E <> D ->
   congruentTriangles A B C E D G.
 Proof.
-intros A B C D E F G Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6.
+intros A B C D E F G Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -91,6 +95,10 @@ cut (forall (A B C D E F G : Point),
   fullAngle A B A C =A= fullAngle E F E D ->
   adg_congruent F G C F ->
   adg_congruent D G B C ->
+  not_equal A B ->
+  not_equal A C ->
+  not_equal E F ->
+  not_equal E D ->
   adg_congruentTriangles A B C E D G).
 { intro hm0.
   pose proof (hm0 (pt A) (pt B) (pt C) (pt D) (pt E) (pt F) (pt G)
@@ -100,9 +108,13 @@ cut (forall (A B C D E F G : Point),
     (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og between A F C) Hyp3)
     (proj2 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og A B A C E F E D (proj1 (proj2 (not_col_distincts A B C Hyp0))) (proj2 (proj2 (proj2 (not_col_distincts A B C Hyp0)))) (proj1 (proj2 (proj2 Hyp4))) (proj1 (proj2 (proj2 (proj2 Hyp4))))) Hyp4)
     (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og congruent F G C F) Hyp5)
-    (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og congruent D G B C) Hyp6)) as hm.
+    (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og congruent D G B C) Hyp6)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A B) Hyp7)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A C) Hyp8)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og E F) Hyp9)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og E D) Hyp10)) as hm.
   exact (proj1 (ADGlib.ADGlib_model.lift6_pt s0 u1 u2 og congruentTriangles A B C E D G) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 A B C D E F G.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 A B C D E F G.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_GM_thm_flenner_4.thm_flenner_4 adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

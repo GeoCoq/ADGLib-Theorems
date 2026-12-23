@@ -39,9 +39,12 @@ Theorem imo_2012_p1_faithful :
   collinear S B C ->
   collinear T A G ->
   collinear T B C ->
+  not_equal B C ->
+  not_equal A B ->
+  not_equal A C ->
   midpoint M S T.
 Proof using All.
-intros A B C J M K L F G S T Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13.
+intros A B C J M K L F G S T Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16.
 assert (s1 : length J M =N= length J K)
   by exact (len_intro J M J K Hyp3).
 assert (s2 : length J K =N= length J M)

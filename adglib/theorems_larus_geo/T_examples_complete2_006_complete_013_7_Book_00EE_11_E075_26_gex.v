@@ -67,9 +67,11 @@ Theorem examples_complete2_006_complete_013_7_book_00ee_11_e075_26_gex_needed_ax
   C <> E ->
   B <> F ->
   C <> F ->
-  (A <> F -> E <> F -> equalLineAngles A F B F E F C F).
+  A <> F ->
+  E <> F ->
+  equalLineAngles A F B F E F C F.
 Proof.
-intros C A B F E Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6.
+intros C A B F E Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -91,6 +93,8 @@ cut (forall (C A B F E : Point),
   not_equal C E ->
   not_equal B F ->
   not_equal C F ->
+  not_equal A F ->
+  not_equal E F ->
   fullAngle A F B F =A= fullAngle E F C F).
 { intro hm0.
   pose proof (hm0 (pt C) (pt A) (pt B) (pt F) (pt E)
@@ -100,9 +104,11 @@ cut (forall (C A B F E : Point),
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B C) Hyp3)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C E) Hyp4)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B F) Hyp5)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C F) Hyp6)) as hm.
-  exact (fun g0_0 g0_2 => (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og A F B F E F C F g0_0 Hyp5 g0_2 Hyp6) hm)). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 C A B F E.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C F) Hyp6)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A F) Hyp7)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og E F) Hyp8)) as hm.
+  exact (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og A F B F E F C F Hyp7 Hyp5 Hyp8 Hyp6) hm). }
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 C A B F E.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_examples_complete2_006_complete_013_7_Book_00EE_11_E075_26_gex.examples_complete2_006_complete_013_7_book_00ee_11_e075_26_gex_needed_axioms adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

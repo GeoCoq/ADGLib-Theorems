@@ -80,9 +80,10 @@ Theorem checking_ordering_r27_aoc_bod :
   A <> A1 ->
   B <> B1 ->
   A1 <> B1 ->
+  C <> D ->
   parallel A1 B1 C D.
 Proof.
-intros rl hrl O A A1 C B B1 D Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 nd0 Hyp6 nd1 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11.
+intros rl hrl O A A1 C B B1 D Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 nd0 Hyp6 nd1 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -109,6 +110,7 @@ cut (forall (O A A1 C B B1 D : Point),
   not_equal A A1 ->
   not_equal B B1 ->
   not_equal A1 B1 ->
+  not_equal C D ->
   adg_parallel A1 B1 C D).
 { intro hm0.
   pose proof (hm0 (pt O) (pt A) (pt A1) (pt C) (pt B) (pt B1) (pt D)
@@ -123,9 +125,10 @@ cut (forall (O A A1 C B B1 D : Point),
     (proj2 (ADGlib.ADGlib_model.lift6_pt s0 u1 u2 og GeoCoq.Main.Annexes.line_angles_ratios.sameOrientation A B O C D O) Hyp8)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A A1) Hyp9)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B B1) Hyp10)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A1 B1) Hyp11)) as hm.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A1 B1) Hyp11)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C D) Hyp12)) as hm.
   exact (proj1 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og parallel A1 B1 C D) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 nd0 Hyp6 nd1 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 O A A1 C B B1 D.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 nd0 Hyp6 nd1 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 O A A1 C B B1 D.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_checking_ordering_r27_aoc_bod.checking_ordering_r27_aoc_bod adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

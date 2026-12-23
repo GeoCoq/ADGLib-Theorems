@@ -4,7 +4,7 @@
     (TPTP-ADGlib).  Each step is a step of Larus/geo: an axiom of ADGlib
     (a field of the classes of ADGlib split by geometry) applied to terms and to earlier facts, or an
     equality step (symmetry, transitivity, substitution: the morphisms of
-    [ADGlib_equality]).  104 steps. *)
+    [ADGlib_equality]).  102 steps. *)
 
 From ADGlib Require Import ADGlib_signature.
 From ADGlib Require Import ADGlib_neutral ADGlib_neutral_2D ADGlib_euclidean ADGlib_euclidean_2D.
@@ -31,9 +31,11 @@ Theorem tangents_to_circle :
   not_collinear A B C ->
   not_equal A O ->
   not_equal B O ->
+  not_equal A C ->
+  not_equal B C ->
   congruent A C B C.
 Proof using All.
-intros B O A C Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5.
+intros B O A C Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7.
 assert (s1 : length B C =N= length C B)
   by exact (len_perm B C).
 assert (s2 : ratio (length B C) (length A C) =N= ratio (length C B) (length A C))
@@ -184,65 +186,61 @@ assert (s74 : not_collinear B A C)
   by exact (ncoll_perm_1 A B C Hyp3).
 assert (s75 : not_collinear B C A)
   by exact (ncoll_perm_2 B A C s74).
-assert (s76 : not_equal B C)
-  by exact (diff_of_ncoll_3 A B C Hyp3).
-assert (s77 : not_equal A C)
-  by exact (diff_of_ncoll_2 A B C Hyp3).
-assert (s78 : not_equal C A)
-  by exact (diff_perm A C s77).
-assert (s79 : not_equal C B)
-  by exact (diff_perm B C s76).
-assert (s80 : similarTrianglesOppositely B C A A C B)
-  by exact (simr_of_aa C B A C B A s6 s73 s75 s76 s11 s78 s77 s10 s79).
-assert (s81 : ratio (length C B) (length C A) =N= ratio (length C A) (length C B))
-  by exact (simr_prop_4 B C A A C B s80 s76 s11 s78 s77 s10 s79).
-assert (s82 : ratio (length A C) (length B C) =N= ratio (length C A) (length B C))
+assert (s76 : not_equal C A)
+  by exact (diff_perm A C Hyp6).
+assert (s77 : not_equal C B)
+  by exact (diff_perm B C Hyp7).
+assert (s78 : similarTrianglesOppositely B C A A C B)
+  by exact (simr_of_aa C B A C B A s6 s73 s75 Hyp7 s11 s76 Hyp6 s10 s77).
+assert (s79 : ratio (length C B) (length C A) =N= ratio (length C A) (length C B))
+  by exact (simr_prop_4 B C A A C B s78 Hyp7 s11 s76 Hyp6 s10 s77).
+assert (s80 : ratio (length A C) (length B C) =N= ratio (length C A) (length B C))
   by exact (ratio_morphism _ _ _ _ s3 (reflexivity _)).
-assert (s83 : ratio (length C A) (length B C) =N= ratio (length C A) (length C B))
+assert (s81 : ratio (length C A) (length B C) =N= ratio (length C A) (length C B))
   by exact (ratio_morphism _ _ _ _ (reflexivity _) s1).
-assert (s84 : ratio (length A C) (length B C) =N= ratio (length C A) (length C B))
-  by exact (transitivity s82 s83).
-assert (s85 : ratio (length C A) (length C B) =N= ratio (length A C) (length B C))
-  by exact (symmetry s84).
-assert (s86 : length B A =N= length A B)
+assert (s82 : ratio (length A C) (length B C) =N= ratio (length C A) (length C B))
+  by exact (transitivity s80 s81).
+assert (s83 : ratio (length C A) (length C B) =N= ratio (length A C) (length B C))
+  by exact (symmetry s82).
+assert (s84 : length B A =N= length A B)
   by exact (len_perm B A).
-assert (s87 : ratio (length B A) (length A C) =N= ratio (length A B) (length A C))
-  by exact (ratio_morphism _ _ _ _ s86 (reflexivity _)).
-assert (s88 : similarTrianglesOppositely B A C A B C)
-  by exact (simr_of_aa A B C B C A s73 s6 s74 s11 s76 s77 s10 s77 s76).
-assert (s89 : ratio (length A B) (length A C) =N= ratio (length B A) (length B C))
-  by exact (simr_prop_4 B A C A B C s88 s11 s76 s77 s10 s77 s76).
-assert (s90 : ratio (length B A) (length A C) =N= ratio (length B A) (length B C))
-  by exact (transitivity s87 s89).
-assert (s91 : nonzero (length A C))
-  by exact (nz_intro A C s77).
-assert (s92 : nonzero (length A B))
+assert (s85 : ratio (length B A) (length A C) =N= ratio (length A B) (length A C))
+  by exact (ratio_morphism _ _ _ _ s84 (reflexivity _)).
+assert (s86 : similarTrianglesOppositely B A C A B C)
+  by exact (simr_of_aa A B C B C A s73 s6 s74 s11 Hyp7 Hyp6 s10 Hyp6 Hyp7).
+assert (s87 : ratio (length A B) (length A C) =N= ratio (length B A) (length B C))
+  by exact (simr_prop_4 B A C A B C s86 s11 Hyp7 Hyp6 s10 Hyp6 Hyp7).
+assert (s88 : ratio (length B A) (length A C) =N= ratio (length B A) (length B C))
+  by exact (transitivity s85 s87).
+assert (s89 : nonzero (length A C))
+  by exact (nz_intro A C Hyp6).
+assert (s90 : nonzero (length A B))
   by exact (nz_intro A B s10).
-assert (s93 : length A B =N= length B A)
-  by exact (symmetry s86).
-assert (s94 : nonzero (length B A))
-  by exact (nonzero_morphism _ _ s93 s92).
-assert (s95 : ratio (length B A) (length B A) =N= ratio (length A C) (length B C))
-  by exact (ratio_swap_means B A A C B A B C s90 s91 s94).
-assert (s96 : ratio (length A C) (length B C) =N= ratio (length B A) (length B A))
-  by exact (symmetry s95).
-assert (s97 : ratio (length B A) (length B A) =N= one)
+assert (s91 : length A B =N= length B A)
+  by exact (symmetry s84).
+assert (s92 : nonzero (length B A))
+  by exact (nonzero_morphism _ _ s91 s90).
+assert (s93 : ratio (length B A) (length B A) =N= ratio (length A C) (length B C))
+  by exact (ratio_swap_means B A A C B A B C s88 s89 s92).
+assert (s94 : ratio (length A C) (length B C) =N= ratio (length B A) (length B A))
+  by exact (symmetry s93).
+assert (s95 : ratio (length B A) (length B A) =N= one)
   by exact (ratio_self B A).
-assert (s98 : ratio (length B C) (length A C) =N= ratio (length C A) (length C B))
-  by exact (transitivity s5 s81).
-assert (s99 : ratio (length B C) (length A C) =N= ratio (length A C) (length B C))
-  by exact (transitivity s98 s85).
-assert (s100 : ratio (length B C) (length A C) =N= ratio (length B A) (length B A))
-  by exact (transitivity s99 s96).
-assert (s101 : ratio (length B C) (length A C) =N= one)
-  by exact (transitivity s100 s97).
-assert (s102 : length B C =N= length A C)
-  by exact (ratio_one B C A C s101).
-assert (s103 : length A C =N= length B C)
-  by exact (symmetry s102).
-assert (s104 : congruent A C B C)
-  by exact (len_elim A C B C s103).
-exact s104.
+assert (s96 : ratio (length B C) (length A C) =N= ratio (length C A) (length C B))
+  by exact (transitivity s5 s79).
+assert (s97 : ratio (length B C) (length A C) =N= ratio (length A C) (length B C))
+  by exact (transitivity s96 s83).
+assert (s98 : ratio (length B C) (length A C) =N= ratio (length B A) (length B A))
+  by exact (transitivity s97 s94).
+assert (s99 : ratio (length B C) (length A C) =N= one)
+  by exact (transitivity s98 s95).
+assert (s100 : length B C =N= length A C)
+  by exact (ratio_one B C A C s99).
+assert (s101 : length A C =N= length B C)
+  by exact (symmetry s100).
+assert (s102 : congruent A C B C)
+  by exact (len_elim A C B C s101).
+exact s102.
 Qed.
 
 End tangents_to_circle.

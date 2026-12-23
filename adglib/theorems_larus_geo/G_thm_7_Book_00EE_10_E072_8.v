@@ -4,7 +4,7 @@
     (TPTP-ADGlib).  Each step is a step of Larus/geo: an axiom of ADGlib
     (a field of the classes of ADGlib split by geometry) applied to terms and to earlier facts, or an
     equality step (symmetry, transitivity, substitution: the morphisms of
-    [ADGlib_equality]).  63 steps. *)
+    [ADGlib_equality]).  68 steps. *)
 
 From ADGlib Require Import ADGlib_signature.
 From ADGlib Require Import ADGlib_neutral ADGlib_neutral_2D ADGlib_euclidean ADGlib_euclidean_2D.
@@ -33,9 +33,11 @@ Theorem thm_7_book_00ee_10_e072_8 :
   not_equal A F ->
   not_equal B C ->
   not_equal C F ->
+  not_equal A B ->
+  not_equal A C ->
   fullAngle A B A F =A= fullAngle C F C A.
 Proof using All.
-intros A B D C F Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7.
+intros A B D C F Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9.
 assert (s1 : fullAngle A B A F =A= fullAngleLines (direction A B) (direction A F))
   by exact (fang_intro A B A F).
 assert (s2 : fullAngle A B A D =A= fullAngleLines (direction A B) (direction A D))
@@ -146,23 +148,33 @@ assert (s54 : direction B C =D= direction C F)
   by exact (transitivity s39 s53).
 assert (s55 : fullAngleLines (direction B C) (direction A C) =A= fullAngleLines (direction C F) (direction A C))
   by exact (fullAngleLines_morphism _ _ _ _ s54 (reflexivity _)).
-assert (s56 : direction A C =D= direction C A)
-  by exact (dir_perm A C).
-assert (s57 : fullAngleLines (direction C F) (direction A C) =A= fullAngleLines (direction C F) (direction C A))
-  by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s56).
-assert (s58 : fullAngleLines (direction B C) (direction A C) =A= fullAngleLines (direction C F) (direction C A))
-  by exact (transitivity s55 s57).
-assert (s59 : fullAngle C F C A =A= fullAngleLines (direction C F) (direction C A))
+assert (s56 : collinear A A C)
+  by exact (coll_triv A C).
+assert (s57 : collinear A C A)
+  by exact (coll_perm_1 A A C s56).
+assert (s58 : collinear C C A)
+  by exact (coll_triv C A).
+assert (s59 : not_equal C A)
+  by exact (diff_perm A C Hyp9).
+assert (s60 : direction C A =D= direction A C)
+  by exact (dir_of_coll A C C A s57 s58 Hyp9 s59).
+assert (s61 : direction A C =D= direction C A)
+  by exact (symmetry s60).
+assert (s62 : fullAngleLines (direction C F) (direction A C) =A= fullAngleLines (direction C F) (direction C A))
+  by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s61).
+assert (s63 : fullAngleLines (direction B C) (direction A C) =A= fullAngleLines (direction C F) (direction C A))
+  by exact (transitivity s55 s62).
+assert (s64 : fullAngle C F C A =A= fullAngleLines (direction C F) (direction C A))
   by exact (fang_intro C F C A).
-assert (s60 : fullAngleLines (direction C F) (direction C A) =A= fullAngle C F C A)
-  by exact (symmetry s59).
-assert (s61 : fullAngle A B A F =A= fullAngleLines (direction B C) (direction A C))
+assert (s65 : fullAngleLines (direction C F) (direction C A) =A= fullAngle C F C A)
+  by exact (symmetry s64).
+assert (s66 : fullAngle A B A F =A= fullAngleLines (direction B C) (direction A C))
   by exact (transitivity s1 s52).
-assert (s62 : fullAngle A B A F =A= fullAngleLines (direction C F) (direction C A))
-  by exact (transitivity s61 s58).
-assert (s63 : fullAngle A B A F =A= fullAngle C F C A)
-  by exact (transitivity s62 s60).
-exact s63.
+assert (s67 : fullAngle A B A F =A= fullAngleLines (direction C F) (direction C A))
+  by exact (transitivity s66 s63).
+assert (s68 : fullAngle A B A F =A= fullAngle C F C A)
+  by exact (transitivity s67 s65).
+exact s68.
 Qed.
 
 End thm_7_book_00ee_10_e072_8.

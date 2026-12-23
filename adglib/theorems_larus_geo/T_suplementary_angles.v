@@ -67,9 +67,11 @@ Context {TE   : Tarski_euclidean TnEQD TL2D}.
 Theorem suplementary_angles :
   forall (A B C : Tpoint),
   lineAngleDegrees 30 A B B C ->
+  A <> B ->
+  B <> C ->
   lineAngleDegrees 150 B C A B.
 Proof.
-intros A B C Hyp0.
+intros A B C Hyp0 Hyp1 Hyp2.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -86,12 +88,17 @@ destruct (ADGlib.ADGlib_degree_unit_model.ADGlib_constants_unit s0 u1 u2 og (ADG
    in the plane: the hypotheses and the conclusion are transported
    between the points and their coordinates. *)
 cut (forall (A B C : Point),
-  fullAngle A B B C =A= deg_30 -> fullAngle B C A B =A= deg_150).
+  fullAngle A B B C =A= deg_30 ->
+  not_equal A B ->
+  not_equal B C ->
+  fullAngle B C A B =A= deg_150).
 { intro hm0.
   pose proof (hm0 (pt A) (pt B) (pt C)
-    (proj2 (proj2 Hyp0))) as hm.
+    (proj2 (proj2 Hyp0))
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A B) Hyp1)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B C) Hyp2)) as hm.
   exact (proj2 (hk 5%nat eq_refl B C A B) (conj (proj1 (proj2 Hyp0)) (conj (proj1 Hyp0) hm))). }
-clear Hyp0 A B C.
+clear Hyp0 Hyp1 Hyp2 A B C.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_suplementary_angles.suplementary_angles adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

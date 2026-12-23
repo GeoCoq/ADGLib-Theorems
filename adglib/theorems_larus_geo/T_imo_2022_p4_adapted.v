@@ -80,9 +80,11 @@ Theorem imo_2022_p4_adapted :
   A <> E ->
   P <> S ->
   R <> S ->
+  B <> T ->
+  E <> T ->
   concyclic S P Q R.
 Proof.
-intros P A B Q R E S C D T Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19.
+intros P A B Q R E S C D T Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -117,6 +119,8 @@ cut (forall (P A B Q R E S C D T : Point),
   not_equal A E ->
   not_equal P S ->
   not_equal R S ->
+  not_equal B T ->
+  not_equal E T ->
   adg_concyclic S P Q R).
 { intro hm0.
   pose proof (hm0 (pt P) (pt A) (pt B) (pt Q) (pt R) (pt E) (pt S) (pt C) (pt D) (pt T)
@@ -139,9 +143,11 @@ cut (forall (P A B Q R E S C D T : Point),
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A B) Hyp16)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A E) Hyp17)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og P S) Hyp18)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og R S) Hyp19)) as hm.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og R S) Hyp19)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B T) Hyp20)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og E T) Hyp21)) as hm.
   exact (proj1 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og Definitions.concyclic S P Q R) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 P A B Q R E S C D T.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 P A B Q R E S C D T.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_imo_2022_p4_adapted.imo_2022_p4_adapted adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

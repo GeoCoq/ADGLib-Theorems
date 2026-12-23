@@ -62,9 +62,12 @@ Theorem gm_thm_goldstein_5 :
   forall (A B C D E : Tpoint),
   ((parallel A E D C /\ parallel A C E D /\ ~ collinear A E D) /\ perpendicular A E E D) ->
   congruent B A B C ->
-  (E <> B -> E <> D -> D <> E -> D <> B -> equalLineAngles E B E D D E D B).
+  E <> B ->
+  E <> D ->
+  D <> B ->
+  equalLineAngles E B E D D E D B.
 Proof.
-intros A B C D E Hyp0 Hyp1.
+intros A B C D E Hyp0 Hyp1 Hyp2 Hyp3 Hyp4.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -79,13 +82,21 @@ destruct (ADGlib_constants_from_GeoCoq s0 u1 u2 og u Hu) as [adg_c adg_c2].
    in the plane: the hypotheses and the conclusion are transported
    between the points and their coordinates. *)
 cut (forall (A B C D E : Point),
-  adg_rectangle A E D C -> adg_congruent B A B C -> fullAngle E B E D =A= fullAngle D E D B).
+  adg_rectangle A E D C ->
+  adg_congruent B A B C ->
+  not_equal E B ->
+  not_equal E D ->
+  not_equal D B ->
+  fullAngle E B E D =A= fullAngle D E D B).
 { intro hm0.
   pose proof (hm0 (pt A) (pt B) (pt C) (pt D) (pt E)
     (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og ADGlib.ADGlib_model.rectangleT A E D C) Hyp0)
-    (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og congruent B A B C) Hyp1)) as hm.
-  exact (fun g0_0 g0_1 g0_2 g0_3 => (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og E B E D D E D B g0_0 g0_1 g0_2 g0_3) hm)). }
-clear Hyp0 Hyp1 A B C D E.
+    (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og congruent B A B C) Hyp1)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og E B) Hyp2)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og E D) Hyp3)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og D B) Hyp4)) as hm.
+  exact (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og E B E D D E D B Hyp2 Hyp3 (not_eq_sym Hyp3) Hyp4) hm). }
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 A B C D E.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_GM_thm_goldstein_5.gm_thm_goldstein_5 adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

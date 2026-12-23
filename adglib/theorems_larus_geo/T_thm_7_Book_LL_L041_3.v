@@ -69,9 +69,11 @@ Theorem thm_7_book_ll_l041_3 :
   A <> E ->
   B <> C ->
   C <> G ->
-  (E <> C -> equalLineAngles E C C D D C C G).
+  C <> D ->
+  E <> C ->
+  equalLineAngles E C C D D C C G.
 Proof.
-intros C A B D E G Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8.
+intros C A B D E G Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -95,6 +97,8 @@ cut (forall (C A B D E G : Point),
   not_equal A E ->
   not_equal B C ->
   not_equal C G ->
+  not_equal C D ->
+  not_equal E C ->
   fullAngle E C C D =A= fullAngle D C C G).
 { intro hm0.
   pose proof (hm0 (pt C) (pt A) (pt B) (pt D) (pt E) (pt G)
@@ -106,9 +110,11 @@ cut (forall (C A B D E G : Point),
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A C) Hyp5)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A E) Hyp6)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B C) Hyp7)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C G) Hyp8)) as hm.
-  exact (fun g0_0 => (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og E C C D D C C G g0_0 (proj1 (proj2 Hyp1)) (not_eq_sym (proj1 (proj2 Hyp1))) Hyp8) hm)). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 C A B D E G.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C G) Hyp8)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C D) Hyp9)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og E C) Hyp10)) as hm.
+  exact (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og E C C D D C C G Hyp10 (proj1 (proj2 Hyp1)) (not_eq_sym (proj1 (proj2 Hyp1))) Hyp8) hm). }
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 C A B D E G.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_thm_7_Book_LL_L041_3.thm_7_book_ll_l041_3 adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

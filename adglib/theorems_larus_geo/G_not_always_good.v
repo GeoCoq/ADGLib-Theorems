@@ -4,7 +4,7 @@
     (TPTP-ADGlib).  Each step is a step of Larus/geo: an axiom of ADGlib
     (a field of the classes of ADGlib split by geometry) applied to terms and to earlier facts, or an
     equality step (symmetry, transitivity, substitution: the morphisms of
-    [ADGlib_equality]).  51 steps. *)
+    [ADGlib_equality]).  50 steps. *)
 
 From ADGlib Require Import ADGlib_signature.
 From ADGlib Require Import ADGlib_neutral ADGlib_neutral_2D ADGlib_euclidean ADGlib_euclidean_2D.
@@ -32,9 +32,10 @@ Theorem not_always_good :
   not_equal M O ->
   not_equal O R ->
   not_parallel M N O R ->
+  not_equal N O ->
   perpendicular M N O R.
 Proof using All.
-intros M B N O R Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6.
+intros M B N O R Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7.
 assert (s1 : collinear M M N)
   by exact (coll_triv M N).
 assert (s2 : collinear M N M)
@@ -81,63 +82,61 @@ assert (s22 : length O N =N= length M O)
   by exact (transitivity s21 s19).
 assert (s23 : length O N =N= length O M)
   by exact (transitivity s22 s20).
-assert (s24 : nonzero (length M O))
-  by exact (nz_intro M O Hyp4).
-assert (s25 : length M O =N= length B O)
-  by exact (symmetry s19).
-assert (s26 : length B O =N= length N O)
-  by exact (symmetry s18).
-assert (s27 : length M O =N= length N O)
-  by exact (transitivity s25 s26).
-assert (s28 : nonzero (length N O))
-  by exact (nonzero_morphism _ _ s27 s24).
-assert (s29 : not_equal N O)
-  by exact (nz_elim N O s28).
-assert (s30 : fullAngleLines (direction O N) (direction N M) =A= fullAngleLines (direction N M) (direction O M))
-  by exact (iso_base_angles O N M s23 s4 s29 Hyp4).
-assert (s31 : fullAngleLines (direction N M) (direction O M) =A= fullAngleLines (direction O N) (direction N M))
+assert (s24 : fullAngleLines (direction O N) (direction N M) =A= fullAngleLines (direction N M) (direction O M))
+  by exact (iso_base_angles O N M s23 s4 Hyp7 Hyp4).
+assert (s25 : fullAngleLines (direction N M) (direction O M) =A= fullAngleLines (direction O N) (direction N M))
+  by exact (symmetry s24).
+assert (s26 : collinear N N O)
+  by exact (coll_triv N O).
+assert (s27 : collinear N O N)
+  by exact (coll_perm_1 N N O s26).
+assert (s28 : collinear O O N)
+  by exact (coll_triv O N).
+assert (s29 : not_equal O N)
+  by exact (diff_perm N O Hyp7).
+assert (s30 : direction O N =D= direction N O)
+  by exact (dir_of_coll N O O N s27 s28 Hyp7 s29).
+assert (s31 : direction N O =D= direction O N)
   by exact (symmetry s30).
-assert (s32 : direction N O =D= direction O N)
-  by exact (dir_perm N O).
-assert (s33 : fullAngleLines (direction N O) (direction M N) =A= fullAngleLines (direction O N) (direction M N))
-  by exact (fullAngleLines_morphism _ _ _ _ s32 (reflexivity _)).
-assert (s34 : fullAngleLines (direction O N) (direction M N) =A= fullAngleLines (direction O N) (direction N M))
+assert (s32 : fullAngleLines (direction N O) (direction M N) =A= fullAngleLines (direction O N) (direction M N))
+  by exact (fullAngleLines_morphism _ _ _ _ s31 (reflexivity _)).
+assert (s33 : fullAngleLines (direction O N) (direction M N) =A= fullAngleLines (direction O N) (direction N M))
   by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s6).
-assert (s35 : fullAngleLines (direction N O) (direction M N) =A= fullAngleLines (direction O N) (direction N M))
-  by exact (transitivity s33 s34).
-assert (s36 : fullAngleLines (direction O N) (direction N M) =A= fullAngleLines (direction N O) (direction M N))
-  by exact (symmetry s35).
-assert (s37 : fullAngleLines (direction M N) (direction M O) =A= fullAngleLines (direction O N) (direction N M))
-  by exact (transitivity s15 s31).
-assert (s38 : fullAngleLines (direction M N) (direction M O) =A= fullAngleLines (direction N O) (direction M N))
-  by exact (transitivity s37 s36).
-assert (s39 : fullAngle M O O R =A= fullAngleLines (direction M O) (direction O R))
+assert (s34 : fullAngleLines (direction N O) (direction M N) =A= fullAngleLines (direction O N) (direction N M))
+  by exact (transitivity s32 s33).
+assert (s35 : fullAngleLines (direction O N) (direction N M) =A= fullAngleLines (direction N O) (direction M N))
+  by exact (symmetry s34).
+assert (s36 : fullAngleLines (direction M N) (direction M O) =A= fullAngleLines (direction O N) (direction N M))
+  by exact (transitivity s15 s25).
+assert (s37 : fullAngleLines (direction M N) (direction M O) =A= fullAngleLines (direction N O) (direction M N))
+  by exact (transitivity s36 s35).
+assert (s38 : fullAngle M O O R =A= fullAngleLines (direction M O) (direction O R))
   by exact (fang_intro M O O R).
-assert (s40 : fullAngleLines (direction M O) (direction O R) =A= fullAngle M O O R)
-  by exact (symmetry s39).
-assert (s41 : fullAngle O R N O =A= fullAngleLines (direction O R) (direction N O))
+assert (s39 : fullAngleLines (direction M O) (direction O R) =A= fullAngle M O O R)
+  by exact (symmetry s38).
+assert (s40 : fullAngle O R N O =A= fullAngleLines (direction O R) (direction N O))
   by exact (fang_intro O R N O).
-assert (s42 : fullAngleLines (direction M O) (direction O R) =A= fullAngle O R N O)
-  by exact (transitivity s40 Hyp2).
-assert (s43 : fullAngleLines (direction M O) (direction O R) =A= fullAngleLines (direction O R) (direction N O))
-  by exact (transitivity s42 s41).
-assert (s44 : fullAngleLines (direction M N) (direction O R) =A= fullAngleLines (direction O R) (direction M N))
-  by exact (ang_exchange M N M O N O M N O R O R s38 s43).
-assert (s45 : plus (fullAngleLines (direction M N) (direction O R)) (fullAngleLines (direction M N) (direction O R)) =A= plus (fullAngleLines (direction M N) (direction O R)) (fullAngleLines (direction O R) (direction M N)))
-  by exact (plus_morphism _ _ _ _ (reflexivity _) s44).
-assert (s46 : plus (fullAngleLines (direction M N) (direction O R)) (fullAngleLines (direction O R) (direction M N)) =A= fullAngleLines (direction M N) (direction M N))
+assert (s41 : fullAngleLines (direction M O) (direction O R) =A= fullAngle O R N O)
+  by exact (transitivity s39 Hyp2).
+assert (s42 : fullAngleLines (direction M O) (direction O R) =A= fullAngleLines (direction O R) (direction N O))
+  by exact (transitivity s41 s40).
+assert (s43 : fullAngleLines (direction M N) (direction O R) =A= fullAngleLines (direction O R) (direction M N))
+  by exact (ang_exchange M N M O N O M N O R O R s37 s42).
+assert (s44 : plus (fullAngleLines (direction M N) (direction O R)) (fullAngleLines (direction M N) (direction O R)) =A= plus (fullAngleLines (direction M N) (direction O R)) (fullAngleLines (direction O R) (direction M N)))
+  by exact (plus_morphism _ _ _ _ (reflexivity _) s43).
+assert (s45 : plus (fullAngleLines (direction M N) (direction O R)) (fullAngleLines (direction O R) (direction M N)) =A= fullAngleLines (direction M N) (direction M N))
   by exact (ang_add M N O R M N).
-assert (s47 : fullAngleLines (direction M N) (direction M N) =A= deg_0)
+assert (s46 : fullAngleLines (direction M N) (direction M N) =A= deg_0)
   by exact (ang_self M N).
-assert (s48 : plus (fullAngleLines (direction M N) (direction O R)) (fullAngleLines (direction M N) (direction O R)) =A= fullAngleLines (direction M N) (direction M N))
-  by exact (transitivity s45 s46).
-assert (s49 : plus (fullAngleLines (direction M N) (direction O R)) (fullAngleLines (direction M N) (direction O R)) =A= deg_0)
-  by exact (transitivity s48 s47).
-assert (s50 : fullAngleLines (direction M N) (direction O R) =A= deg_90)
-  by exact (perp_of_double_angle M N O R s49 Hyp6 Hyp3 Hyp5).
-assert (s51 : perpendicular M N O R)
-  by exact (perp_intro M N O R s50 Hyp3 Hyp5).
-exact s51.
+assert (s47 : plus (fullAngleLines (direction M N) (direction O R)) (fullAngleLines (direction M N) (direction O R)) =A= fullAngleLines (direction M N) (direction M N))
+  by exact (transitivity s44 s45).
+assert (s48 : plus (fullAngleLines (direction M N) (direction O R)) (fullAngleLines (direction M N) (direction O R)) =A= deg_0)
+  by exact (transitivity s47 s46).
+assert (s49 : fullAngleLines (direction M N) (direction O R) =A= deg_90)
+  by exact (perp_of_double_angle M N O R s48 Hyp6 Hyp3 Hyp5).
+assert (s50 : perpendicular M N O R)
+  by exact (perp_intro M N O R s49 Hyp3 Hyp5).
+exact s50.
 Qed.
 
 End not_always_good.

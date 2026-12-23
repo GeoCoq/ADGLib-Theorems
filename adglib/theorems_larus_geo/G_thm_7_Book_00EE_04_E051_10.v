@@ -94,9 +94,10 @@ assert (s27 : fullAngleLines (direction A C) (direction E F) =A= inverse (fullAn
   by exact (ang_antisym E F A C).
 assert (s28 : not_equal E F)
   by exact (diff_of_ncoll_3 B E F Hyp5).
-destruct (foot_elim E F A C Hyp4 s28 Hyp8) as [s29_1 s29_2].
+assert (s29 : perpendicular E F A C)
+  by exact (foot_elim E F A C Hyp4 s28 Hyp8).
 assert (s30 : fullAngleLines (direction E F) (direction A C) =A= deg_90)
-  by exact (perp_elim E F A C s29_2).
+  by exact (perp_elim E F A C s29).
 assert (s31 : inverse (fullAngleLines (direction E F) (direction A C)) =A= inverse deg_90)
   by exact (inverse_morphism _ _ s30).
 assert (s32 : inverse deg_90 =A= deg_90)

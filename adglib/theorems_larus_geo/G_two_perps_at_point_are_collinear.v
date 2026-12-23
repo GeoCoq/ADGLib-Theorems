@@ -29,9 +29,10 @@ Theorem two_perps_at_point_are_collinear :
   perpendicular A B A O1 ->
   not_equal A O ->
   not_equal A O1 ->
+  not_equal A B ->
   collinear O1 A O.
 Proof using All.
-intros A B O O1 Hyp0 Hyp1 Hyp2 Hyp3.
+intros A B O O1 Hyp0 Hyp1 Hyp2 Hyp3 Hyp4.
 assert (s1 : plus (fullAngleLines (direction A O) (direction A B)) (fullAngleLines (direction A B) (direction A O1)) =A= fullAngleLines (direction A O) (direction A O1))
   by exact (ang_add A O A B A O1).
 assert (s2 : fullAngleLines (direction A O) (direction A O1) =A= plus (fullAngleLines (direction A O) (direction A B)) (fullAngleLines (direction A B) (direction A O1)))

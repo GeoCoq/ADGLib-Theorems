@@ -4,7 +4,7 @@
     (TPTP-ADGlib).  Each step is a step of Larus/geo: an axiom of ADGlib
     (a field of the classes of ADGlib split by geometry) applied to terms and to earlier facts, or an
     equality step (symmetry, transitivity, substitution: the morphisms of
-    [ADGlib_equality]).  379 steps. *)
+    [ADGlib_equality]).  378 steps. *)
 
 From ADGlib Require Import ADGlib_signature.
 From ADGlib Require Import ADGlib_neutral ADGlib_neutral_2D ADGlib_euclidean ADGlib_euclidean_2D.
@@ -41,9 +41,10 @@ Theorem examples_complete2_unsolved_complete_005_other_unsolved_e046_10_gex :
   not_equal B F ->
   not_equal C D ->
   not_equal E G ->
+  not_equal B G ->
   congruent D E E G.
 Proof using All.
-intros F A B C D G E Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15.
+intros F A B C D G E Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16.
 assert (s1 : nonzero (length D E))
   by exact (nz_intro D E Hyp9).
 assert (s2 : nonzero (length E G))
@@ -434,375 +435,373 @@ assert (s194 : plus (fullAngleLines (direction B D) (direction B G)) (fullAngleL
   by exact (transitivity s193 s127).
 assert (s195 : not_parallel B D B G)
   by exact (npara_of_ncoll B D G Hyp7).
-assert (s196 : not_equal B G)
-  by exact (diff_of_ncoll_2 B D G Hyp7).
-assert (s197 : fullAngleLines (direction B D) (direction B G) =A= deg_90)
-  by exact (perp_of_double_angle B D B G s194 s195 s120 s196).
-assert (s198 : fullAngleLines (direction D B) (direction B G) =A= deg_90)
-  by exact (transitivity s123 s197).
-assert (s199 : concyclic E D G B)
-  by exact (cyc_of_right_angles D G B E s198 s68 s121 s196 Hyp9 Hyp15).
-assert (s200 : not_collinear D B G)
+assert (s196 : fullAngleLines (direction B D) (direction B G) =A= deg_90)
+  by exact (perp_of_double_angle B D B G s194 s195 s120 Hyp16).
+assert (s197 : fullAngleLines (direction D B) (direction B G) =A= deg_90)
+  by exact (transitivity s123 s196).
+assert (s198 : concyclic E D G B)
+  by exact (cyc_of_right_angles D G B E s197 s68 s121 Hyp16 Hyp9 Hyp15).
+assert (s199 : not_collinear D B G)
   by exact (ncoll_perm_1 B D G Hyp7).
-assert (s201 : not_collinear D G B)
-  by exact (ncoll_perm_2 D B G s200).
-assert (s202 : fullAngleLines (direction D G) (direction G E) =A= fullAngleLines (direction D B) (direction B E))
-  by exact (cyc_elim_3 D G B E s199 s201 Hyp9 s49 Hyp12).
-assert (s203 : fullAngleLines (direction D B) (direction B E) =A= fullAngleLines (direction B D) (direction B E))
+assert (s200 : not_collinear D G B)
+  by exact (ncoll_perm_2 D B G s199).
+assert (s201 : fullAngleLines (direction D G) (direction G E) =A= fullAngleLines (direction D B) (direction B E))
+  by exact (cyc_elim_3 D G B E s198 s200 Hyp9 s49 Hyp12).
+assert (s202 : fullAngleLines (direction D B) (direction B E) =A= fullAngleLines (direction B D) (direction B E))
   by exact (fullAngleLines_morphism _ _ _ _ s122 (reflexivity _)).
-assert (s204 : collinear B E A)
+assert (s203 : collinear B E A)
   by exact (mid_elim_2 E A B Hyp4 Hyp8).
-assert (s205 : collinear E B A)
-  by exact (coll_perm_2 B E A s204).
-assert (s206 : collinear E B F)
-  by exact (coll_trans B A F E s72 s205 s75).
-assert (s207 : direction B F =D= direction B E)
-  by exact (dir_of_coll B E B F s78 s206 Hyp12 Hyp13).
-assert (s208 : direction B E =D= direction B F)
-  by exact (symmetry s207).
-assert (s209 : fullAngleLines (direction B D) (direction B E) =A= fullAngleLines (direction B D) (direction B F))
-  by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s208).
-assert (s210 : fullAngleLines (direction D B) (direction B E) =A= fullAngleLines (direction B D) (direction B F))
-  by exact (transitivity s203 s209).
-assert (s211 : fullAngleLines (direction B D) (direction F B) =A= fullAngleLines (direction B D) (direction B F))
+assert (s204 : collinear E B A)
+  by exact (coll_perm_2 B E A s203).
+assert (s205 : collinear E B F)
+  by exact (coll_trans B A F E s72 s204 s75).
+assert (s206 : direction B F =D= direction B E)
+  by exact (dir_of_coll B E B F s78 s205 Hyp12 Hyp13).
+assert (s207 : direction B E =D= direction B F)
+  by exact (symmetry s206).
+assert (s208 : fullAngleLines (direction B D) (direction B E) =A= fullAngleLines (direction B D) (direction B F))
+  by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s207).
+assert (s209 : fullAngleLines (direction D B) (direction B E) =A= fullAngleLines (direction B D) (direction B F))
+  by exact (transitivity s202 s208).
+assert (s210 : fullAngleLines (direction B D) (direction F B) =A= fullAngleLines (direction B D) (direction B F))
   by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s83).
-assert (s212 : fullAngleLines (direction B D) (direction B F) =A= fullAngleLines (direction B D) (direction F B))
-  by exact (symmetry s211).
-assert (s213 : fullAngleLines (direction D G) (direction G E) =A= fullAngleLines (direction B D) (direction B F))
-  by exact (transitivity s202 s210).
-assert (s214 : fullAngleLines (direction D G) (direction G E) =A= fullAngleLines (direction B D) (direction F B))
-  by exact (transitivity s213 s212).
-assert (s215 : fullAngleLines (direction D G) (direction G E) =A= inverse (fullAngleLines (direction F B) (direction B D)))
-  by exact (transitivity s214 s124).
-assert (s216 : fullAngleLines (direction D G) (direction G E) =A= inverse (fullAngleLines (direction A C) (direction F B)))
-  by exact (transitivity s215 s169).
-assert (s217 : fullAngleLines (direction D G) (direction G E) =A= fullAngleLines (direction F B) (direction A C))
-  by exact (transitivity s216 s171).
-assert (s218 : fullAngleLines (direction D G) (direction G E) =A= fullAngleLines (direction B C) (direction B D))
-  by exact (transitivity s217 s154).
-assert (s219 : plus deg_90 (fullAngleLines (direction D G) (direction G E)) =A= plus deg_90 (fullAngleLines (direction B C) (direction B D)))
-  by exact (plus_morphism _ _ _ _ (reflexivity _) s218).
-assert (s220 : plus deg_90 (fullAngleLines (direction B C) (direction B D)) =A= plus (fullAngleLines (direction B C) (direction B D)) deg_90)
+assert (s211 : fullAngleLines (direction B D) (direction B F) =A= fullAngleLines (direction B D) (direction F B))
+  by exact (symmetry s210).
+assert (s212 : fullAngleLines (direction D G) (direction G E) =A= fullAngleLines (direction B D) (direction B F))
+  by exact (transitivity s201 s209).
+assert (s213 : fullAngleLines (direction D G) (direction G E) =A= fullAngleLines (direction B D) (direction F B))
+  by exact (transitivity s212 s211).
+assert (s214 : fullAngleLines (direction D G) (direction G E) =A= inverse (fullAngleLines (direction F B) (direction B D)))
+  by exact (transitivity s213 s124).
+assert (s215 : fullAngleLines (direction D G) (direction G E) =A= inverse (fullAngleLines (direction A C) (direction F B)))
+  by exact (transitivity s214 s169).
+assert (s216 : fullAngleLines (direction D G) (direction G E) =A= fullAngleLines (direction F B) (direction A C))
+  by exact (transitivity s215 s171).
+assert (s217 : fullAngleLines (direction D G) (direction G E) =A= fullAngleLines (direction B C) (direction B D))
+  by exact (transitivity s216 s154).
+assert (s218 : plus deg_90 (fullAngleLines (direction D G) (direction G E)) =A= plus deg_90 (fullAngleLines (direction B C) (direction B D)))
+  by exact (plus_morphism _ _ _ _ (reflexivity _) s217).
+assert (s219 : plus deg_90 (fullAngleLines (direction B C) (direction B D)) =A= plus (fullAngleLines (direction B C) (direction B D)) deg_90)
   by exact (ang_plus90_comm B C B D).
-assert (s221 : fullAngleLines (direction A C) (direction F B) =A= fullAngleLines (direction A C) (direction A B))
+assert (s220 : fullAngleLines (direction A C) (direction F B) =A= fullAngleLines (direction A C) (direction A B))
   by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s142).
-assert (s222 : fullAngleLines (direction D G) (direction D E) =A= plus deg_90 (fullAngleLines (direction D G) (direction G E)))
+assert (s221 : fullAngleLines (direction D G) (direction D E) =A= plus deg_90 (fullAngleLines (direction D G) (direction G E)))
   by exact (transitivity s114 s116).
-assert (s223 : fullAngleLines (direction D G) (direction D E) =A= plus deg_90 (fullAngleLines (direction B C) (direction B D)))
+assert (s222 : fullAngleLines (direction D G) (direction D E) =A= plus deg_90 (fullAngleLines (direction B C) (direction B D)))
+  by exact (transitivity s221 s218).
+assert (s223 : fullAngleLines (direction D G) (direction D E) =A= plus (fullAngleLines (direction B C) (direction B D)) deg_90)
   by exact (transitivity s222 s219).
-assert (s224 : fullAngleLines (direction D G) (direction D E) =A= plus (fullAngleLines (direction B C) (direction B D)) deg_90)
-  by exact (transitivity s223 s220).
-assert (s225 : fullAngleLines (direction D G) (direction D E) =A= plus (fullAngleLines (direction A C) (direction B C)) deg_90)
-  by exact (transitivity s224 s159).
-assert (s226 : fullAngleLines (direction D G) (direction D E) =A= fullAngleLines (direction A C) (direction F B))
-  by exact (transitivity s225 s166).
-assert (s227 : fullAngleLines (direction D G) (direction D E) =A= fullAngleLines (direction A C) (direction A B))
-  by exact (transitivity s226 s221).
-assert (s228 : not_collinear D E G)
+assert (s224 : fullAngleLines (direction D G) (direction D E) =A= plus (fullAngleLines (direction A C) (direction B C)) deg_90)
+  by exact (transitivity s223 s159).
+assert (s225 : fullAngleLines (direction D G) (direction D E) =A= fullAngleLines (direction A C) (direction F B))
+  by exact (transitivity s224 s166).
+assert (s226 : fullAngleLines (direction D G) (direction D E) =A= fullAngleLines (direction A C) (direction A B))
+  by exact (transitivity s225 s220).
+assert (s227 : not_collinear D E G)
   by exact (ncoll_of_perp D E G Hyp6 Hyp9 Hyp15).
-assert (s229 : not_collinear E D G)
-  by exact (ncoll_perm_1 D E G s228).
-assert (s230 : not_collinear E G D)
-  by exact (ncoll_perm_2 E D G s229).
-assert (s231 : not_collinear G E D)
-  by exact (ncoll_perm_1 E G D s230).
-assert (s232 : not_equal D G)
+assert (s228 : not_collinear E D G)
+  by exact (ncoll_perm_1 D E G s227).
+assert (s229 : not_collinear E G D)
+  by exact (ncoll_perm_2 E D G s228).
+assert (s230 : not_collinear G E D)
+  by exact (ncoll_perm_1 E G D s229).
+assert (s231 : not_equal D G)
   by exact (diff_of_ncoll_3 B D G Hyp7).
-assert (s233 : not_equal G D)
-  by exact (diff_perm D G s232).
-assert (s234 : not_equal C A)
+assert (s232 : not_equal G D)
+  by exact (diff_perm D G s231).
+assert (s233 : not_equal C A)
   by exact (diff_perm A C s138).
-assert (s235 : similarTrianglesDirectly G E D C B A)
-  by exact (simd_of_aa E G D B C A s106 s227 s231 s49 s233 s56 s139 s234 s75).
-assert (s236 : ratio (length E G) (length E D) =N= ratio (length B C) (length B A))
-  by exact (simd_prop_4 G E D C B A s235 s49 s233 s56 s139 s234 s75).
-assert (s237 : length B C =N= length A B)
+assert (s234 : similarTrianglesDirectly G E D C B A)
+  by exact (simd_of_aa E G D B C A s106 s226 s230 s49 s232 s56 s139 s233 s75).
+assert (s235 : ratio (length E G) (length E D) =N= ratio (length B C) (length B A))
+  by exact (simd_prop_4 G E D C B A s234 s49 s232 s56 s139 s233 s75).
+assert (s236 : length B C =N= length A B)
   by exact (symmetry s135).
-assert (s238 : ratio (length B C) (length B A) =N= ratio (length A B) (length B A))
-  by exact (ratio_morphism _ _ _ _ s237 (reflexivity _)).
-assert (s239 : ratio (length A B) (length B A) =N= ratio (length A B) (length A B))
+assert (s237 : ratio (length B C) (length B A) =N= ratio (length A B) (length B A))
+  by exact (ratio_morphism _ _ _ _ s236 (reflexivity _)).
+assert (s238 : ratio (length A B) (length B A) =N= ratio (length A B) (length A B))
   by exact (ratio_morphism _ _ _ _ (reflexivity _) s134).
-assert (s240 : ratio (length B C) (length B A) =N= ratio (length A B) (length A B))
-  by exact (transitivity s238 s239).
-assert (s241 : ratio (length A B) (length A B) =N= one)
+assert (s239 : ratio (length B C) (length B A) =N= ratio (length A B) (length A B))
+  by exact (transitivity s237 s238).
+assert (s240 : ratio (length A B) (length A B) =N= one)
   by exact (ratio_self A B).
-assert (s242 : one =N= r_1_1)
+assert (s241 : one =N= r_1_1)
   by exact one_r1_1.
-assert (s243 : ratio l_6_1 l_6_1 =N= r_1_1)
+assert (s242 : ratio l_6_1 l_6_1 =N= r_1_1)
   by exact ratio_l6_l6.
-assert (s244 : r_1_1 =N= ratio l_6_1 l_6_1)
-  by exact (symmetry s243).
-assert (s245 : ratio (length G E) (length D E) =N= ratio (length B C) (length B A))
-  by exact (transitivity s45 s236).
-assert (s246 : ratio (length G E) (length D E) =N= ratio (length A B) (length A B))
-  by exact (transitivity s245 s240).
-assert (s247 : ratio (length G E) (length D E) =N= one)
-  by exact (transitivity s246 s241).
-assert (s248 : ratio (length G E) (length D E) =N= r_1_1)
-  by exact (transitivity s247 s242).
-assert (s249 : ratio (length G E) (length D E) =N= ratio l_6_1 l_6_1)
-  by exact (transitivity s248 s244).
-assert (s250 : times (ratio (length G E) (length D E)) (signedRatio F B B F) =N= times (ratio l_6_1 l_6_1) (signedRatio F B B F))
-  by exact (times_morphism _ _ _ _ s249 (reflexivity _)).
-assert (s251 : r_1_1 =N= one)
+assert (s243 : r_1_1 =N= ratio l_6_1 l_6_1)
   by exact (symmetry s242).
-assert (s252 : ratio l_6_1 l_6_1 =N= one)
-  by exact (transitivity s243 s251).
-assert (s253 : ratio l_6_1 l_6_1 =N= signedRatio A B A B)
-  by exact (transitivity s252 s28).
-assert (s254 : negate (ratio l_6_1 l_6_1) =N= negate (signedRatio A B A B))
-  by exact (negate_morphism _ _ s253).
-assert (s255 : negate (signedRatio A B A B) =N= negate (ratio l_6_1 l_6_1))
-  by exact (symmetry s254).
-assert (s256 : nonzero l_6_1)
+assert (s244 : ratio (length G E) (length D E) =N= ratio (length B C) (length B A))
+  by exact (transitivity s45 s235).
+assert (s245 : ratio (length G E) (length D E) =N= ratio (length A B) (length A B))
+  by exact (transitivity s244 s239).
+assert (s246 : ratio (length G E) (length D E) =N= one)
+  by exact (transitivity s245 s240).
+assert (s247 : ratio (length G E) (length D E) =N= r_1_1)
+  by exact (transitivity s246 s241).
+assert (s248 : ratio (length G E) (length D E) =N= ratio l_6_1 l_6_1)
+  by exact (transitivity s247 s243).
+assert (s249 : times (ratio (length G E) (length D E)) (signedRatio F B B F) =N= times (ratio l_6_1 l_6_1) (signedRatio F B B F))
+  by exact (times_morphism _ _ _ _ s248 (reflexivity _)).
+assert (s250 : r_1_1 =N= one)
+  by exact (symmetry s241).
+assert (s251 : ratio l_6_1 l_6_1 =N= one)
+  by exact (transitivity s242 s250).
+assert (s252 : ratio l_6_1 l_6_1 =N= signedRatio A B A B)
+  by exact (transitivity s251 s28).
+assert (s253 : negate (ratio l_6_1 l_6_1) =N= negate (signedRatio A B A B))
+  by exact (negate_morphism _ _ s252).
+assert (s254 : negate (signedRatio A B A B) =N= negate (ratio l_6_1 l_6_1))
+  by exact (symmetry s253).
+assert (s255 : nonzero l_6_1)
   by exact nz_l6.
-assert (s257 : ratio l_6_1 (negate l_6_1) =N= negate (ratio l_6_1 l_6_1))
-  by exact (ratio_negate_right l_6_1 l_6_1 s256 s256).
-assert (s258 : negate (ratio l_6_1 l_6_1) =N= ratio l_6_1 (negate l_6_1))
-  by exact (symmetry s257).
-assert (s259 : signedRatio F B B F =N= negate (ratio l_6_1 l_6_1))
-  by exact (transitivity s37 s255).
-assert (s260 : signedRatio F B B F =N= ratio l_6_1 (negate l_6_1))
-  by exact (transitivity s259 s258).
-assert (s261 : times (ratio l_6_1 l_6_1) (signedRatio F B B F) =N= times (ratio l_6_1 l_6_1) (ratio l_6_1 (negate l_6_1)))
-  by exact (times_morphism _ _ _ _ (reflexivity _) s260).
-assert (s262 : times (ratio (length G E) (length D E)) (signedRatio F B B F) =N= times (ratio l_6_1 l_6_1) (ratio l_6_1 (negate l_6_1)))
-  by exact (transitivity s250 s261).
-assert (s263 : times (ratio l_6_1 l_6_1) (ratio l_6_1 (negate l_6_1)) =N= ratio l_6_1 (negate l_6_1))
-  by exact (ratio_mul_gen l_6_1 l_6_1 (negate l_6_1) s256).
-assert (s264 : vec B A =V= vec B A)
+assert (s256 : ratio l_6_1 (negate l_6_1) =N= negate (ratio l_6_1 l_6_1))
+  by exact (ratio_negate_right l_6_1 l_6_1 s255 s255).
+assert (s257 : negate (ratio l_6_1 l_6_1) =N= ratio l_6_1 (negate l_6_1))
+  by exact (symmetry s256).
+assert (s258 : signedRatio F B B F =N= negate (ratio l_6_1 l_6_1))
+  by exact (transitivity s37 s254).
+assert (s259 : signedRatio F B B F =N= ratio l_6_1 (negate l_6_1))
+  by exact (transitivity s258 s257).
+assert (s260 : times (ratio l_6_1 l_6_1) (signedRatio F B B F) =N= times (ratio l_6_1 l_6_1) (ratio l_6_1 (negate l_6_1)))
+  by exact (times_morphism _ _ _ _ (reflexivity _) s259).
+assert (s261 : times (ratio (length G E) (length D E)) (signedRatio F B B F) =N= times (ratio l_6_1 l_6_1) (ratio l_6_1 (negate l_6_1)))
+  by exact (transitivity s249 s260).
+assert (s262 : times (ratio l_6_1 l_6_1) (ratio l_6_1 (negate l_6_1)) =N= ratio l_6_1 (negate l_6_1))
+  by exact (ratio_mul_gen l_6_1 l_6_1 (negate l_6_1) s255).
+assert (s263 : vec B A =V= vec B A)
   by exact (reflexivity (vec B A)).
-assert (s265 : signedRatio B A B A =N= one)
-  by exact (vec_sr_one B A B A s264 s75).
-assert (s266 : signedRatio B A B A =N= signedRatio A B A B)
-  by exact (transitivity s265 s28).
-assert (s267 : negate (signedRatio B A B A) =N= negate (signedRatio A B A B))
-  by exact (negate_morphism _ _ s266).
-assert (s268 : negate (signedRatio A B A B) =N= negate (signedRatio B A B A))
-  by exact (symmetry s267).
-assert (s269 : signedRatio A B B A =N= negate (signedRatio B A B A))
+assert (s264 : signedRatio B A B A =N= one)
+  by exact (vec_sr_one B A B A s263 s75).
+assert (s265 : signedRatio B A B A =N= signedRatio A B A B)
+  by exact (transitivity s264 s28).
+assert (s266 : negate (signedRatio B A B A) =N= negate (signedRatio A B A B))
+  by exact (negate_morphism _ _ s265).
+assert (s267 : negate (signedRatio A B A B) =N= negate (signedRatio B A B A))
+  by exact (symmetry s266).
+assert (s268 : signedRatio A B B A =N= negate (signedRatio B A B A))
   by exact (sr_reverse_first B A B A s75).
-assert (s270 : negate (signedRatio B A B A) =N= signedRatio A B B A)
-  by exact (symmetry s269).
-assert (s271 : ratio (negate (length G E)) (length D E) =N= times (ratio (length G E) (length D E)) (ratio (length D E) (negate (length D E))))
+assert (s269 : negate (signedRatio B A B A) =N= signedRatio A B B A)
+  by exact (symmetry s268).
+assert (s270 : ratio (negate (length G E)) (length D E) =N= times (ratio (length G E) (length D E)) (ratio (length D E) (negate (length D E))))
   by exact (transitivity s18 s22).
-assert (s272 : ratio (negate (length G E)) (length D E) =N= times (ratio (length G E) (length D E)) (signedRatio F B B F))
-  by exact (transitivity s271 s41).
-assert (s273 : ratio (negate (length G E)) (length D E) =N= times (ratio l_6_1 l_6_1) (ratio l_6_1 (negate l_6_1)))
+assert (s271 : ratio (negate (length G E)) (length D E) =N= times (ratio (length G E) (length D E)) (signedRatio F B B F))
+  by exact (transitivity s270 s41).
+assert (s272 : ratio (negate (length G E)) (length D E) =N= times (ratio l_6_1 l_6_1) (ratio l_6_1 (negate l_6_1)))
+  by exact (transitivity s271 s261).
+assert (s273 : ratio (negate (length G E)) (length D E) =N= ratio l_6_1 (negate l_6_1))
   by exact (transitivity s272 s262).
-assert (s274 : ratio (negate (length G E)) (length D E) =N= ratio l_6_1 (negate l_6_1))
-  by exact (transitivity s273 s263).
-assert (s275 : ratio (negate (length G E)) (length D E) =N= negate (ratio l_6_1 l_6_1))
-  by exact (transitivity s274 s257).
-assert (s276 : ratio (negate (length G E)) (length D E) =N= negate (signedRatio A B A B))
-  by exact (transitivity s275 s254).
-assert (s277 : ratio (negate (length G E)) (length D E) =N= negate (signedRatio B A B A))
-  by exact (transitivity s276 s268).
-assert (s278 : ratio (negate (length G E)) (length D E) =N= signedRatio A B B A)
-  by exact (transitivity s277 s270).
-assert (s279 : reciprocal (ratio (negate (length G E)) (length D E)) =N= reciprocal (signedRatio A B B A))
-  by exact (reciprocal_morphism _ _ s278).
-assert (s280 : parallel A B B A)
+assert (s274 : ratio (negate (length G E)) (length D E) =N= negate (ratio l_6_1 l_6_1))
+  by exact (transitivity s273 s256).
+assert (s275 : ratio (negate (length G E)) (length D E) =N= negate (signedRatio A B A B))
+  by exact (transitivity s274 s253).
+assert (s276 : ratio (negate (length G E)) (length D E) =N= negate (signedRatio B A B A))
+  by exact (transitivity s275 s267).
+assert (s277 : ratio (negate (length G E)) (length D E) =N= signedRatio A B B A)
+  by exact (transitivity s276 s269).
+assert (s278 : reciprocal (ratio (negate (length G E)) (length D E)) =N= reciprocal (signedRatio A B B A))
+  by exact (reciprocal_morphism _ _ s277).
+assert (s279 : parallel A B B A)
   by exact (para_intro A B B A s87 Hyp8 s75).
-assert (s281 : signedRatio B A A B =N= reciprocal (signedRatio A B B A))
-  by exact (sr_inverse A B B A s280 Hyp8 s75).
-assert (s282 : reciprocal (signedRatio A B B A) =N= signedRatio B A A B)
-  by exact (symmetry s281).
-assert (s283 : signedRatio B A A B =N= negate (signedRatio A B A B))
+assert (s280 : signedRatio B A A B =N= reciprocal (signedRatio A B B A))
+  by exact (sr_inverse A B B A s279 Hyp8 s75).
+assert (s281 : reciprocal (signedRatio A B B A) =N= signedRatio B A A B)
+  by exact (symmetry s280).
+assert (s282 : signedRatio B A A B =N= negate (signedRatio A B A B))
   by exact (sr_reverse_first A B A B Hyp8).
-assert (s284 : ratio (negate l_6_1) l_6_1 =N= negate (ratio l_6_1 l_6_1))
-  by exact (ratio_negate_left l_6_1 l_6_1 s256 s256).
-assert (s285 : negate (ratio l_6_1 l_6_1) =N= ratio (negate l_6_1) l_6_1)
-  by exact (symmetry s284).
-assert (s286 : ratio (negate (length D E)) (length G E) =N= reciprocal (ratio (negate (length G E)) (length D E)))
+assert (s283 : ratio (negate l_6_1) l_6_1 =N= negate (ratio l_6_1 l_6_1))
+  by exact (ratio_negate_left l_6_1 l_6_1 s255 s255).
+assert (s284 : negate (ratio l_6_1 l_6_1) =N= ratio (negate l_6_1) l_6_1)
+  by exact (symmetry s283).
+assert (s285 : ratio (negate (length D E)) (length G E) =N= reciprocal (ratio (negate (length G E)) (length D E)))
   by exact (transitivity s14 s20).
-assert (s287 : ratio (negate (length D E)) (length G E) =N= reciprocal (signedRatio A B B A))
-  by exact (transitivity s286 s279).
-assert (s288 : ratio (negate (length D E)) (length G E) =N= signedRatio B A A B)
+assert (s286 : ratio (negate (length D E)) (length G E) =N= reciprocal (signedRatio A B B A))
+  by exact (transitivity s285 s278).
+assert (s287 : ratio (negate (length D E)) (length G E) =N= signedRatio B A A B)
+  by exact (transitivity s286 s281).
+assert (s288 : ratio (negate (length D E)) (length G E) =N= negate (signedRatio A B A B))
   by exact (transitivity s287 s282).
-assert (s289 : ratio (negate (length D E)) (length G E) =N= negate (signedRatio A B A B))
-  by exact (transitivity s288 s283).
-assert (s290 : ratio (negate (length D E)) (length G E) =N= negate (ratio l_6_1 l_6_1))
-  by exact (transitivity s289 s255).
-assert (s291 : ratio (negate (length D E)) (length G E) =N= ratio (negate l_6_1) l_6_1)
-  by exact (transitivity s290 s285).
-assert (s292 : times (ratio (negate (length D E)) (length G E)) (ratio (length G E) (negate (length G E))) =N= times (ratio (negate l_6_1) l_6_1) (ratio (length G E) (negate (length G E))))
-  by exact (times_morphism _ _ _ _ s291 (reflexivity _)).
-assert (s293 : ratio (length G E) (length G E) =N= one)
+assert (s289 : ratio (negate (length D E)) (length G E) =N= negate (ratio l_6_1 l_6_1))
+  by exact (transitivity s288 s254).
+assert (s290 : ratio (negate (length D E)) (length G E) =N= ratio (negate l_6_1) l_6_1)
+  by exact (transitivity s289 s284).
+assert (s291 : times (ratio (negate (length D E)) (length G E)) (ratio (length G E) (negate (length G E))) =N= times (ratio (negate l_6_1) l_6_1) (ratio (length G E) (negate (length G E))))
+  by exact (times_morphism _ _ _ _ s290 (reflexivity _)).
+assert (s292 : ratio (length G E) (length G E) =N= one)
   by exact (ratio_self G E).
-assert (s294 : ratio (length G E) (length G E) =N= signedRatio A B A B)
-  by exact (transitivity s293 s28).
-assert (s295 : negate (ratio (length G E) (length G E)) =N= negate (signedRatio A B A B))
-  by exact (negate_morphism _ _ s294).
-assert (s296 : ratio (length G E) (negate (length G E)) =N= negate (signedRatio A B A B))
-  by exact (transitivity s10 s295).
-assert (s297 : ratio (length G E) (negate (length G E)) =N= negate (ratio l_6_1 l_6_1))
-  by exact (transitivity s296 s255).
-assert (s298 : ratio (length G E) (negate (length G E)) =N= ratio l_6_1 (negate l_6_1))
-  by exact (transitivity s297 s258).
-assert (s299 : times (ratio (negate l_6_1) l_6_1) (ratio (length G E) (negate (length G E))) =N= times (ratio (negate l_6_1) l_6_1) (ratio l_6_1 (negate l_6_1)))
-  by exact (times_morphism _ _ _ _ (reflexivity _) s298).
-assert (s300 : times (ratio (negate (length D E)) (length G E)) (ratio (length G E) (negate (length G E))) =N= times (ratio (negate l_6_1) l_6_1) (ratio l_6_1 (negate l_6_1)))
-  by exact (transitivity s292 s299).
-assert (s301 : nonzero l_4_1)
+assert (s293 : ratio (length G E) (length G E) =N= signedRatio A B A B)
+  by exact (transitivity s292 s28).
+assert (s294 : negate (ratio (length G E) (length G E)) =N= negate (signedRatio A B A B))
+  by exact (negate_morphism _ _ s293).
+assert (s295 : ratio (length G E) (negate (length G E)) =N= negate (signedRatio A B A B))
+  by exact (transitivity s10 s294).
+assert (s296 : ratio (length G E) (negate (length G E)) =N= negate (ratio l_6_1 l_6_1))
+  by exact (transitivity s295 s254).
+assert (s297 : ratio (length G E) (negate (length G E)) =N= ratio l_6_1 (negate l_6_1))
+  by exact (transitivity s296 s257).
+assert (s298 : times (ratio (negate l_6_1) l_6_1) (ratio (length G E) (negate (length G E))) =N= times (ratio (negate l_6_1) l_6_1) (ratio l_6_1 (negate l_6_1)))
+  by exact (times_morphism _ _ _ _ (reflexivity _) s297).
+assert (s299 : times (ratio (negate (length D E)) (length G E)) (ratio (length G E) (negate (length G E))) =N= times (ratio (negate l_6_1) l_6_1) (ratio l_6_1 (negate l_6_1)))
+  by exact (transitivity s291 s298).
+assert (s300 : nonzero l_4_1)
   by exact nz_l4.
-assert (s302 : ratio (negate l_4_1) l_4_1 =N= negate (ratio l_4_1 l_4_1))
-  by exact (ratio_negate_left l_4_1 l_4_1 s301 s301).
-assert (s303 : times (ratio l_4_1 l_6_1) (ratio l_6_1 l_4_1) =N= ratio l_4_1 l_4_1)
-  by exact (ratio_mul_gen l_4_1 l_6_1 l_4_1 s256).
-assert (s304 : ratio l_4_1 l_4_1 =N= times (ratio l_4_1 l_6_1) (ratio l_6_1 l_4_1))
-  by exact (symmetry s303).
-assert (s305 : ratio l_4_1 l_6_1 =N= r_2_3)
+assert (s301 : ratio (negate l_4_1) l_4_1 =N= negate (ratio l_4_1 l_4_1))
+  by exact (ratio_negate_left l_4_1 l_4_1 s300 s300).
+assert (s302 : times (ratio l_4_1 l_6_1) (ratio l_6_1 l_4_1) =N= ratio l_4_1 l_4_1)
+  by exact (ratio_mul_gen l_4_1 l_6_1 l_4_1 s255).
+assert (s303 : ratio l_4_1 l_4_1 =N= times (ratio l_4_1 l_6_1) (ratio l_6_1 l_4_1))
+  by exact (symmetry s302).
+assert (s304 : ratio l_4_1 l_6_1 =N= r_2_3)
   by exact ratio_l4_l6.
-assert (s306 : ratio l_2_1 l_3_1 =N= r_2_3)
+assert (s305 : ratio l_2_1 l_3_1 =N= r_2_3)
   by exact ratio_l2_l3.
-assert (s307 : r_2_3 =N= ratio l_2_1 l_3_1)
-  by exact (symmetry s306).
-assert (s308 : ratio l_4_1 l_6_1 =N= ratio l_2_1 l_3_1)
-  by exact (transitivity s305 s307).
-assert (s309 : times (ratio l_4_1 l_6_1) (ratio l_6_1 l_4_1) =N= times (ratio l_2_1 l_3_1) (ratio l_6_1 l_4_1))
-  by exact (times_morphism _ _ _ _ s308 (reflexivity _)).
-assert (s310 : ratio l_6_1 l_4_1 =N= reciprocal (ratio l_4_1 l_6_1))
+assert (s306 : r_2_3 =N= ratio l_2_1 l_3_1)
+  by exact (symmetry s305).
+assert (s307 : ratio l_4_1 l_6_1 =N= ratio l_2_1 l_3_1)
+  by exact (transitivity s304 s306).
+assert (s308 : times (ratio l_4_1 l_6_1) (ratio l_6_1 l_4_1) =N= times (ratio l_2_1 l_3_1) (ratio l_6_1 l_4_1))
+  by exact (times_morphism _ _ _ _ s307 (reflexivity _)).
+assert (s309 : ratio l_6_1 l_4_1 =N= reciprocal (ratio l_4_1 l_6_1))
   by exact (ratio_inv_gen l_4_1 l_6_1).
-assert (s311 : reciprocal (ratio l_4_1 l_6_1) =N= reciprocal (ratio l_2_1 l_3_1))
-  by exact (reciprocal_morphism _ _ s308).
-assert (s312 : ratio l_3_1 l_2_1 =N= reciprocal (ratio l_2_1 l_3_1))
+assert (s310 : reciprocal (ratio l_4_1 l_6_1) =N= reciprocal (ratio l_2_1 l_3_1))
+  by exact (reciprocal_morphism _ _ s307).
+assert (s311 : ratio l_3_1 l_2_1 =N= reciprocal (ratio l_2_1 l_3_1))
   by exact (ratio_inv_gen l_2_1 l_3_1).
-assert (s313 : reciprocal (ratio l_2_1 l_3_1) =N= ratio l_3_1 l_2_1)
-  by exact (symmetry s312).
-assert (s314 : ratio l_6_1 l_4_1 =N= reciprocal (ratio l_2_1 l_3_1))
-  by exact (transitivity s310 s311).
-assert (s315 : ratio l_6_1 l_4_1 =N= ratio l_3_1 l_2_1)
-  by exact (transitivity s314 s313).
-assert (s316 : times (ratio l_2_1 l_3_1) (ratio l_6_1 l_4_1) =N= times (ratio l_2_1 l_3_1) (ratio l_3_1 l_2_1))
-  by exact (times_morphism _ _ _ _ (reflexivity _) s315).
-assert (s317 : times (ratio l_4_1 l_6_1) (ratio l_6_1 l_4_1) =N= times (ratio l_2_1 l_3_1) (ratio l_3_1 l_2_1))
-  by exact (transitivity s309 s316).
-assert (s318 : nonzero l_3_1)
+assert (s312 : reciprocal (ratio l_2_1 l_3_1) =N= ratio l_3_1 l_2_1)
+  by exact (symmetry s311).
+assert (s313 : ratio l_6_1 l_4_1 =N= reciprocal (ratio l_2_1 l_3_1))
+  by exact (transitivity s309 s310).
+assert (s314 : ratio l_6_1 l_4_1 =N= ratio l_3_1 l_2_1)
+  by exact (transitivity s313 s312).
+assert (s315 : times (ratio l_2_1 l_3_1) (ratio l_6_1 l_4_1) =N= times (ratio l_2_1 l_3_1) (ratio l_3_1 l_2_1))
+  by exact (times_morphism _ _ _ _ (reflexivity _) s314).
+assert (s316 : times (ratio l_4_1 l_6_1) (ratio l_6_1 l_4_1) =N= times (ratio l_2_1 l_3_1) (ratio l_3_1 l_2_1))
+  by exact (transitivity s308 s315).
+assert (s317 : nonzero l_3_1)
   by exact nz_l3.
-assert (s319 : times (ratio l_2_1 l_3_1) (ratio l_3_1 l_2_1) =N= ratio l_2_1 l_2_1)
-  by exact (ratio_mul_gen l_2_1 l_3_1 l_2_1 s318).
-assert (s320 : times (ratio l_2_1 l_4_1) (ratio l_4_1 l_2_1) =N= ratio l_2_1 l_2_1)
-  by exact (ratio_mul_gen l_2_1 l_4_1 l_2_1 s301).
-assert (s321 : ratio l_2_1 l_2_1 =N= times (ratio l_2_1 l_4_1) (ratio l_4_1 l_2_1))
-  by exact (symmetry s320).
-assert (s322 : ratio l_2_1 l_4_1 =N= reciprocal (ratio l_4_1 l_2_1))
+assert (s318 : times (ratio l_2_1 l_3_1) (ratio l_3_1 l_2_1) =N= ratio l_2_1 l_2_1)
+  by exact (ratio_mul_gen l_2_1 l_3_1 l_2_1 s317).
+assert (s319 : times (ratio l_2_1 l_4_1) (ratio l_4_1 l_2_1) =N= ratio l_2_1 l_2_1)
+  by exact (ratio_mul_gen l_2_1 l_4_1 l_2_1 s300).
+assert (s320 : ratio l_2_1 l_2_1 =N= times (ratio l_2_1 l_4_1) (ratio l_4_1 l_2_1))
+  by exact (symmetry s319).
+assert (s321 : ratio l_2_1 l_4_1 =N= reciprocal (ratio l_4_1 l_2_1))
   by exact (ratio_inv_gen l_4_1 l_2_1).
-assert (s323 : ratio l_4_1 l_2_1 =N= r_2_1)
+assert (s322 : ratio l_4_1 l_2_1 =N= r_2_1)
   by exact ratio_l4_l2.
-assert (s324 : reciprocal (ratio l_4_1 l_2_1) =N= reciprocal r_2_1)
-  by exact (reciprocal_morphism _ _ s323).
-assert (s325 : reciprocal r_2_1 =N= r_1_2)
+assert (s323 : reciprocal (ratio l_4_1 l_2_1) =N= reciprocal r_2_1)
+  by exact (reciprocal_morphism _ _ s322).
+assert (s324 : reciprocal r_2_1 =N= r_1_2)
   by exact recip_r2_1.
-assert (s326 : ratio l_2_1 l_4_1 =N= reciprocal r_2_1)
-  by exact (transitivity s322 s324).
-assert (s327 : ratio l_2_1 l_4_1 =N= r_1_2)
-  by exact (transitivity s326 s325).
-assert (s328 : times (ratio l_2_1 l_4_1) (ratio l_4_1 l_2_1) =N= times r_1_2 (ratio l_4_1 l_2_1))
-  by exact (times_morphism _ _ _ _ s327 (reflexivity _)).
-assert (s329 : times r_1_2 (ratio l_4_1 l_2_1) =N= times r_1_2 r_2_1)
-  by exact (times_morphism _ _ _ _ (reflexivity _) s323).
-assert (s330 : times (ratio l_2_1 l_4_1) (ratio l_4_1 l_2_1) =N= times r_1_2 r_2_1)
-  by exact (transitivity s328 s329).
-assert (s331 : times r_1_2 r_2_1 =N= r_1_1)
+assert (s325 : ratio l_2_1 l_4_1 =N= reciprocal r_2_1)
+  by exact (transitivity s321 s323).
+assert (s326 : ratio l_2_1 l_4_1 =N= r_1_2)
+  by exact (transitivity s325 s324).
+assert (s327 : times (ratio l_2_1 l_4_1) (ratio l_4_1 l_2_1) =N= times r_1_2 (ratio l_4_1 l_2_1))
+  by exact (times_morphism _ _ _ _ s326 (reflexivity _)).
+assert (s328 : times r_1_2 (ratio l_4_1 l_2_1) =N= times r_1_2 r_2_1)
+  by exact (times_morphism _ _ _ _ (reflexivity _) s322).
+assert (s329 : times (ratio l_2_1 l_4_1) (ratio l_4_1 l_2_1) =N= times r_1_2 r_2_1)
+  by exact (transitivity s327 s328).
+assert (s330 : times r_1_2 r_2_1 =N= r_1_1)
   by exact r1_2_times_r2_1.
-assert (s332 : ratio l_4_1 l_4_1 =N= times (ratio l_2_1 l_3_1) (ratio l_3_1 l_2_1))
-  by exact (transitivity s304 s317).
-assert (s333 : ratio l_4_1 l_4_1 =N= ratio l_2_1 l_2_1)
-  by exact (transitivity s332 s319).
-assert (s334 : ratio l_4_1 l_4_1 =N= times (ratio l_2_1 l_4_1) (ratio l_4_1 l_2_1))
-  by exact (transitivity s333 s321).
-assert (s335 : ratio l_4_1 l_4_1 =N= times r_1_2 r_2_1)
+assert (s331 : ratio l_4_1 l_4_1 =N= times (ratio l_2_1 l_3_1) (ratio l_3_1 l_2_1))
+  by exact (transitivity s303 s316).
+assert (s332 : ratio l_4_1 l_4_1 =N= ratio l_2_1 l_2_1)
+  by exact (transitivity s331 s318).
+assert (s333 : ratio l_4_1 l_4_1 =N= times (ratio l_2_1 l_4_1) (ratio l_4_1 l_2_1))
+  by exact (transitivity s332 s320).
+assert (s334 : ratio l_4_1 l_4_1 =N= times r_1_2 r_2_1)
+  by exact (transitivity s333 s329).
+assert (s335 : ratio l_4_1 l_4_1 =N= r_1_1)
   by exact (transitivity s334 s330).
-assert (s336 : ratio l_4_1 l_4_1 =N= r_1_1)
-  by exact (transitivity s335 s331).
-assert (s337 : ratio l_4_1 l_4_1 =N= one)
-  by exact (transitivity s336 s251).
-assert (s338 : ratio l_4_1 l_4_1 =N= signedRatio A B A B)
-  by exact (transitivity s337 s28).
-assert (s339 : negate (ratio l_4_1 l_4_1) =N= negate (signedRatio A B A B))
-  by exact (negate_morphism _ _ s338).
-assert (s340 : ratio (negate l_4_1) l_4_1 =N= negate (signedRatio A B A B))
-  by exact (transitivity s302 s339).
-assert (s341 : ratio (negate l_4_1) l_4_1 =N= negate (ratio l_6_1 l_6_1))
-  by exact (transitivity s340 s255).
-assert (s342 : ratio (negate l_4_1) l_4_1 =N= ratio (negate l_6_1) l_6_1)
-  by exact (transitivity s341 s285).
-assert (s343 : times (ratio (negate l_4_1) l_4_1) (ratio l_4_1 (negate l_4_1)) =N= times (ratio (negate l_6_1) l_6_1) (ratio l_4_1 (negate l_4_1)))
-  by exact (times_morphism _ _ _ _ s342 (reflexivity _)).
-assert (s344 : ratio l_4_1 (negate l_4_1) =N= negate (ratio l_4_1 l_4_1))
-  by exact (ratio_negate_right l_4_1 l_4_1 s301 s301).
-assert (s345 : ratio l_4_1 (negate l_4_1) =N= negate (signedRatio A B A B))
-  by exact (transitivity s344 s339).
-assert (s346 : ratio l_4_1 (negate l_4_1) =N= negate (ratio l_6_1 l_6_1))
-  by exact (transitivity s345 s255).
-assert (s347 : ratio l_4_1 (negate l_4_1) =N= ratio l_6_1 (negate l_6_1))
-  by exact (transitivity s346 s258).
-assert (s348 : times (ratio (negate l_6_1) l_6_1) (ratio l_4_1 (negate l_4_1)) =N= times (ratio (negate l_6_1) l_6_1) (ratio l_6_1 (negate l_6_1)))
-  by exact (times_morphism _ _ _ _ (reflexivity _) s347).
-assert (s349 : times (ratio (negate l_4_1) l_4_1) (ratio l_4_1 (negate l_4_1)) =N= times (ratio (negate l_6_1) l_6_1) (ratio l_6_1 (negate l_6_1)))
-  by exact (transitivity s343 s348).
-assert (s350 : times (ratio (negate l_6_1) l_6_1) (ratio l_6_1 (negate l_6_1)) =N= times (ratio (negate l_4_1) l_4_1) (ratio l_4_1 (negate l_4_1)))
-  by exact (symmetry s349).
-assert (s351 : times (ratio (negate l_4_1) l_4_1) (ratio l_4_1 (negate l_4_1)) =N= ratio (negate l_4_1) (negate l_4_1))
-  by exact (ratio_mul_gen (negate l_4_1) l_4_1 (negate l_4_1) s301).
-assert (s352 : times (ratio (negate l_4_1) l_6_1) (ratio l_6_1 (negate l_4_1)) =N= ratio (negate l_4_1) (negate l_4_1))
-  by exact (ratio_mul_gen (negate l_4_1) l_6_1 (negate l_4_1) s256).
-assert (s353 : ratio (negate l_4_1) (negate l_4_1) =N= times (ratio (negate l_4_1) l_6_1) (ratio l_6_1 (negate l_4_1)))
-  by exact (symmetry s352).
-assert (s354 : ratio (negate l_4_1) l_6_1 =N= negate (ratio l_4_1 l_6_1))
-  by exact (ratio_negate_left l_4_1 l_6_1 s301 s256).
-assert (s355 : negate (ratio l_4_1 l_6_1) =N= ratio (negate l_4_1) l_6_1)
-  by exact (symmetry s354).
-assert (s356 : times (negate (ratio l_4_1 l_6_1)) (negate (ratio l_6_1 l_4_1)) =N= times (ratio (negate l_4_1) l_6_1) (negate (ratio l_6_1 l_4_1)))
-  by exact (times_morphism _ _ _ _ s355 (reflexivity _)).
-assert (s357 : ratio l_6_1 (negate l_4_1) =N= negate (ratio l_6_1 l_4_1))
-  by exact (ratio_negate_right l_6_1 l_4_1 s256 s301).
-assert (s358 : negate (ratio l_6_1 l_4_1) =N= ratio l_6_1 (negate l_4_1))
-  by exact (symmetry s357).
-assert (s359 : times (ratio (negate l_4_1) l_6_1) (negate (ratio l_6_1 l_4_1)) =N= times (ratio (negate l_4_1) l_6_1) (ratio l_6_1 (negate l_4_1)))
-  by exact (times_morphism _ _ _ _ (reflexivity _) s358).
-assert (s360 : times (negate (ratio l_4_1 l_6_1)) (negate (ratio l_6_1 l_4_1)) =N= times (ratio (negate l_4_1) l_6_1) (ratio l_6_1 (negate l_4_1)))
-  by exact (transitivity s356 s359).
-assert (s361 : times (ratio (negate l_4_1) l_6_1) (ratio l_6_1 (negate l_4_1)) =N= times (negate (ratio l_4_1 l_6_1)) (negate (ratio l_6_1 l_4_1)))
-  by exact (symmetry s360).
-assert (s362 : times (negate (ratio l_4_1 l_6_1)) (negate (ratio l_6_1 l_4_1)) =N= ratio l_4_1 l_4_1)
-  by exact (ratio_mul_negate l_4_1 l_6_1 l_4_1 s301 s256 s301).
-assert (s363 : ratio (length D E) (length G E) =N= times (ratio (negate (length D E)) (length G E)) (ratio (length G E) (negate (length G E))))
+assert (s336 : ratio l_4_1 l_4_1 =N= one)
+  by exact (transitivity s335 s250).
+assert (s337 : ratio l_4_1 l_4_1 =N= signedRatio A B A B)
+  by exact (transitivity s336 s28).
+assert (s338 : negate (ratio l_4_1 l_4_1) =N= negate (signedRatio A B A B))
+  by exact (negate_morphism _ _ s337).
+assert (s339 : ratio (negate l_4_1) l_4_1 =N= negate (signedRatio A B A B))
+  by exact (transitivity s301 s338).
+assert (s340 : ratio (negate l_4_1) l_4_1 =N= negate (ratio l_6_1 l_6_1))
+  by exact (transitivity s339 s254).
+assert (s341 : ratio (negate l_4_1) l_4_1 =N= ratio (negate l_6_1) l_6_1)
+  by exact (transitivity s340 s284).
+assert (s342 : times (ratio (negate l_4_1) l_4_1) (ratio l_4_1 (negate l_4_1)) =N= times (ratio (negate l_6_1) l_6_1) (ratio l_4_1 (negate l_4_1)))
+  by exact (times_morphism _ _ _ _ s341 (reflexivity _)).
+assert (s343 : ratio l_4_1 (negate l_4_1) =N= negate (ratio l_4_1 l_4_1))
+  by exact (ratio_negate_right l_4_1 l_4_1 s300 s300).
+assert (s344 : ratio l_4_1 (negate l_4_1) =N= negate (signedRatio A B A B))
+  by exact (transitivity s343 s338).
+assert (s345 : ratio l_4_1 (negate l_4_1) =N= negate (ratio l_6_1 l_6_1))
+  by exact (transitivity s344 s254).
+assert (s346 : ratio l_4_1 (negate l_4_1) =N= ratio l_6_1 (negate l_6_1))
+  by exact (transitivity s345 s257).
+assert (s347 : times (ratio (negate l_6_1) l_6_1) (ratio l_4_1 (negate l_4_1)) =N= times (ratio (negate l_6_1) l_6_1) (ratio l_6_1 (negate l_6_1)))
+  by exact (times_morphism _ _ _ _ (reflexivity _) s346).
+assert (s348 : times (ratio (negate l_4_1) l_4_1) (ratio l_4_1 (negate l_4_1)) =N= times (ratio (negate l_6_1) l_6_1) (ratio l_6_1 (negate l_6_1)))
+  by exact (transitivity s342 s347).
+assert (s349 : times (ratio (negate l_6_1) l_6_1) (ratio l_6_1 (negate l_6_1)) =N= times (ratio (negate l_4_1) l_4_1) (ratio l_4_1 (negate l_4_1)))
+  by exact (symmetry s348).
+assert (s350 : times (ratio (negate l_4_1) l_4_1) (ratio l_4_1 (negate l_4_1)) =N= ratio (negate l_4_1) (negate l_4_1))
+  by exact (ratio_mul_gen (negate l_4_1) l_4_1 (negate l_4_1) s300).
+assert (s351 : times (ratio (negate l_4_1) l_6_1) (ratio l_6_1 (negate l_4_1)) =N= ratio (negate l_4_1) (negate l_4_1))
+  by exact (ratio_mul_gen (negate l_4_1) l_6_1 (negate l_4_1) s255).
+assert (s352 : ratio (negate l_4_1) (negate l_4_1) =N= times (ratio (negate l_4_1) l_6_1) (ratio l_6_1 (negate l_4_1)))
+  by exact (symmetry s351).
+assert (s353 : ratio (negate l_4_1) l_6_1 =N= negate (ratio l_4_1 l_6_1))
+  by exact (ratio_negate_left l_4_1 l_6_1 s300 s255).
+assert (s354 : negate (ratio l_4_1 l_6_1) =N= ratio (negate l_4_1) l_6_1)
+  by exact (symmetry s353).
+assert (s355 : times (negate (ratio l_4_1 l_6_1)) (negate (ratio l_6_1 l_4_1)) =N= times (ratio (negate l_4_1) l_6_1) (negate (ratio l_6_1 l_4_1)))
+  by exact (times_morphism _ _ _ _ s354 (reflexivity _)).
+assert (s356 : ratio l_6_1 (negate l_4_1) =N= negate (ratio l_6_1 l_4_1))
+  by exact (ratio_negate_right l_6_1 l_4_1 s255 s300).
+assert (s357 : negate (ratio l_6_1 l_4_1) =N= ratio l_6_1 (negate l_4_1))
+  by exact (symmetry s356).
+assert (s358 : times (ratio (negate l_4_1) l_6_1) (negate (ratio l_6_1 l_4_1)) =N= times (ratio (negate l_4_1) l_6_1) (ratio l_6_1 (negate l_4_1)))
+  by exact (times_morphism _ _ _ _ (reflexivity _) s357).
+assert (s359 : times (negate (ratio l_4_1 l_6_1)) (negate (ratio l_6_1 l_4_1)) =N= times (ratio (negate l_4_1) l_6_1) (ratio l_6_1 (negate l_4_1)))
+  by exact (transitivity s355 s358).
+assert (s360 : times (ratio (negate l_4_1) l_6_1) (ratio l_6_1 (negate l_4_1)) =N= times (negate (ratio l_4_1 l_6_1)) (negate (ratio l_6_1 l_4_1)))
+  by exact (symmetry s359).
+assert (s361 : times (negate (ratio l_4_1 l_6_1)) (negate (ratio l_6_1 l_4_1)) =N= ratio l_4_1 l_4_1)
+  by exact (ratio_mul_negate l_4_1 l_6_1 l_4_1 s300 s255 s300).
+assert (s362 : ratio (length D E) (length G E) =N= times (ratio (negate (length D E)) (length G E)) (ratio (length G E) (negate (length G E))))
   by exact (transitivity s7 s13).
-assert (s364 : ratio (length D E) (length G E) =N= times (ratio (negate l_6_1) l_6_1) (ratio l_6_1 (negate l_6_1)))
-  by exact (transitivity s363 s300).
-assert (s365 : ratio (length D E) (length G E) =N= times (ratio (negate l_4_1) l_4_1) (ratio l_4_1 (negate l_4_1)))
+assert (s363 : ratio (length D E) (length G E) =N= times (ratio (negate l_6_1) l_6_1) (ratio l_6_1 (negate l_6_1)))
+  by exact (transitivity s362 s299).
+assert (s364 : ratio (length D E) (length G E) =N= times (ratio (negate l_4_1) l_4_1) (ratio l_4_1 (negate l_4_1)))
+  by exact (transitivity s363 s349).
+assert (s365 : ratio (length D E) (length G E) =N= ratio (negate l_4_1) (negate l_4_1))
   by exact (transitivity s364 s350).
-assert (s366 : ratio (length D E) (length G E) =N= ratio (negate l_4_1) (negate l_4_1))
-  by exact (transitivity s365 s351).
-assert (s367 : ratio (length D E) (length G E) =N= times (ratio (negate l_4_1) l_6_1) (ratio l_6_1 (negate l_4_1)))
-  by exact (transitivity s366 s353).
-assert (s368 : ratio (length D E) (length G E) =N= times (negate (ratio l_4_1 l_6_1)) (negate (ratio l_6_1 l_4_1)))
+assert (s366 : ratio (length D E) (length G E) =N= times (ratio (negate l_4_1) l_6_1) (ratio l_6_1 (negate l_4_1)))
+  by exact (transitivity s365 s352).
+assert (s367 : ratio (length D E) (length G E) =N= times (negate (ratio l_4_1 l_6_1)) (negate (ratio l_6_1 l_4_1)))
+  by exact (transitivity s366 s360).
+assert (s368 : ratio (length D E) (length G E) =N= ratio l_4_1 l_4_1)
   by exact (transitivity s367 s361).
-assert (s369 : ratio (length D E) (length G E) =N= ratio l_4_1 l_4_1)
-  by exact (transitivity s368 s362).
-assert (s370 : ratio (length D E) (length G E) =N= times (ratio l_4_1 l_6_1) (ratio l_6_1 l_4_1))
-  by exact (transitivity s369 s304).
-assert (s371 : ratio (length D E) (length G E) =N= times (ratio l_2_1 l_3_1) (ratio l_3_1 l_2_1))
-  by exact (transitivity s370 s317).
-assert (s372 : ratio (length D E) (length G E) =N= ratio l_2_1 l_2_1)
-  by exact (transitivity s371 s319).
-assert (s373 : ratio (length D E) (length G E) =N= times (ratio l_2_1 l_4_1) (ratio l_4_1 l_2_1))
-  by exact (transitivity s372 s321).
-assert (s374 : ratio (length D E) (length G E) =N= times r_1_2 r_2_1)
+assert (s369 : ratio (length D E) (length G E) =N= times (ratio l_4_1 l_6_1) (ratio l_6_1 l_4_1))
+  by exact (transitivity s368 s303).
+assert (s370 : ratio (length D E) (length G E) =N= times (ratio l_2_1 l_3_1) (ratio l_3_1 l_2_1))
+  by exact (transitivity s369 s316).
+assert (s371 : ratio (length D E) (length G E) =N= ratio l_2_1 l_2_1)
+  by exact (transitivity s370 s318).
+assert (s372 : ratio (length D E) (length G E) =N= times (ratio l_2_1 l_4_1) (ratio l_4_1 l_2_1))
+  by exact (transitivity s371 s320).
+assert (s373 : ratio (length D E) (length G E) =N= times r_1_2 r_2_1)
+  by exact (transitivity s372 s329).
+assert (s374 : ratio (length D E) (length G E) =N= r_1_1)
   by exact (transitivity s373 s330).
-assert (s375 : ratio (length D E) (length G E) =N= r_1_1)
-  by exact (transitivity s374 s331).
-assert (s376 : ratio (length D E) (length G E) =N= one)
-  by exact (transitivity s375 s251).
-assert (s377 : length D E =N= length G E)
-  by exact (ratio_one D E G E s376).
-assert (s378 : length D E =N= length E G)
-  by exact (transitivity s377 s3).
-assert (s379 : congruent D E E G)
-  by exact (len_elim D E E G s378).
-exact s379.
+assert (s375 : ratio (length D E) (length G E) =N= one)
+  by exact (transitivity s374 s250).
+assert (s376 : length D E =N= length G E)
+  by exact (ratio_one D E G E s375).
+assert (s377 : length D E =N= length E G)
+  by exact (transitivity s376 s3).
+assert (s378 : congruent D E E G)
+  by exact (len_elim D E E G s377).
+exact s378.
 Qed.
 
 End examples_complete2_unsolved_complete_005_other_unsolved_e046_10_gex.

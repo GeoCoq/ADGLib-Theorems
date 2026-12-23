@@ -72,11 +72,16 @@ Theorem imo_2004_p1_1_faithful :
   equalLineAngles O M O R O R O N ->
   eqo O M R O R N ->
   collinear K B C ->
-  concyclic K B M R ->
-  K <> B ->
-  concyclic K C N R.
+  collinear K A R ->
+  A <> B ->
+  A <> R ->
+  A <> C ->
+  O <> M ->
+  O <> R ->
+  O <> N ->
+  concyclic K B M R.
 Proof.
-intros A B C O M N R K Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13.
+intros A B C O M N R K Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -103,9 +108,14 @@ cut (forall (A B C O M N R K : Point),
   fullAngle O M O R =A= fullAngle O R O N ->
   sameOrientation O M R O R N ->
   adg_collinear K B C ->
-  adg_concyclic K B M R ->
-  not_equal K B ->
-  adg_concyclic K C N R).
+  adg_collinear K A R ->
+  not_equal A B ->
+  not_equal A R ->
+  not_equal A C ->
+  not_equal O M ->
+  not_equal O R ->
+  not_equal O N ->
+  adg_concyclic K B M R).
 { intro hm0.
   pose proof (hm0 (pt A) (pt B) (pt C) (pt O) (pt M) (pt N) (pt R) (pt K)
     (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og (fun A B C => ~ collinear A B C) A B C) Hyp0)
@@ -120,10 +130,15 @@ cut (forall (A B C O M N R K : Point),
     (proj2 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og O M O R O R O N (proj1 Hyp9) (proj1 (proj2 Hyp9)) (proj1 (proj2 Hyp9)) (proj1 (proj2 (proj2 (proj2 Hyp9))))) Hyp9)
     (proj2 (ADGlib.ADGlib_model.lift6_pt s0 u1 u2 og GeoCoq.Main.Annexes.line_angles_ratios.sameOrientation O M R O R N) Hyp10)
     (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og collinear K B C) Hyp11)
-    (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og Definitions.concyclic K B M R) Hyp12)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og K B) Hyp13)) as hm.
-  exact (proj1 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og Definitions.concyclic K C N R) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 A B C O M N R K.
+    (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og collinear K A R) Hyp12)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A B) Hyp13)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A R) Hyp14)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A C) Hyp15)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og O M) Hyp16)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og O R) Hyp17)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og O N) Hyp18)) as hm.
+  exact (proj1 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og Definitions.concyclic K B M R) hm). }
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 A B C O M N R K.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_imo_2004_p1_1_faithful.imo_2004_p1_1_faithful adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

@@ -4,7 +4,7 @@
     (TPTP-ADGlib).  Each step is a step of Larus/geo: an axiom of ADGlib
     (a field of the classes of ADGlib split by geometry) applied to terms and to earlier facts, or an
     equality step (symmetry, transitivity, substitution: the morphisms of
-    [ADGlib_equality]).  189 steps. *)
+    [ADGlib_equality]).  188 steps. *)
 
 From ADGlib Require Import ADGlib_signature.
 From ADGlib Require Import ADGlib_neutral ADGlib_neutral_2D ADGlib_euclidean ADGlib_euclidean_2D.
@@ -39,9 +39,10 @@ Theorem thm_7_book_00ee_01_e009_1 :
   not_equal B C ->
   not_equal B D ->
   not_equal E F ->
+  not_equal C D ->
   parallel C D E F.
 Proof using All.
-intros C B A D E F Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13.
+intros C B A D E F Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14.
 assert (s1 : fullAngle A B A C =A= fullAngleLines (direction A B) (direction A C))
   by exact (fang_intro A B A C).
 assert (s2 : direction B A =D= direction A B)
@@ -416,11 +417,9 @@ assert (s186 : midpoint D B F)
   by exact (mid_of_bisector_refl B A F D D F s173 s174 s175 s118 s177 s185 Hyp10).
 assert (s187 : direction C D =D= direction E F)
   by exact (midline_para C B E D F s109 s186 s79 s119 Hyp13).
-assert (s188 : not_equal C D)
-  by exact (diff_of_ncoll_3 B C D Hyp6).
-assert (s189 : parallel C D E F)
-  by exact (para_intro C D E F s187 s188 Hyp13).
-exact s189.
+assert (s188 : parallel C D E F)
+  by exact (para_intro C D E F s187 Hyp14 Hyp13).
+exact s188.
 Qed.
 
 End thm_7_book_00ee_01_e009_1.

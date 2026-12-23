@@ -85,9 +85,13 @@ Theorem imo_2022_p4_faithful :
   collinear S D T ->
   between R E A ->
   between E A S ->
+  B <> A ->
+  B <> T ->
+  E <> T ->
+  E <> A ->
   concyclic S P Q R.
 Proof.
-intros A B C D E T P Q R S Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 Hyp24.
+intros A B C D E T P Q R S Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 Hyp24 Hyp25 Hyp26 Hyp27 Hyp28.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -127,6 +131,10 @@ cut (forall (A B C D E T P Q R S : Point),
   adg_collinear S D T ->
   adg_between R E A ->
   adg_between E A S ->
+  not_equal B A ->
+  not_equal B T ->
+  not_equal E T ->
+  not_equal E A ->
   adg_concyclic S P Q R).
 { intro hm0.
   pose proof (hm0 (pt A) (pt B) (pt C) (pt D) (pt E) (pt T) (pt P) (pt Q) (pt R) (pt S)
@@ -154,9 +162,13 @@ cut (forall (A B C D E T P Q R S : Point),
     (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og collinear S A E) Hyp21)
     (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og collinear S D T) Hyp22)
     (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og between R E A) Hyp23)
-    (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og between E A S) Hyp24)) as hm.
+    (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og between E A S) Hyp24)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B A) Hyp25)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B T) Hyp26)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og E T) Hyp27)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og E A) Hyp28)) as hm.
   exact (proj1 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og Definitions.concyclic S P Q R) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 Hyp24 A B C D E T P Q R S.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 Hyp24 Hyp25 Hyp26 Hyp27 Hyp28 A B C D E T P Q R S.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_imo_2022_p4_faithful.imo_2022_p4_faithful adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

@@ -296,6 +296,11 @@ def read_larus(path):
         if e:
             steps.append(('exact', e.group(1)))
             continue
+        # a conjunctive conclusion: exact (conj s1 s2), exact (conj s1 (conj s2 s3)), ...
+        e = re.fullmatch(r'exact (\((?:conj|s\d+|[() ])+\))\.', line)
+        if e:
+            steps.append(('exact', e.group(1)))
+            continue
         raise Fail('not a proof term: ' + line[:80])
     return hyps, steps, names
 
@@ -449,7 +454,7 @@ def translate(problem, axdir, proof_file, outdir, modpath='ADGlib.theorems_larus
             out_steps.append('destruct %s as %s.' % (term, pat))
             nsteps += 1
         elif st[0] == 'exact':
-            out_steps.append('exact %s.' % hyps.get(st[1], st[1]))
+            out_steps.append('exact %s.' % re.sub(r's\d+', lambda m: hyps.get(m.group(0), m.group(0)), st[1]))
         elif st[0] == 'split':
             out_steps.append('repeat split.')
 

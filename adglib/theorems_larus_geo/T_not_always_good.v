@@ -67,9 +67,10 @@ Theorem not_always_good :
   M <> O ->
   O <> R ->
   ~ parallel M N O R ->
+  N <> O ->
   perpendicular M N O R.
 Proof.
-intros M B N O R Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6.
+intros M B N O R Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -91,6 +92,7 @@ cut (forall (M B N O R : Point),
   not_equal M O ->
   not_equal O R ->
   not_parallel M N O R ->
+  not_equal N O ->
   adg_perpendicular M N O R).
 { intro hm0.
   pose proof (hm0 (pt M) (pt B) (pt N) (pt O) (pt R)
@@ -100,9 +102,10 @@ cut (forall (M B N O R : Point),
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og M N) Hyp3)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og M O) Hyp4)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og O R) Hyp5)
-    (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og (fun A B C D => ~ parallel A B C D) M N O R) Hyp6)) as hm.
+    (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og (fun A B C D => ~ parallel A B C D) M N O R) Hyp6)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og N O) Hyp7)) as hm.
   exact (proj1 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og perpendicular M N O R) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 M B N O R.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 M B N O R.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_not_always_good.not_always_good adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

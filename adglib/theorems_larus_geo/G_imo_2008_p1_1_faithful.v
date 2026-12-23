@@ -4,7 +4,7 @@
     (TPTP-ADGlib).  Each step is a step of Larus/geo: an axiom of ADGlib
     (a field of the classes of ADGlib split by geometry) applied to terms and to earlier facts, or an
     equality step (symmetry, transitivity, substitution: the morphisms of
-    [ADGlib_equality]).  64 steps. *)
+    [ADGlib_equality]).  62 steps. *)
 
 From ADGlib Require Import ADGlib_signature.
 From ADGlib Require Import ADGlib_neutral ADGlib_neutral_2D ADGlib_euclidean ADGlib_euclidean_2D.
@@ -44,138 +44,136 @@ Theorem imo_2008_p1_1_faithful :
   not_equal H B ->
   not_equal H C ->
   not_equal B1 C ->
+  not_equal B C ->
+  not_equal C A ->
   concyclic B2 A1 A2 B1.
 Proof using All.
-intros A B C H D E A1 A2 B1 B2 Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18.
+intros A B C H D E A1 A2 B1 B2 Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20.
 assert (s1 : collinear A2 C B)
   by exact (coll_perm_1 A2 B C Hyp7).
 assert (s2 : collinear A1 C B)
   by exact (coll_perm_1 A1 B C Hyp5).
-assert (s3 : not_equal B C)
-  by exact (diff_of_ncoll_3 A B C Hyp0).
-assert (s4 : not_equal C B)
-  by exact (diff_perm B C s3).
-assert (s5 : collinear A1 C A2)
-  by exact (coll_trans C B A2 A1 s1 s2 s4).
-assert (s6 : not_equal A C)
-  by exact (diff_of_ncoll_2 A B C Hyp0).
-assert (s7 : not_equal C A)
-  by exact (diff_perm A C s6).
-assert (s8 : collinear B1 C B2)
-  by exact (coll_trans C A B2 B1 Hyp12 Hyp10 s7).
-assert (s9 : collinear D D E)
+assert (s3 : not_equal C B)
+  by exact (diff_perm B C Hyp19).
+assert (s4 : collinear A1 C A2)
+  by exact (coll_trans C B A2 A1 s1 s2 s3).
+assert (s5 : collinear B1 C B2)
+  by exact (coll_trans C A B2 B1 Hyp12 Hyp10 Hyp20).
+assert (s6 : collinear D D E)
   by exact (coll_triv D E).
-assert (s10 : collinear D E D)
-  by exact (coll_perm_1 D D E s9).
-assert (s11 : collinear E E D)
+assert (s7 : collinear D E D)
+  by exact (coll_perm_1 D D E s6).
+assert (s8 : collinear E E D)
   by exact (coll_triv E D).
-assert (s12 : midpoint D C B)
+assert (s9 : midpoint D C B)
   by exact (mid_perm D B C Hyp3).
-assert (s13 : not_equal A B)
+assert (s10 : not_equal A B)
   by exact (diff_of_ncoll_1 A B C Hyp0).
-assert (s14 : not_equal B A)
-  by exact (diff_perm A B s13).
-assert (s15 : not_equal D E)
-  by exact (diff_of_mids D E C B A s12 Hyp4 s14).
-assert (s16 : not_equal E D)
-  by exact (diff_of_mids E D C A B Hyp4 s12 s13).
-assert (s17 : direction E D =D= direction D E)
-  by exact (dir_of_coll D E E D s10 s11 s15 s16).
-assert (s18 : direction D E =D= direction E D)
-  by exact (symmetry s17).
-assert (s19 : direction E D =D= direction A B)
-  by exact (midline_para E C A D B Hyp4 s12 s7 s4 s13).
-assert (s20 : direction D E =D= direction A B)
-  by exact (transitivity s18 s19).
-assert (s21 : fullAngleLines (direction C H) (direction D E) =A= fullAngleLines (direction C H) (direction A B))
-  by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s20).
-assert (s22 : not_equal C H)
+assert (s11 : not_equal B A)
+  by exact (diff_perm A B s10).
+assert (s12 : not_equal D E)
+  by exact (diff_of_mids D E C B A s9 Hyp4 s11).
+assert (s13 : not_equal E D)
+  by exact (diff_of_mids E D C A B Hyp4 s9 s10).
+assert (s14 : direction E D =D= direction D E)
+  by exact (dir_of_coll D E E D s7 s8 s12 s13).
+assert (s15 : direction D E =D= direction E D)
+  by exact (symmetry s14).
+assert (s16 : direction E D =D= direction A B)
+  by exact (midline_para E C A D B Hyp4 s9 Hyp20 s3 s10).
+assert (s17 : direction D E =D= direction A B)
+  by exact (transitivity s15 s16).
+assert (s18 : fullAngleLines (direction C H) (direction D E) =A= fullAngleLines (direction C H) (direction A B))
+  by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s17).
+assert (s19 : not_equal C H)
   by exact (diff_perm H C Hyp17).
-assert (s23 : perpendicular C H A B)
-  by exact (orthocenter_perp_2 A B C H Hyp1 Hyp2 Hyp0 s22).
-assert (s24 : fullAngleLines (direction C H) (direction A B) =A= deg_90)
-  by exact (perp_elim C H A B s23).
-assert (s25 : fullAngleLines (direction C H) (direction D E) =A= deg_90)
-  by exact (transitivity s21 s24).
-assert (s26 : perpendicular C H D E)
-  by exact (perp_intro C H D E s25 s22 s15).
-assert (s27 : collinear A2 A2 D)
+assert (s20 : perpendicular C H A B)
+  by exact (orthocenter_perp_2 A B C H Hyp1 Hyp2 Hyp0 s19).
+assert (s21 : fullAngleLines (direction C H) (direction A B) =A= deg_90)
+  by exact (perp_elim C H A B s20).
+assert (s22 : fullAngleLines (direction C H) (direction D E) =A= deg_90)
+  by exact (transitivity s18 s21).
+assert (s23 : perpendicular C H D E)
+  by exact (perp_intro C H D E s22 s19 s12).
+assert (s24 : collinear A2 A2 D)
   by exact (coll_triv A2 D).
-assert (s28 : collinear A2 D A2)
-  by exact (coll_perm_1 A2 A2 D s27).
-assert (s29 : collinear A2 A2 B1)
+assert (s25 : collinear A2 D A2)
+  by exact (coll_perm_1 A2 A2 D s24).
+assert (s26 : collinear A2 A2 B1)
   by exact (coll_triv A2 B1).
-assert (s30 : collinear B D C)
+assert (s27 : collinear B D C)
   by exact (coll_of_mid B D C Hyp3).
-assert (s31 : collinear D B C)
-  by exact (coll_perm_2 B D C s30).
-assert (s32 : collinear A2 B D)
-  by exact (coll_trans B C D A2 s31 Hyp7 s3).
-assert (s33 : collinear A2 D B)
-  by exact (coll_perm_1 A2 B D s32).
-assert (s34 : collinear A1 B D)
-  by exact (coll_trans B C D A1 s31 Hyp5 s3).
-assert (s35 : collinear A1 D B)
-  by exact (coll_perm_1 A1 B D s34).
-assert (s36 : between B D C)
-  by exact (bet_of_mid B C D Hyp3 s3).
-assert (s37 : not_equal B D)
-  by exact (diff_of_bet_1 B D C s36).
-assert (s38 : not_equal D B)
-  by exact (diff_perm B D s37).
-assert (s39 : collinear A1 D A2)
-  by exact (coll_trans D B A2 A1 s33 s35 s38).
-assert (s40 : collinear B C D)
-  by exact (coll_perm_1 B D C s30).
-assert (s41 : collinear B B B1)
+assert (s28 : collinear D B C)
+  by exact (coll_perm_2 B D C s27).
+assert (s29 : collinear A2 B D)
+  by exact (coll_trans B C D A2 s28 Hyp7 Hyp19).
+assert (s30 : collinear A2 D B)
+  by exact (coll_perm_1 A2 B D s29).
+assert (s31 : collinear A1 B D)
+  by exact (coll_trans B C D A1 s28 Hyp5 Hyp19).
+assert (s32 : collinear A1 D B)
+  by exact (coll_perm_1 A1 B D s31).
+assert (s33 : between B D C)
+  by exact (bet_of_mid B C D Hyp3 Hyp19).
+assert (s34 : not_equal B D)
+  by exact (diff_of_bet_1 B D C s33).
+assert (s35 : not_equal D B)
+  by exact (diff_perm B D s34).
+assert (s36 : collinear A1 D A2)
+  by exact (coll_trans D B A2 A1 s30 s32 s35).
+assert (s37 : collinear B C D)
+  by exact (coll_perm_1 B D C s27).
+assert (s38 : collinear B B B1)
   by exact (coll_triv B B1).
-assert (s42 : collinear D D C)
+assert (s39 : collinear B B1 B)
+  by exact (coll_perm_1 B B B1 s38).
+assert (s40 : collinear D D C)
   by exact (coll_triv D C).
-assert (s43 : collinear D C D)
-  by exact (coll_perm_1 D D C s42).
-assert (s44 : not_collinear A C B)
+assert (s41 : collinear D C D)
+  by exact (coll_perm_1 D D C s40).
+assert (s42 : not_collinear A C B)
   by exact (ncoll_perm_2 A B C Hyp0).
-assert (s45 : not_collinear C A B)
-  by exact (ncoll_perm_1 A C B s44).
-assert (s46 : collinear C B1 A)
+assert (s43 : not_collinear C A B)
+  by exact (ncoll_perm_1 A C B s42).
+assert (s44 : collinear C B1 A)
   by exact (coll_perm_2 B1 C A Hyp10).
-assert (s47 : collinear C A B1)
-  by exact (coll_perm_1 C B1 A s46).
-assert (s48 : not_equal C B1)
+assert (s45 : collinear C A B1)
+  by exact (coll_perm_1 C B1 A s44).
+assert (s46 : not_equal C B1)
   by exact (diff_perm B1 C Hyp18).
-assert (s49 : not_collinear C B1 B)
-  by exact (ncoll_of_coll C A B B1 s45 s47 s48).
-assert (s50 : not_collinear C B B1)
-  by exact (ncoll_perm_2 C B1 B s49).
-assert (s51 : between C D B)
-  by exact (bet_of_mid C B D s12 s4).
-assert (s52 : not_equal C D)
-  by exact (diff_of_bet_1 C D B s51).
-assert (s53 : not_collinear D B B1)
-  by exact (ncoll_lines_meet_once B C D B B1 D s40 s41 s43 s38 s50 s52).
-assert (s54 : collinear D B A2)
-  by exact (coll_trans B C A2 D Hyp7 s31 s3).
-assert (s55 : length D A2 =N= length D H)
+assert (s47 : not_collinear C B1 B)
+  by exact (ncoll_of_coll C A B B1 s43 s45 s46).
+assert (s48 : between C D B)
+  by exact (bet_of_mid C B D s9 s3).
+assert (s49 : not_equal C D)
+  by exact (diff_of_bet_1 C D B s48).
+assert (s50 : not_collinear D B1 B)
+  by exact (ncoll_lines_meet_once B C D B1 B D s37 s39 s41 s35 s47 s49).
+assert (s51 : not_collinear D B B1)
+  by exact (ncoll_perm_2 D B1 B s50).
+assert (s52 : collinear D B A2)
+  by exact (coll_trans B C A2 D Hyp7 s28 Hyp19).
+assert (s53 : length D A2 =N= length D H)
   by exact (len_intro D A2 D H Hyp8).
-assert (s56 : length D A1 =N= length D H)
+assert (s54 : length D A1 =N= length D H)
   by exact (len_intro D A1 D H Hyp6).
-assert (s57 : length D H =N= length D A1)
-  by exact (symmetry s56).
-assert (s58 : length D A2 =N= length D A1)
-  by exact (transitivity s55 s57).
-assert (s59 : congruent D A2 D A1)
-  by exact (len_elim D A2 D A1 s58).
-assert (s60 : not_equal A2 A1)
+assert (s55 : length D H =N= length D A1)
+  by exact (symmetry s54).
+assert (s56 : length D A2 =N= length D A1)
+  by exact (transitivity s53 s55).
+assert (s57 : congruent D A2 D A1)
+  by exact (len_elim D A2 D A1 s56).
+assert (s58 : not_equal A2 A1)
   by exact (diff_perm A1 A2 Hyp9).
-assert (s61 : not_equal D A2)
-  by exact (diff_of_equidistant D A2 A1 s59 s60).
-assert (s62 : not_collinear D A2 B1)
-  by exact (ncoll_of_coll D B B1 A2 s53 s54 s61).
-assert (s63 : not_collinear A1 A2 B1)
-  by exact (ncoll_lines_meet_once A2 D A2 A2 B1 A1 s28 s29 s39 Hyp9 s62 s61).
-assert (s64 : concyclic B2 A1 A2 B1)
-  by exact (cyc_of_radical_axis D E H C A1 A2 B1 B2 Hyp6 Hyp8 Hyp11 Hyp13 s5 s8 s26 Hyp9 Hyp14 s63).
-exact s64.
+assert (s59 : not_equal D A2)
+  by exact (diff_of_equidistant D A2 A1 s57 s58).
+assert (s60 : not_collinear D A2 B1)
+  by exact (ncoll_of_coll D B B1 A2 s51 s52 s59).
+assert (s61 : not_collinear A1 A2 B1)
+  by exact (ncoll_lines_meet_once A2 D A2 A2 B1 A1 s25 s26 s36 Hyp9 s60 s59).
+assert (s62 : concyclic B2 A1 A2 B1)
+  by exact (cyc_of_radical_axis D E H C A1 A2 B1 B2 Hyp6 Hyp8 Hyp11 Hyp13 s4 s5 s23 Hyp9 Hyp14 s61).
+exact s62.
 Qed.
 
 End imo_2008_p1_1_faithful.

@@ -42,9 +42,11 @@ Theorem thm_7_book_00ee_10_e072_12 :
   not_equal B D ->
   not_equal C D ->
   not_equal D E ->
+  not_equal D H ->
+  not_equal D G ->
   fullAngle D H D B =A= fullAngle D B D G.
 Proof using All.
-intros A D B C E F G H Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16.
+intros A D B C E F G H Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18.
 assert (s1 : fullAngle D H D B =A= fullAngleLines (direction D H) (direction D B))
   by exact (fang_intro D H D B).
 assert (s2 : fullAngleLines (direction D H) (direction D B) =A= inverse (fullAngleLines (direction D B) (direction D H)))
@@ -71,9 +73,10 @@ assert (s12 : foot D E D B)
   by exact (foot_perm D E B D s11).
 assert (s13 : not_equal D B)
   by exact (diff_perm B D Hyp14).
-destruct (foot_elim D E D B s12 Hyp16 s13) as [s14_1 s14_2].
+assert (s14 : perpendicular D E D B)
+  by exact (foot_elim D E D B s12 Hyp16 s13).
 assert (s15 : sameSide D E A B)
-  by exact (ss_of_iso_apex D A B E Hyp0 s14_2 s13).
+  by exact (ss_of_iso_apex D A B E Hyp0 s14 s13).
 assert (s16 : sameOrientation A D E B D E)
   by exact (ss_elim D E A B s15).
 assert (s17 : sameOrientation B D E A D E)

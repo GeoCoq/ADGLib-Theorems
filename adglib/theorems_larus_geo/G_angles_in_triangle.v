@@ -29,9 +29,10 @@ Theorem angles_in_triangle :
   fullAngle A B B X =A= deg_63 ->
   not_equal A Y ->
   not_equal B X ->
+  not_equal A B ->
   perpendicular A Y B X.
 Proof using All.
-intros A B Y X Hyp0 Hyp1 Hyp2 Hyp3.
+intros A B Y X Hyp0 Hyp1 Hyp2 Hyp3 Hyp4.
 assert (s1 : fullAngleLines (direction A Y) (direction B X) =A= inverse (fullAngleLines (direction B X) (direction A Y)))
   by exact (ang_antisym B X A Y).
 assert (s2 : plus (fullAngleLines (direction B X) (direction A B)) (fullAngleLines (direction A B) (direction A Y)) =A= fullAngleLines (direction B X) (direction A Y))

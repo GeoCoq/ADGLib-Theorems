@@ -4,7 +4,7 @@
     (TPTP-ADGlib).  Each step is a step of Larus/geo: an axiom of ADGlib
     (a field of the classes of ADGlib split by geometry) applied to terms and to earlier facts, or an
     equality step (symmetry, transitivity, substitution: the morphisms of
-    [ADGlib_equality]).  37 steps. *)
+    [ADGlib_equality]).  27 steps. *)
 
 From ADGlib Require Import ADGlib_signature.
 From ADGlib Require Import ADGlib_neutral ADGlib_neutral_2D ADGlib_euclidean ADGlib_euclidean_2D.
@@ -28,81 +28,61 @@ Theorem test_simtri_numerical :
   congruent U V T V -> sameOrientation T U V T U V -> similarTrianglesOppositely T U V U T V.
 Proof using All.
 intros U V T Hyp0 Hyp1.
-assert (s1 : collinear U U T)
-  by exact (coll_triv U T).
-assert (s2 : collinear U T U)
-  by exact (coll_perm_1 U U T s1).
-assert (s3 : collinear T T U)
-  by exact (coll_triv T U).
-assert (s4 : collinear U U V)
-  by exact (coll_triv U V).
-assert (s5 : not_collinear T U V)
-  by exact (ncoll_of_sor_1 T U V T U V Hyp1).
-assert (s6 : not_equal U T)
-  by exact (diff_off_line U T U V s4 s5).
-assert (s7 : not_equal T U)
-  by exact (diff_of_ncoll_1 T U V s5).
-assert (s8 : direction T U =D= direction U T)
-  by exact (dir_of_coll U T T U s2 s3 s6 s7).
-assert (s9 : fullAngleLines (direction T U) (direction V U) =A= fullAngleLines (direction U T) (direction V U))
-  by exact (fullAngleLines_morphism _ _ _ _ s8 (reflexivity _)).
-assert (s10 : collinear U V U)
-  by exact (coll_perm_1 U U V s4).
-assert (s11 : collinear V V U)
-  by exact (coll_triv V U).
-assert (s12 : not_equal U V)
-  by exact (diff_of_ncoll_3 T U V s5).
-assert (s13 : not_equal V U)
-  by exact (diff_perm U V s12).
-assert (s14 : direction V U =D= direction U V)
-  by exact (dir_of_coll U V V U s10 s11 s12 s13).
-assert (s15 : fullAngleLines (direction U T) (direction V U) =A= fullAngleLines (direction U T) (direction U V))
-  by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s14).
-assert (s16 : fullAngleLines (direction T U) (direction V U) =A= fullAngleLines (direction U T) (direction U V))
-  by exact (transitivity s9 s15).
-assert (s17 : fullAngleLines (direction U T) (direction U V) =A= fullAngleLines (direction T U) (direction V U))
-  by exact (symmetry s16).
-assert (s18 : length V T =N= length T V)
-  by exact (len_perm V T).
-assert (s19 : length U V =N= length T V)
+assert (s1 : length U T =N= length T U)
+  by exact (len_perm U T).
+assert (s2 : ratio (length U T) (length U V) =N= ratio (length T U) (length U V))
+  by exact (ratio_morphism _ _ _ _ s1 (reflexivity _)).
+assert (s3 : length U V =N= length T V)
   by exact (len_intro U V T V Hyp0).
-assert (s20 : length T V =N= length U V)
-  by exact (symmetry s19).
-assert (s21 : length U V =N= length V U)
+assert (s4 : ratio (length T U) (length U V) =N= ratio (length T U) (length T V))
+  by exact (ratio_morphism _ _ _ _ (reflexivity _) s3).
+assert (s5 : ratio (length U T) (length U V) =N= ratio (length T U) (length T V))
+  by exact (transitivity s2 s4).
+assert (s6 : length V T =N= length T V)
+  by exact (len_perm V T).
+assert (s7 : length T V =N= length U V)
+  by exact (symmetry s3).
+assert (s8 : length V T =N= length U V)
+  by exact (transitivity s6 s7).
+assert (s9 : ratio (length V T) (length V U) =N= ratio (length U V) (length V U))
+  by exact (ratio_morphism _ _ _ _ s8 (reflexivity _)).
+assert (s10 : length U V =N= length V U)
   by exact (len_perm U V).
-assert (s22 : length V T =N= length U V)
-  by exact (transitivity s18 s20).
-assert (s23 : length V T =N= length V U)
-  by exact (transitivity s22 s21).
-assert (s24 : not_equal T V)
-  by exact (diff_of_ncoll_2 T U V s5).
-assert (s25 : fullAngleLines (direction V T) (direction T U) =A= fullAngleLines (direction T U) (direction V U))
-  by exact (iso_base_angles V T U s23 s7 s24 s12).
-assert (s26 : fullAngleLines (direction T U) (direction V U) =A= fullAngleLines (direction V T) (direction T U))
-  by exact (symmetry s25).
-assert (s27 : collinear V V T)
-  by exact (coll_triv V T).
-assert (s28 : collinear V T V)
-  by exact (coll_perm_1 V V T s27).
-assert (s29 : collinear T T V)
-  by exact (coll_triv T V).
-assert (s30 : not_equal V T)
-  by exact (diff_perm T V s24).
-assert (s31 : direction T V =D= direction V T)
-  by exact (dir_of_coll V T T V s28 s29 s30 s24).
-assert (s32 : direction V T =D= direction T V)
-  by exact (symmetry s31).
-assert (s33 : fullAngleLines (direction V T) (direction T U) =A= fullAngleLines (direction T V) (direction T U))
-  by exact (fullAngleLines_morphism _ _ _ _ s32 (reflexivity _)).
-assert (s34 : fullAngleLines (direction U T) (direction U V) =A= fullAngleLines (direction V T) (direction T U))
-  by exact (transitivity s17 s26).
-assert (s35 : fullAngleLines (direction U T) (direction U V) =A= fullAngleLines (direction T V) (direction T U))
-  by exact (transitivity s34 s33).
-assert (s36 : fullAngleLines (direction V T) (direction V U) =A= fullAngleLines (direction V T) (direction V U))
-  by exact (reflexivity (fullAngleLines (direction V T) (direction V U))).
-assert (s37 : similarTrianglesOppositely T U V U T V)
-  by exact (simr_of_aa U T V T V U s35 s36 s5 s7 s24 s12 s6 s12 s24).
-exact s37.
+assert (s11 : length V U =N= length U V)
+  by exact (symmetry s10).
+assert (s12 : ratio (length U V) (length V U) =N= ratio (length U V) (length U V))
+  by exact (ratio_morphism _ _ _ _ (reflexivity _) s11).
+assert (s13 : ratio (length V T) (length V U) =N= ratio (length U V) (length U V))
+  by exact (transitivity s9 s12).
+assert (s14 : ratio (length V U) (length V T) =N= ratio (length U V) (length V T))
+  by exact (ratio_morphism _ _ _ _ s11 (reflexivity _)).
+assert (s15 : ratio (length U V) (length V T) =N= ratio (length U V) (length U V))
+  by exact (ratio_morphism _ _ _ _ (reflexivity _) s8).
+assert (s16 : ratio (length V U) (length V T) =N= ratio (length U V) (length U V))
+  by exact (transitivity s14 s15).
+assert (s17 : ratio (length U V) (length U V) =N= ratio (length V U) (length V T))
+  by exact (symmetry s16).
+assert (s18 : ratio (length V T) (length V U) =N= ratio (length V U) (length V T))
+  by exact (transitivity s13 s17).
+assert (s19 : not_collinear T U V)
+  by exact (ncoll_of_sor_1 T U V T U V Hyp1).
+assert (s20 : collinear U U V)
+  by exact (coll_triv U V).
+assert (s21 : not_equal U T)
+  by exact (diff_off_line U T U V s20 s19).
+assert (s22 : not_equal U V)
+  by exact (diff_of_ncoll_3 T U V s19).
+assert (s23 : not_equal T V)
+  by exact (diff_of_ncoll_2 T U V s19).
+assert (s24 : similarTriangles T U V U T V)
+  by exact (sim_intro U T V T U V s5 s18 s19 s21 s22 s23).
+assert (s25 : sameOrientation U V T T U V)
+  by exact (sor_perm_1 T U V T U V Hyp1).
+assert (s26 : sameOrientation T U V U V T)
+  by exact (sor_perm_3 U V T T U V s25).
+assert (s27 : similarTrianglesOppositely T U V U T V)
+  by exact (simr_intro T U V U T V s24 s26).
+exact s27.
 Qed.
 
 End test_simtri_numerical.

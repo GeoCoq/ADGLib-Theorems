@@ -4,7 +4,7 @@
     (TPTP-ADGlib).  Each step is a step of Larus/geo: an axiom of ADGlib
     (a field of the classes of ADGlib split by geometry) applied to terms and to earlier facts, or an
     equality step (symmetry, transitivity, substitution: the morphisms of
-    [ADGlib_equality]).  44 steps. *)
+    [ADGlib_equality]).  46 steps. *)
 
 From ADGlib Require Import ADGlib_signature.
 From ADGlib Require Import ADGlib_neutral ADGlib_neutral_2D ADGlib_euclidean ADGlib_euclidean_2D.
@@ -32,95 +32,99 @@ Theorem thm_goldstein_1 :
   congruent B E D E.
 Proof using All.
 intros A B C D E Hyp0 Hyp1 Hyp2 Hyp3.
-assert (s1 : length B E =N= length E B)
-  by exact (len_perm B E).
-assert (s2 : collinear A A C)
-  by exact (coll_triv A C).
+assert (s1 : not_collinear A B C)
+  by exact (quad_elim_1 A B C D Hyp0).
+assert (s2 : not_collinear A C B)
+  by exact (ncoll_perm_2 A B C s1).
 assert (s3 : collinear A C E)
   by exact (coll_of_bet A C E Hyp1).
-assert (s4 : collinear C A E)
-  by exact (coll_perm_2 A C E s3).
-assert (s5 : collinear E E A)
-  by exact (coll_triv E A).
-assert (s6 : collinear E A E)
-  by exact (coll_perm_1 E E A s5).
-assert (s7 : not_equal A E)
+assert (s4 : not_equal A E)
   by exact (diff_of_bet_2 A C E Hyp1).
-assert (s8 : collinear E A C)
-  by exact (coll_trans A E C E s4 s6 s7).
-assert (s9 : not_equal A C)
-  by exact (diff_of_bet_1 A C E Hyp1).
-assert (s10 : direction A C =D= direction A E)
-  by exact (dir_of_coll A E A C s2 s8 s7 s9).
-assert (s11 : direction A E =D= direction A C)
-  by exact (symmetry s10).
-assert (s12 : fullAngleLines (direction B D) (direction A E) =A= fullAngleLines (direction B D) (direction A C))
-  by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s11).
-assert (s13 : length A B =N= length B A)
+assert (s5 : not_collinear A E B)
+  by exact (ncoll_of_coll A C B E s2 s3 s4).
+assert (s6 : not_collinear A B E)
+  by exact (ncoll_perm_2 A E B s5).
+assert (s7 : not_collinear B A E)
+  by exact (ncoll_perm_1 A B E s6).
+assert (s8 : length A B =N= length B A)
   by exact (len_perm A B).
-assert (s14 : length B A =N= length A B)
-  by exact (symmetry s13).
-assert (s15 : length A B =N= length A D)
+assert (s9 : length B A =N= length A B)
+  by exact (symmetry s8).
+assert (s10 : length A B =N= length A D)
   by exact (len_intro A B A D Hyp2).
-assert (s16 : length A D =N= length D A)
+assert (s11 : length A D =N= length D A)
   by exact (len_perm A D).
-assert (s17 : length B A =N= length A D)
-  by exact (transitivity s14 s15).
-assert (s18 : length B A =N= length D A)
-  by exact (transitivity s17 s16).
-assert (s19 : length B C =N= length C B)
+assert (s12 : length B A =N= length A D)
+  by exact (transitivity s9 s10).
+assert (s13 : length B A =N= length D A)
+  by exact (transitivity s12 s11).
+assert (s14 : congruent B A D A)
+  by exact (len_elim B A D A s13).
+assert (s15 : length A E =N= length A E)
+  by exact (reflexivity (length A E)).
+assert (s16 : congruent A E A E)
+  by exact (len_elim A E A E s15).
+assert (s17 : collinear A A C)
+  by exact (coll_triv A C).
+assert (s18 : collinear C A E)
+  by exact (coll_perm_2 A C E s3).
+assert (s19 : collinear E E A)
+  by exact (coll_triv E A).
+assert (s20 : collinear E A E)
+  by exact (coll_perm_1 E E A s19).
+assert (s21 : collinear E A C)
+  by exact (coll_trans A E C E s18 s20 s4).
+assert (s22 : not_equal A C)
+  by exact (diff_of_bet_1 A C E Hyp1).
+assert (s23 : direction A C =D= direction A E)
+  by exact (dir_of_coll A E A C s17 s21 s4 s22).
+assert (s24 : direction A E =D= direction A C)
+  by exact (symmetry s23).
+assert (s25 : fullAngleLines (direction B D) (direction A E) =A= fullAngleLines (direction B D) (direction A C))
+  by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s24).
+assert (s26 : length B C =N= length C B)
   by exact (len_perm B C).
-assert (s20 : length C B =N= length C D)
+assert (s27 : length C B =N= length C D)
   by exact (len_intro C B C D Hyp3).
-assert (s21 : length C D =N= length D C)
+assert (s28 : length C D =N= length D C)
   by exact (len_perm C D).
-assert (s22 : length B C =N= length C D)
-  by exact (transitivity s19 s20).
-assert (s23 : length B C =N= length D C)
-  by exact (transitivity s22 s21).
-assert (s24 : not_collinear B C D)
+assert (s29 : length B C =N= length C D)
+  by exact (transitivity s26 s27).
+assert (s30 : length B C =N= length D C)
+  by exact (transitivity s29 s28).
+assert (s31 : not_collinear B C D)
   by exact (quad_elim_2 A B C D Hyp0).
-assert (s25 : not_equal B D)
-  by exact (diff_of_ncoll_2 B C D s24).
-assert (s26 : collinear B B C)
+assert (s32 : not_equal B D)
+  by exact (diff_of_ncoll_2 B C D s31).
+assert (s33 : collinear B B C)
   by exact (coll_triv B C).
-assert (s27 : not_collinear A B C)
-  by exact (quad_elim_1 A B C D Hyp0).
-assert (s28 : not_equal B A)
-  by exact (diff_off_line B A B C s26 s27).
-assert (s29 : not_equal B C)
-  by exact (diff_of_ncoll_1 B C D s24).
-assert (s30 : not_collinear D A B)
+assert (s34 : not_equal B A)
+  by exact (diff_off_line B A B C s33 s1).
+assert (s35 : not_equal B C)
+  by exact (diff_of_ncoll_1 B C D s31).
+assert (s36 : not_collinear D A B)
   by exact (quad_elim_4 A B C D Hyp0).
-assert (s31 : not_equal D A)
-  by exact (diff_of_ncoll_1 D A B s30).
-assert (s32 : collinear D D A)
+assert (s37 : not_equal D A)
+  by exact (diff_of_ncoll_1 D A B s36).
+assert (s38 : collinear D D A)
   by exact (coll_triv D A).
-assert (s33 : not_collinear C D A)
+assert (s39 : not_collinear C D A)
   by exact (quad_elim_3 A B C D Hyp0).
-assert (s34 : not_equal D C)
-  by exact (diff_off_line D C D A s32 s33).
-assert (s35 : fullAngleLines (direction B D) (direction A C) =A= deg_90)
-  by exact (perp_bisector B A D C s18 s23 s25 s28 s29 s31 s34 s9).
-assert (s36 : fullAngleLines (direction B D) (direction A E) =A= deg_90)
-  by exact (transitivity s12 s35).
-assert (s37 : perpendicular B D A E)
-  by exact (perp_intro B D A E s36 s25 s7).
-assert (s38 : congruent E B E D)
-  by exact (congruent_of_perp_center A B D E Hyp2 s37).
-assert (s39 : length E B =N= length E D)
-  by exact (len_intro E B E D s38).
-assert (s40 : length D E =N= length E D)
-  by exact (len_perm D E).
-assert (s41 : length E D =N= length D E)
-  by exact (symmetry s40).
-assert (s42 : length B E =N= length E D)
-  by exact (transitivity s1 s39).
-assert (s43 : length B E =N= length D E)
-  by exact (transitivity s42 s41).
-assert (s44 : congruent B E D E)
-  by exact (len_elim B E D E s43).
-exact s44.
+assert (s40 : not_equal D C)
+  by exact (diff_off_line D C D A s38 s39).
+assert (s41 : fullAngleLines (direction B D) (direction A C) =A= deg_90)
+  by exact (perp_bisector B A D C s13 s30 s32 s34 s35 s37 s40 s22).
+assert (s42 : fullAngleLines (direction B D) (direction A E) =A= deg_90)
+  by exact (transitivity s25 s41).
+assert (s43 : perpendicular B D A E)
+  by exact (perp_intro B D A E s42 s32 s4).
+assert (s44 : congruent E B E D)
+  by exact (congruent_of_perp_center A B D E Hyp2 s43).
+assert (s45 : congruentTriangles B A E D A E)
+  by exact (cgt_intro B A E D A E s7 s14 s16 s44).
+assert (s46 : congruent B E D E)
+  by exact (cgt_elim_2 B A E D A E s45).
+exact s46.
 Qed.
 
 End thm_goldstein_1.

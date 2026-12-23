@@ -87,9 +87,11 @@ Theorem imo_sl_2007_g2 :
   M <> T ->
   M <> N1 ->
   M <> T1 ->
+  T <> U ->
+  T1 <> U1 ->
   equalLineAngles B T T U B T1 T1 U1.
 Proof.
-intros A C B X T X1 T1 M U U1 N N1 Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 Hyp24 Hyp25 Hyp26.
+intros A C B X T X1 T1 M U U1 N N1 Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 Hyp24 Hyp25 Hyp26 Hyp27 Hyp28.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -131,6 +133,8 @@ cut (forall (A C B X T X1 T1 M U U1 N N1 : Point),
   not_equal M T ->
   not_equal M N1 ->
   not_equal M T1 ->
+  not_equal T U ->
+  not_equal T1 U1 ->
   fullAngle B T T U =A= fullAngle B T1 T1 U1).
 { intro hm0.
   pose proof (hm0 (pt A) (pt C) (pt B) (pt X) (pt T) (pt X1) (pt T1) (pt M) (pt U) (pt U1) (pt N) (pt N1)
@@ -160,9 +164,11 @@ cut (forall (A C B X T X1 T1 M U U1 N N1 : Point),
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og M N) Hyp23)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og M T) Hyp24)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og M N1) Hyp25)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og M T1) Hyp26)) as hm.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og M T1) Hyp26)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og T U) Hyp27)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og T1 U1) Hyp28)) as hm.
   exact (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og B T T U B T1 T1 U1 Hyp15 (proj1 (proj2 (proj2 (proj2 Hyp4)))) Hyp16 (proj1 (proj2 (proj2 (proj2 Hyp5))))) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 Hyp24 Hyp25 Hyp26 A C B X T X1 T1 M U U1 N N1.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 Hyp24 Hyp25 Hyp26 Hyp27 Hyp28 A C B X T X1 T1 M U U1 N N1.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_imo_sl_2007_g2.imo_sl_2007_g2 adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

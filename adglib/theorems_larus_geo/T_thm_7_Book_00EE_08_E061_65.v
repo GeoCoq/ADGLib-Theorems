@@ -68,9 +68,12 @@ Theorem thm_7_book_00ee_08_e061_65 :
   forall (D C E : Tpoint),
   lineAngleDegrees 15 D C D E ->
   lineAngleDegrees 165 C D C E ->
+  D <> C ->
+  D <> E ->
+  C <> E ->
   equalLineAngles E D D C D C C E.
 Proof.
-intros D C E Hyp0 Hyp1.
+intros D C E Hyp0 Hyp1 Hyp2 Hyp3 Hyp4.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -90,13 +93,19 @@ destruct (ADGlib.ADGlib_degree_unit_model.ADGlib_constants_unit s0 u1 u2 og (ADG
 cut (forall (D C E : Point),
   fullAngle D C D E =A= deg_15 ->
   fullAngle C D C E =A= deg_165 ->
+  not_equal D C ->
+  not_equal D E ->
+  not_equal C E ->
   fullAngle E D D C =A= fullAngle D C C E).
 { intro hm0.
   pose proof (hm0 (pt D) (pt C) (pt E)
     (proj2 (proj2 Hyp0))
-    (proj2 (proj2 Hyp1))) as hm.
+    (proj2 (proj2 Hyp1))
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og D C) Hyp2)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og D E) Hyp3)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C E) Hyp4)) as hm.
   exact (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og E D D C D C C E (not_eq_sym (proj1 (proj2 Hyp0))) (proj1 Hyp0) (proj1 Hyp0) (proj1 (proj2 Hyp1))) hm). }
-clear Hyp0 Hyp1 D C E.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 D C E.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_thm_7_Book_00EE_08_E061_65.thm_7_book_00ee_08_e061_65 adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

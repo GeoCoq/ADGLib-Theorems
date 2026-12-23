@@ -68,9 +68,13 @@ Theorem gclc_thm_0337_example137 :
   A <> B ->
   A <> O ->
   C <> D ->
-  (C <> O -> equalLineAngles C O C F C F C D).
+  C <> A ->
+  C <> F ->
+  C <> B ->
+  C <> O ->
+  equalLineAngles C O C F C F C D.
 Proof.
-intros O B C A F D Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7.
+intros O B C A F D Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -93,6 +97,10 @@ cut (forall (O B C A F D : Point),
   not_equal A B ->
   not_equal A O ->
   not_equal C D ->
+  not_equal C A ->
+  not_equal C F ->
+  not_equal C B ->
+  not_equal C O ->
   fullAngle C O C F =A= fullAngle C F C D).
 { intro hm0.
   pose proof (hm0 (pt O) (pt B) (pt C) (pt A) (pt F) (pt D)
@@ -103,9 +111,13 @@ cut (forall (O B C A F D : Point),
     (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og (fun A B C => ~ collinear A B C) A B C) Hyp4)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A B) Hyp5)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A O) Hyp6)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C D) Hyp7)) as hm.
-  exact (fun g0_0 => (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og C O C F C F C D g0_0 (proj1 (proj2 Hyp2)) (proj1 (proj2 Hyp2)) Hyp7) hm)). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 O B C A F D.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C D) Hyp7)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C A) Hyp8)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C F) Hyp9)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C B) Hyp10)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C O) Hyp11)) as hm.
+  exact (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og C O C F C F C D Hyp11 (proj1 (proj2 Hyp2)) (proj1 (proj2 Hyp2)) Hyp7) hm). }
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 O B C A F D.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_gclc_thm_0337_Example137.gclc_thm_0337_example137 adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

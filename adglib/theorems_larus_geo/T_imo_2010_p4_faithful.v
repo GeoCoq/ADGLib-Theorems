@@ -76,9 +76,11 @@ Theorem imo_2010_p4_faithful :
   perpendicular O C C S ->
   collinear S A B ->
   congruent S C S P ->
+  O <> C ->
+  C <> S ->
   congruent M K M L.
 Proof.
-intros A B C P O K L M S Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15.
+intros A B C P O K L M S Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -109,6 +111,8 @@ cut (forall (A B C P O K L M S : Point),
   adg_perpendicular O C C S ->
   adg_collinear S A B ->
   adg_congruent S C S P ->
+  not_equal O C ->
+  not_equal C S ->
   adg_congruent M K M L).
 { intro hm0.
   pose proof (hm0 (pt A) (pt B) (pt C) (pt P) (pt O) (pt K) (pt L) (pt M) (pt S)
@@ -127,9 +131,11 @@ cut (forall (A B C P O K L M S : Point),
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og M C) Hyp12)
     (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og perpendicular O C C S) Hyp13)
     (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og collinear S A B) Hyp14)
-    (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og congruent S C S P) Hyp15)) as hm.
+    (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og congruent S C S P) Hyp15)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og O C) Hyp16)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C S) Hyp17)) as hm.
   exact (proj1 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og congruent M K M L) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 A B C P O K L M S.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 A B C P O K L M S.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_imo_2010_p4_faithful.imo_2010_p4_faithful adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

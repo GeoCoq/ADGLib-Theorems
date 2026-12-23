@@ -159,9 +159,10 @@ Theorem imo_sl_2011_g5_constr :
   L <> P ->
   L <> X ->
   P <> X ->
+  C <> I ->
   collinear X K P.
 Proof.
-intros O A B C F I D X E G L P K Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 Hyp24 Hyp25 Hyp26 Hyp27 Hyp28 Hyp29 Hyp30 Hyp31 Hyp32 Hyp33 Hyp34 Hyp35 Hyp36 Hyp37 Hyp38 Hyp39 Hyp40 Hyp41 Hyp42 Hyp43 Hyp44 Hyp45 Hyp46 Hyp47 Hyp48 Hyp49 Hyp50 Hyp51 Hyp52 Hyp53 Hyp54 Hyp55 Hyp56 Hyp57 Hyp58 Hyp59 Hyp60 Hyp61 Hyp62 Hyp63 Hyp64 Hyp65 Hyp66 Hyp67 Hyp68 Hyp69 Hyp70 Hyp71 Hyp72 Hyp73 Hyp74 Hyp75 Hyp76 Hyp77 Hyp78 Hyp79 Hyp80 Hyp81 Hyp82 Hyp83 Hyp84 Hyp85 Hyp86 Hyp87 Hyp88 Hyp89 Hyp90 Hyp91 Hyp92 Hyp93 Hyp94 Hyp95 Hyp96 Hyp97 Hyp98.
+intros O A B C F I D X E G L P K Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 Hyp24 Hyp25 Hyp26 Hyp27 Hyp28 Hyp29 Hyp30 Hyp31 Hyp32 Hyp33 Hyp34 Hyp35 Hyp36 Hyp37 Hyp38 Hyp39 Hyp40 Hyp41 Hyp42 Hyp43 Hyp44 Hyp45 Hyp46 Hyp47 Hyp48 Hyp49 Hyp50 Hyp51 Hyp52 Hyp53 Hyp54 Hyp55 Hyp56 Hyp57 Hyp58 Hyp59 Hyp60 Hyp61 Hyp62 Hyp63 Hyp64 Hyp65 Hyp66 Hyp67 Hyp68 Hyp69 Hyp70 Hyp71 Hyp72 Hyp73 Hyp74 Hyp75 Hyp76 Hyp77 Hyp78 Hyp79 Hyp80 Hyp81 Hyp82 Hyp83 Hyp84 Hyp85 Hyp86 Hyp87 Hyp88 Hyp89 Hyp90 Hyp91 Hyp92 Hyp93 Hyp94 Hyp95 Hyp96 Hyp97 Hyp98 Hyp99.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -275,6 +276,7 @@ cut (forall (O A B C F I D X E G L P K : Point),
   not_equal L P ->
   not_equal L X ->
   not_equal P X ->
+  not_equal C I ->
   adg_collinear X K P).
 { intro hm0.
   pose proof (hm0 (pt O) (pt A) (pt B) (pt C) (pt F) (pt I) (pt D) (pt X) (pt E) (pt G) (pt L) (pt P) (pt K)
@@ -376,9 +378,10 @@ cut (forall (O A B C F I D X E G L P K : Point),
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og L O) Hyp95)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og L P) Hyp96)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og L X) Hyp97)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og P X) Hyp98)) as hm.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og P X) Hyp98)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C I) Hyp99)) as hm.
   exact (proj1 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og collinear X K P) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 Hyp24 Hyp25 Hyp26 Hyp27 Hyp28 Hyp29 Hyp30 Hyp31 Hyp32 Hyp33 Hyp34 Hyp35 Hyp36 Hyp37 Hyp38 Hyp39 Hyp40 Hyp41 Hyp42 Hyp43 Hyp44 Hyp45 Hyp46 Hyp47 Hyp48 Hyp49 Hyp50 Hyp51 Hyp52 Hyp53 Hyp54 Hyp55 Hyp56 Hyp57 Hyp58 Hyp59 Hyp60 Hyp61 Hyp62 Hyp63 Hyp64 Hyp65 Hyp66 Hyp67 Hyp68 Hyp69 Hyp70 Hyp71 Hyp72 Hyp73 Hyp74 Hyp75 Hyp76 Hyp77 Hyp78 Hyp79 Hyp80 Hyp81 Hyp82 Hyp83 Hyp84 Hyp85 Hyp86 Hyp87 Hyp88 Hyp89 Hyp90 Hyp91 Hyp92 Hyp93 Hyp94 Hyp95 Hyp96 Hyp97 Hyp98 O A B C F I D X E G L P K.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 Hyp24 Hyp25 Hyp26 Hyp27 Hyp28 Hyp29 Hyp30 Hyp31 Hyp32 Hyp33 Hyp34 Hyp35 Hyp36 Hyp37 Hyp38 Hyp39 Hyp40 Hyp41 Hyp42 Hyp43 Hyp44 Hyp45 Hyp46 Hyp47 Hyp48 Hyp49 Hyp50 Hyp51 Hyp52 Hyp53 Hyp54 Hyp55 Hyp56 Hyp57 Hyp58 Hyp59 Hyp60 Hyp61 Hyp62 Hyp63 Hyp64 Hyp65 Hyp66 Hyp67 Hyp68 Hyp69 Hyp70 Hyp71 Hyp72 Hyp73 Hyp74 Hyp75 Hyp76 Hyp77 Hyp78 Hyp79 Hyp80 Hyp81 Hyp82 Hyp83 Hyp84 Hyp85 Hyp86 Hyp87 Hyp88 Hyp89 Hyp90 Hyp91 Hyp92 Hyp93 Hyp94 Hyp95 Hyp96 Hyp97 Hyp98 Hyp99 O A B C F I D X E G L P K.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_imo_sl_2011_g5_constr.imo_sl_2011_g5_constr adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

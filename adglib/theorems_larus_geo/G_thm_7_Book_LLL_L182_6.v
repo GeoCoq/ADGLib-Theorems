@@ -70,10 +70,10 @@ assert (s13 : fullAngleLines (direction F G) (direction F I) =A= fullAngleLines 
   by exact (symmetry s12).
 assert (s14 : length H G =N= length H F)
   by exact (mid_elim_1 H G F Hyp4 s5).
-assert (s15 : length H F =N= length H G)
-  by exact (symmetry s14).
+assert (s15 : ratio (length H G) (length H I) =N= ratio (length H F) (length H I))
+  by exact (ratio_morphism _ _ _ _ s14 (reflexivity _)).
 assert (s16 : ratio (length H F) (length H I) =N= ratio (length H G) (length H I))
-  by exact (ratio_morphism _ _ _ _ s15 (reflexivity _)).
+  by exact (symmetry s15).
 assert (s17 : collinear H H F)
   by exact (coll_triv H F).
 assert (s18 : collinear G H F)

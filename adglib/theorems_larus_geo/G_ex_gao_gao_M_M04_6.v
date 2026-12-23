@@ -413,9 +413,10 @@ assert (s179 : fullAngleLines (direction H G) (direction E F) =A= fullAngleLines
   by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s178).
 assert (s180 : fullAngleLines (direction H G) (direction H E) =A= fullAngleLines (direction H G) (direction E F))
   by exact (symmetry s179).
-destruct (foot_elim H G E F Hyp10 s173 Hyp22) as [s181_1 s181_2].
+assert (s181 : perpendicular H G E F)
+  by exact (foot_elim H G E F Hyp10 s173 Hyp22).
 assert (s182 : fullAngleLines (direction H G) (direction E F) =A= deg_90)
-  by exact (perp_elim H G E F s181_2).
+  by exact (perp_elim H G E F s181).
 assert (s183 : fullAngleLines (direction I H) (direction H E) =A= fullAngleLines (direction H G) (direction E F))
   by exact (transitivity s176 s180).
 assert (s184 : fullAngleLines (direction I H) (direction H E) =A= deg_90)

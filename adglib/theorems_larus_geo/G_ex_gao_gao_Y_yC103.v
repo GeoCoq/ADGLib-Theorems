@@ -225,9 +225,10 @@ assert (s76 : fullAngleLines (direction F C) (direction A B) =A= fullAngleLines 
   by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s75).
 assert (s77 : fullAngleLines (direction F C) (direction F A) =A= fullAngleLines (direction F C) (direction A B))
   by exact (symmetry s76).
-destruct (foot_elim F C A B Hyp9 s54 Hyp18) as [s78_1 s78_2].
+assert (s78 : perpendicular F C A B)
+  by exact (foot_elim F C A B Hyp9 s54 Hyp18).
 assert (s79 : fullAngleLines (direction F C) (direction A B) =A= deg_90)
-  by exact (perp_elim F C A B s78_2).
+  by exact (perp_elim F C A B s78).
 assert (s80 : fullAngleLines (direction G C) (direction B A) =A= fullAngleLines (direction F C) (direction A B))
   by exact (transitivity s73 s77).
 assert (s81 : fullAngleLines (direction G C) (direction B A) =A= deg_90)
@@ -294,9 +295,10 @@ assert (s111 : fullAngleLines (direction E B) (direction A C) =A= fullAngleLines
   by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s104).
 assert (s112 : fullAngleLines (direction E B) (direction E A) =A= fullAngleLines (direction E B) (direction A C))
   by exact (symmetry s111).
-destruct (foot_elim E B A C Hyp8 s84 Hyp19) as [s113_1 s113_2].
+assert (s113 : perpendicular E B A C)
+  by exact (foot_elim E B A C Hyp8 s84 Hyp19).
 assert (s114 : fullAngleLines (direction E B) (direction A C) =A= deg_90)
-  by exact (perp_elim E B A C s113_2).
+  by exact (perp_elim E B A C s113).
 assert (s115 : fullAngleLines (direction G B) (direction C A) =A= fullAngleLines (direction E B) (direction A C))
   by exact (transitivity s110 s112).
 assert (s116 : fullAngleLines (direction G B) (direction C A) =A= deg_90)

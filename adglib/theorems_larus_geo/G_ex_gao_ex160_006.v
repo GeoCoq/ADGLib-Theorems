@@ -4,7 +4,7 @@
     (TPTP-ADGlib).  Each step is a step of Larus/geo: an axiom of ADGlib
     (a field of the classes of ADGlib split by geometry) applied to terms and to earlier facts, or an
     equality step (symmetry, transitivity, substitution: the morphisms of
-    [ADGlib_equality]).  124 steps. *)
+    [ADGlib_equality]).  123 steps. *)
 
 From ADGlib Require Import ADGlib_signature.
 From ADGlib Require Import ADGlib_neutral ADGlib_neutral_2D ADGlib_euclidean ADGlib_euclidean_2D.
@@ -38,9 +38,10 @@ Theorem ex_gao_ex160_006 :
   not_equal D G ->
   not_equal F G ->
   sameOrientation A D G B E F ->
+  not_equal A G ->
   parallel A G B C.
 Proof using All.
-intros D B A E C F G Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12.
+intros D B A E C F G Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13.
 assert (s1 : collinear B D A)
   by exact (coll_of_mid B D A Hyp0).
 assert (s2 : collinear D D A)
@@ -269,27 +270,25 @@ assert (s113 : signedRatio E F F G =N= one)
   by exact (vec_sr_one E F F G s112 Hyp11).
 assert (s114 : midpoint F E G)
   by exact (sr_midpoint_converse F E G s113 Hyp11).
-assert (s115 : not_equal A G)
-  by exact (diff_of_ncoll_2 A D G s7).
-assert (s116 : not_equal G A)
-  by exact (diff_perm A G s115).
-assert (s117 : parallel E C A G)
-  by exact (para_of_bisect_diags F E G C A s114 s14 s37 s116).
-assert (s118 : direction E C =D= direction A G)
-  by exact (para_elim E C A G s117).
-assert (s119 : direction A G =D= direction E C)
-  by exact (symmetry s118).
-assert (s120 : collinear C B E)
+assert (s115 : not_equal G A)
+  by exact (diff_perm A G Hyp13).
+assert (s116 : parallel E C A G)
+  by exact (para_of_bisect_diags F E G C A s114 s14 s37 s115).
+assert (s117 : direction E C =D= direction A G)
+  by exact (para_elim E C A G s116).
+assert (s118 : direction A G =D= direction E C)
+  by exact (symmetry s117).
+assert (s119 : collinear C B E)
   by exact (coll_perm_1 C E B s41).
-assert (s121 : direction B E =D= direction B C)
-  by exact (dir_of_coll B C B E s45 s120 Hyp7 s34).
-assert (s122 : direction A G =D= direction B E)
-  by exact (transitivity s119 s38).
-assert (s123 : direction A G =D= direction B C)
-  by exact (transitivity s122 s121).
-assert (s124 : parallel A G B C)
-  by exact (para_intro A G B C s123 s115 Hyp7).
-exact s124.
+assert (s120 : direction B E =D= direction B C)
+  by exact (dir_of_coll B C B E s45 s119 Hyp7 s34).
+assert (s121 : direction A G =D= direction B E)
+  by exact (transitivity s118 s38).
+assert (s122 : direction A G =D= direction B C)
+  by exact (transitivity s121 s120).
+assert (s123 : parallel A G B C)
+  by exact (para_intro A G B C s122 Hyp13 Hyp7).
+exact s123.
 Qed.
 
 End ex_gao_ex160_006.

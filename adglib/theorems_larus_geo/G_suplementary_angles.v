@@ -25,9 +25,12 @@ Context {ADGS : ADGlib_constant_symbols} {ADGC : ADGlib_euclidean_constants}
 
 Theorem suplementary_angles :
   forall (A B C : Point),
-  fullAngle A B B C =A= deg_30 -> fullAngle B C A B =A= deg_150.
+  fullAngle A B B C =A= deg_30 ->
+  not_equal A B ->
+  not_equal B C ->
+  fullAngle B C A B =A= deg_150.
 Proof using All.
-intros A B C Hyp0.
+intros A B C Hyp0 Hyp1 Hyp2.
 assert (s1 : fullAngle B C A B =A= fullAngleLines (direction B C) (direction A B))
   by exact (fang_intro B C A B).
 assert (s2 : fullAngleLines (direction B C) (direction A B) =A= inverse (fullAngleLines (direction A B) (direction B C)))

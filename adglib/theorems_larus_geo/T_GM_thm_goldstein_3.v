@@ -64,9 +64,13 @@ Theorem thm_goldstein_3 :
   congruent U R T S ->
   equalLineAngles S T S R R S R U ->
   sameSide S R T U ->
-  (T <> U -> U <> T -> equalLineAngles T S T U U T U R).
+  S <> T ->
+  S <> R ->
+  R <> U ->
+  T <> U ->
+  equalLineAngles T S T U U T U R.
 Proof.
-intros T U R S Hyp0 Hyp1 Hyp2 Hyp3.
+intros T U R S Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -85,15 +89,23 @@ cut (forall (T U R S : Point),
   adg_congruent U R T S ->
   fullAngle S T S R =A= fullAngle R S R U ->
   adg_sameSide S R T U ->
+  not_equal S T ->
+  not_equal S R ->
+  not_equal R U ->
+  not_equal T U ->
   fullAngle T S T U =A= fullAngle U T U R).
 { intro hm0.
   pose proof (hm0 (pt T) (pt U) (pt R) (pt S)
     (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og ADGlib.ADGlib_model.quadrilateralT T U R S) Hyp0)
     (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og congruent U R T S) Hyp1)
     (proj2 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og S T S R R S R U (proj1 Hyp2) (proj1 (proj2 Hyp2)) (not_eq_sym (proj1 (proj2 Hyp2))) (proj1 (proj2 (proj2 (proj2 Hyp2))))) Hyp2)
-    (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og sameSide S R T U) Hyp3)) as hm.
-  exact (fun g0_1 g0_2 => (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og T S T U U T U R (not_eq_sym (proj1 Hyp2)) g0_1 g0_2 (not_eq_sym (proj1 (proj2 (proj2 (proj2 Hyp2)))))) hm)). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 T U R S.
+    (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og sameSide S R T U) Hyp3)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og S T) Hyp4)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og S R) Hyp5)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og R U) Hyp6)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og T U) Hyp7)) as hm.
+  exact (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og T S T U U T U R (not_eq_sym (proj1 Hyp2)) Hyp7 (not_eq_sym Hyp7) (not_eq_sym (proj1 (proj2 (proj2 (proj2 Hyp2)))))) hm). }
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 T U R S.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_GM_thm_goldstein_3.thm_goldstein_3 adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

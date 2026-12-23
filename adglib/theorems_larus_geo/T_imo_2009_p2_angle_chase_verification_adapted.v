@@ -81,9 +81,12 @@ Theorem imo_2009_p2_angle_chase_verification_adapted :
   C <> Q ->
   B <> Q ->
   C <> P ->
-  (B <> O -> C <> O -> D <> L -> equalLineAngles B O B Q C O D L).
+  B <> O ->
+  C <> O ->
+  D <> L ->
+  equalLineAngles B O B Q C O D L.
 Proof.
-intros O A B C Q P K L M D Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20.
+intros O A B C Q P K L M D Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -119,6 +122,9 @@ cut (forall (O A B C Q P K L M D : Point),
   not_equal C Q ->
   not_equal B Q ->
   not_equal C P ->
+  not_equal B O ->
+  not_equal C O ->
+  not_equal D L ->
   fullAngle B O B Q =A= fullAngle C O D L).
 { intro hm0.
   pose proof (hm0 (pt O) (pt A) (pt B) (pt C) (pt Q) (pt P) (pt K) (pt L) (pt M) (pt D)
@@ -142,9 +148,12 @@ cut (forall (O A B C Q P K L M D : Point),
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og P Q) Hyp17)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C Q) Hyp18)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B Q) Hyp19)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C P) Hyp20)) as hm.
-  exact (fun g0_0 g0_2 g0_3 => (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og B O B Q C O D L g0_0 Hyp19 g0_2 g0_3) hm)). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 O A B C Q P K L M D.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C P) Hyp20)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B O) Hyp21)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C O) Hyp22)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og D L) Hyp23)) as hm.
+  exact (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og B O B Q C O D L Hyp21 Hyp19 Hyp22 Hyp23) hm). }
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 O A B C Q P K L M D.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_imo_2009_p2_angle_chase_verification_adapted.imo_2009_p2_angle_chase_verification_adapted adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

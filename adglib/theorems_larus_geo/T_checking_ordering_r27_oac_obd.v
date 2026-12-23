@@ -73,9 +73,11 @@ Theorem checking_ordering_r27_oac_obd :
   B <> O ->
   equalRatios B O D O (rl 0) (rl 1) (rl 0) (rl 3) ->
   eqo A B O C D O ->
+  A <> B ->
+  C <> D ->
   parallel A B C D.
 Proof.
-intros rl hrl O A C B D Hyp0 Hyp1 nd0 Hyp2 nd1 Hyp3 Hyp4.
+intros rl hrl O A C B D Hyp0 Hyp1 nd0 Hyp2 nd1 Hyp3 Hyp4 Hyp5 Hyp6.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -95,6 +97,8 @@ cut (forall (O A C B D : Point),
   ratio (length A O) (length C O) =N= r_1_3 ->
   ratio (length B O) (length D O) =N= r_1_3 ->
   sameOrientation A B O C D O ->
+  not_equal A B ->
+  not_equal C D ->
   adg_parallel A B C D).
 { intro hm0.
   pose proof (hm0 (pt O) (pt A) (pt C) (pt B) (pt D)
@@ -102,9 +106,11 @@ cut (forall (O A C B D : Point),
     (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og collinear O B D) Hyp1)
     (ADGlib.ADGlib_rulers_model.rconst_hyp s0 u1 u2 og rl 1 3 _ A O C O hrl eq_refl (ADGlib.ADGlib_rulers_model.rval_refl 1 3) nd0 (proj1 Hyp2) Hyp2)
     (ADGlib.ADGlib_rulers_model.rconst_hyp s0 u1 u2 og rl 1 3 _ B O D O hrl eq_refl (ADGlib.ADGlib_rulers_model.rval_refl 1 3) nd1 (proj1 Hyp3) Hyp3)
-    (proj2 (ADGlib.ADGlib_model.lift6_pt s0 u1 u2 og GeoCoq.Main.Annexes.line_angles_ratios.sameOrientation A B O C D O) Hyp4)) as hm.
+    (proj2 (ADGlib.ADGlib_model.lift6_pt s0 u1 u2 og GeoCoq.Main.Annexes.line_angles_ratios.sameOrientation A B O C D O) Hyp4)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A B) Hyp5)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C D) Hyp6)) as hm.
   exact (proj1 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og parallel A B C D) hm). }
-clear Hyp0 Hyp1 nd0 Hyp2 nd1 Hyp3 Hyp4 O A C B D.
+clear Hyp0 Hyp1 nd0 Hyp2 nd1 Hyp3 Hyp4 Hyp5 Hyp6 O A C B D.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_checking_ordering_r27_oac_obd.checking_ordering_r27_oac_obd adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

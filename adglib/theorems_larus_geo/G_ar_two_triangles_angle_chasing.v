@@ -28,9 +28,13 @@ Theorem ar_two_triangles_angle_chasing :
   fullAngle A B A C =A= deg_30 ->
   fullAngle A B B C =A= deg_150 ->
   fullAngle A C A D =A= deg_20 ->
+  not_equal A B ->
+  not_equal A C ->
+  not_equal B C ->
+  not_equal A D ->
   fullAngle A D B C =A= deg_100.
 Proof using All.
-intros A B C D Hyp0 Hyp1 Hyp2.
+intros A B C D Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6.
 assert (s1 : fullAngle A D B C =A= fullAngleLines (direction A D) (direction B C))
   by exact (fang_intro A D B C).
 assert (s2 : plus (fullAngleLines (direction A D) (direction A C)) (fullAngleLines (direction A C) (direction B C)) =A= fullAngleLines (direction A D) (direction B C))

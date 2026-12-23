@@ -193,126 +193,126 @@ assert (s71 : collinear F G F)
   by exact (coll_perm_1 F F G s46).
 assert (s72 : not_equal F B)
   by exact (diff_perm B F Hyp19).
-assert (s73 : sameOrientation G E B A F G)
-  by exact (sor_perm_1 B G E A F G s24).
-assert (s74 : not_collinear G E B)
-  by exact (ncoll_of_sor_1 G E B A F G s73).
-assert (s75 : not_equal F G)
-  by exact (diff_of_ncoll_3 A F G s6).
-assert (s76 : not_equal G F)
-  by exact (diff_perm F G s75).
-assert (s77 : not_collinear F E B)
-  by exact (ncoll_lines_meet_once B G F E B F s70 s59 s71 s72 s74 s76).
-assert (s78 : parallelogram F E B A)
-  by exact (pgram_intro F E B A s42 s67 s77).
-assert (s79 : signedRatio F E A B =N= one)
-  by exact (sr_of_pgram F E B A s78).
-assert (s80 : vec A B =V= vec A B)
-  by exact (reflexivity (vec A B)).
-assert (s81 : signedRatio A B A B =N= one)
-  by exact (vec_sr_one A B A B s80 Hyp13).
-assert (s82 : one =N= signedRatio A B A B)
-  by exact (symmetry s81).
-assert (s83 : signedRatio F E A B =N= signedRatio A B A B)
-  by exact (transitivity s79 s82).
-assert (s84 : negate (signedRatio F E A B) =N= negate (signedRatio A B A B))
-  by exact (negate_morphism _ _ s83).
-assert (s85 : signedRatio B A A B =N= negate (signedRatio A B A B))
-  by exact (sr_reverse_first A B A B Hyp13).
-assert (s86 : negate (signedRatio A B A B) =N= signedRatio B A A B)
-  by exact (symmetry s85).
-assert (s87 : signedRatio G E G A =N= negate (signedRatio F E A B))
-  by exact (transitivity s33 s34).
-assert (s88 : signedRatio G E G A =N= negate (signedRatio A B A B))
-  by exact (transitivity s87 s84).
-assert (s89 : signedRatio G E G A =N= signedRatio B A A B)
-  by exact (transitivity s88 s86).
-assert (s90 : negate (signedRatio G E G A) =N= negate (signedRatio B A A B))
-  by exact (negate_morphism _ _ s89).
-assert (s91 : signedRatio A B A B =N= negate (signedRatio B A A B))
-  by exact (sr_reverse_first B A A B Hyp13).
-assert (s92 : negate (signedRatio B A A B) =N= signedRatio A B A B)
-  by exact (symmetry s91).
-assert (s93 : signedRatio E G G A =N= negate (signedRatio B A A B))
-  by exact (transitivity s9 s90).
-assert (s94 : signedRatio E G G A =N= signedRatio A B A B)
-  by exact (transitivity s93 s92).
-assert (s95 : signedRatio E G G A =N= one)
-  by exact (transitivity s94 s81).
-assert (s96 : midpoint G E A)
-  by exact (sr_midpoint_converse G E A s95 s8).
-assert (s97 : not_collinear C D H)
-  by exact (ncoll_of_sor_1 C D H E H F Hyp12).
-assert (s98 : not_equal D H)
-  by exact (diff_of_ncoll_3 C D H s97).
-assert (s99 : not_equal H D)
-  by exact (diff_perm D H s98).
-assert (s100 : signedRatio E H H D =N= negate (signedRatio H E H D))
-  by exact (sr_reverse_first H E H D s99).
-assert (s101 : collinear H E D)
-  by exact (coll_perm_2 E H D Hyp8).
-assert (s102 : collinear H F C)
-  by exact (coll_perm_2 F H C Hyp7).
-assert (s103 : direction D C =D= direction A B)
-  by exact (para_elim D C A B Hyp1).
-assert (s104 : direction A B =D= direction D C)
-  by exact (symmetry s103).
-assert (s105 : direction E F =D= direction D C)
-  by exact (transitivity s19 s104).
-assert (s106 : not_equal D C)
-  by exact (diff_perm C D Hyp14).
-assert (s107 : parallel E F D C)
-  by exact (para_intro E F D C s105 Hyp15 s106).
-assert (s108 : sameOrientation E H F C D H)
-  by exact (sor_perm_3 C D H E H F Hyp12).
-assert (s109 : not_collinear E H F)
-  by exact (ncoll_of_sor_1 E H F C D H s108).
-assert (s110 : not_collinear H E F)
-  by exact (ncoll_perm_1 E H F s109).
-assert (s111 : signedRatio E F D C =N= signedRatio H E H D)
-  by exact (sr_thales_seg H E D F C s101 s102 s107 s110 s99 s106).
-assert (s112 : signedRatio H E H D =N= signedRatio E F D C)
-  by exact (symmetry s111).
-assert (s113 : signedRatio E F D C =N= negate (signedRatio F E D C))
-  by exact (sr_reverse_first F E D C s106).
-assert (s114 : collinear D D C)
-  by exact (coll_triv D C).
-assert (s115 : collinear D C D)
-  by exact (coll_perm_1 D D C s114).
-assert (s116 : collinear C C D)
-  by exact (coll_triv C D).
-assert (s117 : direction C D =D= direction D C)
-  by exact (dir_of_coll D C C D s115 s116 s106 Hyp14).
-assert (s118 : direction D C =D= direction C D)
-  by exact (symmetry s117).
-assert (s119 : direction F E =D= direction D C)
-  by exact (transitivity s18 s104).
-assert (s120 : direction F E =D= direction C D)
-  by exact (transitivity s119 s118).
-assert (s121 : parallel F E C D)
-  by exact (para_intro F E C D s120 s15 Hyp14).
-assert (s122 : collinear F F D)
-  by exact (coll_triv F D).
-assert (s123 : collinear A F D)
-  by exact (coll_trans F A D A Hyp3 s44 s47).
-assert (s124 : collinear F C H)
-  by exact (coll_perm_1 F H C Hyp7).
-assert (s125 : not_collinear D C H)
-  by exact (ncoll_perm_1 C D H s97).
-assert (s126 : not_equal F D)
-  by exact (diff_off_line F D C H s124 s125).
-assert (s127 : direction F D =D= direction F A)
-  by exact (dir_of_coll F A F D s122 s123 s47 s126).
-assert (s128 : collinear E E B)
+assert (s73 : collinear E E B)
   by exact (coll_triv E B).
+assert (s74 : not_collinear A E B)
+  by exact (ncoll_perm_2 A B E s29).
+assert (s75 : not_collinear G E B)
+  by exact (ncoll_lines_meet_once E A E E B G s22 s73 s23 s26 s74 s30).
+assert (s76 : not_equal F G)
+  by exact (diff_of_ncoll_3 A F G s6).
+assert (s77 : not_equal G F)
+  by exact (diff_perm F G s76).
+assert (s78 : not_collinear F E B)
+  by exact (ncoll_lines_meet_once B G F E B F s70 s59 s71 s72 s75 s77).
+assert (s79 : parallelogram F E B A)
+  by exact (pgram_intro F E B A s42 s67 s78).
+assert (s80 : signedRatio F E A B =N= one)
+  by exact (sr_of_pgram F E B A s79).
+assert (s81 : vec A B =V= vec A B)
+  by exact (reflexivity (vec A B)).
+assert (s82 : signedRatio A B A B =N= one)
+  by exact (vec_sr_one A B A B s81 Hyp13).
+assert (s83 : one =N= signedRatio A B A B)
+  by exact (symmetry s82).
+assert (s84 : signedRatio F E A B =N= signedRatio A B A B)
+  by exact (transitivity s80 s83).
+assert (s85 : negate (signedRatio F E A B) =N= negate (signedRatio A B A B))
+  by exact (negate_morphism _ _ s84).
+assert (s86 : signedRatio B A A B =N= negate (signedRatio A B A B))
+  by exact (sr_reverse_first A B A B Hyp13).
+assert (s87 : negate (signedRatio A B A B) =N= signedRatio B A A B)
+  by exact (symmetry s86).
+assert (s88 : signedRatio G E G A =N= negate (signedRatio F E A B))
+  by exact (transitivity s33 s34).
+assert (s89 : signedRatio G E G A =N= negate (signedRatio A B A B))
+  by exact (transitivity s88 s85).
+assert (s90 : signedRatio G E G A =N= signedRatio B A A B)
+  by exact (transitivity s89 s87).
+assert (s91 : negate (signedRatio G E G A) =N= negate (signedRatio B A A B))
+  by exact (negate_morphism _ _ s90).
+assert (s92 : signedRatio A B A B =N= negate (signedRatio B A A B))
+  by exact (sr_reverse_first B A A B Hyp13).
+assert (s93 : negate (signedRatio B A A B) =N= signedRatio A B A B)
+  by exact (symmetry s92).
+assert (s94 : signedRatio E G G A =N= negate (signedRatio B A A B))
+  by exact (transitivity s9 s91).
+assert (s95 : signedRatio E G G A =N= signedRatio A B A B)
+  by exact (transitivity s94 s93).
+assert (s96 : signedRatio E G G A =N= one)
+  by exact (transitivity s95 s82).
+assert (s97 : midpoint G E A)
+  by exact (sr_midpoint_converse G E A s96 s8).
+assert (s98 : not_collinear C D H)
+  by exact (ncoll_of_sor_1 C D H E H F Hyp12).
+assert (s99 : not_equal D H)
+  by exact (diff_of_ncoll_3 C D H s98).
+assert (s100 : not_equal H D)
+  by exact (diff_perm D H s99).
+assert (s101 : signedRatio E H H D =N= negate (signedRatio H E H D))
+  by exact (sr_reverse_first H E H D s100).
+assert (s102 : collinear H E D)
+  by exact (coll_perm_2 E H D Hyp8).
+assert (s103 : collinear H F C)
+  by exact (coll_perm_2 F H C Hyp7).
+assert (s104 : direction D C =D= direction A B)
+  by exact (para_elim D C A B Hyp1).
+assert (s105 : direction A B =D= direction D C)
+  by exact (symmetry s104).
+assert (s106 : direction E F =D= direction D C)
+  by exact (transitivity s19 s105).
+assert (s107 : not_equal D C)
+  by exact (diff_perm C D Hyp14).
+assert (s108 : parallel E F D C)
+  by exact (para_intro E F D C s106 Hyp15 s107).
+assert (s109 : sameOrientation E H F C D H)
+  by exact (sor_perm_3 C D H E H F Hyp12).
+assert (s110 : not_collinear E H F)
+  by exact (ncoll_of_sor_1 E H F C D H s109).
+assert (s111 : not_collinear H E F)
+  by exact (ncoll_perm_1 E H F s110).
+assert (s112 : signedRatio E F D C =N= signedRatio H E H D)
+  by exact (sr_thales_seg H E D F C s102 s103 s108 s111 s100 s107).
+assert (s113 : signedRatio H E H D =N= signedRatio E F D C)
+  by exact (symmetry s112).
+assert (s114 : signedRatio E F D C =N= negate (signedRatio F E D C))
+  by exact (sr_reverse_first F E D C s107).
+assert (s115 : collinear D D C)
+  by exact (coll_triv D C).
+assert (s116 : collinear D C D)
+  by exact (coll_perm_1 D D C s115).
+assert (s117 : collinear C C D)
+  by exact (coll_triv C D).
+assert (s118 : direction C D =D= direction D C)
+  by exact (dir_of_coll D C C D s116 s117 s107 Hyp14).
+assert (s119 : direction D C =D= direction C D)
+  by exact (symmetry s118).
+assert (s120 : direction F E =D= direction D C)
+  by exact (transitivity s18 s105).
+assert (s121 : direction F E =D= direction C D)
+  by exact (transitivity s120 s119).
+assert (s122 : parallel F E C D)
+  by exact (para_intro F E C D s121 s15 Hyp14).
+assert (s123 : collinear F F D)
+  by exact (coll_triv F D).
+assert (s124 : collinear A F D)
+  by exact (coll_trans F A D A Hyp3 s44 s47).
+assert (s125 : collinear F C H)
+  by exact (coll_perm_1 F H C Hyp7).
+assert (s126 : not_collinear D C H)
+  by exact (ncoll_perm_1 C D H s98).
+assert (s127 : not_equal F D)
+  by exact (diff_off_line F D C H s125 s126).
+assert (s128 : direction F D =D= direction F A)
+  by exact (dir_of_coll F A F D s123 s124 s47 s127).
 assert (s129 : collinear E D H)
   by exact (coll_perm_1 E H D Hyp8).
 assert (s130 : not_equal E C)
-  by exact (diff_off_line E C D H s129 s97).
+  by exact (diff_off_line E C D H s129 s98).
 assert (s131 : direction E B =D= direction E C)
-  by exact (dir_of_coll E C E B s128 Hyp2 s130 s60).
+  by exact (dir_of_coll E C E B s73 Hyp2 s130 s60).
 assert (s132 : direction F D =D= direction D A)
-  by exact (transitivity s127 s48).
+  by exact (transitivity s128 s48).
 assert (s133 : direction F D =D= direction B C)
   by exact (transitivity s132 s49).
 assert (s134 : direction F D =D= direction B E)
@@ -324,7 +324,7 @@ assert (s136 : direction F D =D= direction E B)
 assert (s137 : direction F D =D= direction E C)
   by exact (transitivity s136 s131).
 assert (s138 : parallel F D E C)
-  by exact (para_intro F D E C s137 s126 s130).
+  by exact (para_intro F D E C s137 s127 s130).
 assert (s139 : collinear C C H)
   by exact (coll_triv C H).
 assert (s140 : collinear C H C)
@@ -342,45 +342,45 @@ assert (s145 : collinear H D H)
 assert (s146 : collinear H H C)
   by exact (coll_triv H C).
 assert (s147 : not_equal E H)
-  by exact (diff_of_ncoll_1 E H F s109).
+  by exact (diff_of_ncoll_1 E H F s110).
 assert (s148 : sameOrientation D H C E H F)
   by exact (sor_perm_1 C D H E H F Hyp12).
 assert (s149 : not_collinear D H C)
   by exact (ncoll_of_sor_1 D H C E H F s148).
 assert (s150 : not_collinear E H C)
-  by exact (ncoll_lines_meet_once H D H H C E s145 s146 s129 s147 s149 s98).
+  by exact (ncoll_lines_meet_once H D H H C E s145 s146 s129 s147 s149 s99).
 assert (s151 : not_collinear H E C)
   by exact (ncoll_perm_1 E H C s150).
 assert (s152 : not_equal C H)
-  by exact (diff_of_ncoll_2 C D H s97).
+  by exact (diff_of_ncoll_2 C D H s98).
 assert (s153 : not_equal H C)
   by exact (diff_perm C H s152).
 assert (s154 : not_collinear F E C)
   by exact (ncoll_lines_meet_once C H C E C F s140 s142 Hyp7 s143 s151 s153).
 assert (s155 : parallelogram F E C D)
-  by exact (pgram_intro F E C D s121 s138 s154).
+  by exact (pgram_intro F E C D s122 s138 s154).
 assert (s156 : signedRatio F E D C =N= one)
   by exact (sr_of_pgram F E C D s155).
 assert (s157 : signedRatio F E D C =N= signedRatio A B A B)
-  by exact (transitivity s156 s82).
+  by exact (transitivity s156 s83).
 assert (s158 : negate (signedRatio F E D C) =N= negate (signedRatio A B A B))
   by exact (negate_morphism _ _ s157).
 assert (s159 : signedRatio H E H D =N= negate (signedRatio F E D C))
-  by exact (transitivity s112 s113).
+  by exact (transitivity s113 s114).
 assert (s160 : signedRatio H E H D =N= negate (signedRatio A B A B))
   by exact (transitivity s159 s158).
 assert (s161 : signedRatio H E H D =N= signedRatio B A A B)
-  by exact (transitivity s160 s86).
+  by exact (transitivity s160 s87).
 assert (s162 : negate (signedRatio H E H D) =N= negate (signedRatio B A A B))
   by exact (negate_morphism _ _ s161).
 assert (s163 : signedRatio E H H D =N= negate (signedRatio B A A B))
-  by exact (transitivity s100 s162).
+  by exact (transitivity s101 s162).
 assert (s164 : signedRatio E H H D =N= signedRatio A B A B)
-  by exact (transitivity s163 s92).
+  by exact (transitivity s163 s93).
 assert (s165 : signedRatio E H H D =N= one)
-  by exact (transitivity s164 s81).
+  by exact (transitivity s164 s82).
 assert (s166 : midpoint H E D)
-  by exact (sr_midpoint_converse H E D s165 s99).
+  by exact (sr_midpoint_converse H E D s165 s100).
 assert (s167 : not_equal E A)
   by exact (diff_perm A E s30).
 assert (s168 : collinear C C B)
@@ -392,11 +392,11 @@ assert (s170 : sameOrientation B C D A B D)
 assert (s171 : not_collinear B C D)
   by exact (ncoll_of_sor_1 B C D A B D s170).
 assert (s172 : not_collinear E C D)
-  by exact (ncoll_lines_meet_once C B C C D E s169 s116 s52 s130 s171 Hyp17).
+  by exact (ncoll_lines_meet_once C B C C D E s169 s117 s52 s130 s171 Hyp17).
 assert (s173 : not_equal E D)
   by exact (diff_of_ncoll_2 E C D s172).
 assert (s174 : direction G H =D= direction A D)
-  by exact (midline_para G E A H D s96 s166 s167 s173 Hyp18).
+  by exact (midline_para G E A H D s97 s166 s167 s173 Hyp18).
 assert (s175 : collinear A A D)
   by exact (coll_triv A D).
 assert (s176 : collinear F D A)

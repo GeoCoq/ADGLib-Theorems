@@ -270,9 +270,10 @@ assert (s113 : deg_90 =A= inverse deg_90)
   by exact (symmetry s112).
 assert (s114 : not_equal E F)
   by exact (diff_of_ncoll_3 C E F Hyp7).
-destruct (foot_elim E F B D Hyp6 s114 Hyp12) as [s115_1 s115_2].
+assert (s115 : perpendicular E F B D)
+  by exact (foot_elim E F B D Hyp6 s114 Hyp12).
 assert (s116 : fullAngleLines (direction E F) (direction B D) =A= deg_90)
-  by exact (perp_elim E F B D s115_2).
+  by exact (perp_elim E F B D s115).
 assert (s117 : inverse (fullAngleLines (direction E F) (direction B D)) =A= inverse deg_90)
   by exact (inverse_morphism _ _ s116).
 assert (s118 : inverse deg_90 =A= inverse (fullAngleLines (direction E F) (direction B D)))

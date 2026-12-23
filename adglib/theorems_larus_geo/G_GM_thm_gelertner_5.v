@@ -4,7 +4,7 @@
     (TPTP-ADGlib).  Each step is a step of Larus/geo: an axiom of ADGlib
     (a field of the classes of ADGlib split by geometry) applied to terms and to earlier facts, or an
     equality step (symmetry, transitivity, substitution: the morphisms of
-    [ADGlib_equality]).  116 steps. *)
+    [ADGlib_equality]).  115 steps. *)
 
 From ADGlib Require Import ADGlib_signature.
 From ADGlib Require Import ADGlib_neutral ADGlib_neutral_2D ADGlib_euclidean ADGlib_euclidean_2D.
@@ -32,9 +32,10 @@ Theorem thm_gelertner_5 :
   between M E F ->
   between A M B ->
   not_equal A D ->
+  not_equal B C ->
   congruent M B M A.
 Proof using All.
-intros A B C D E F M Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6.
+intros A B C D E F M Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7.
 assert (s1 : length B M =N= length M B)
   by exact (len_perm B M).
 assert (s2 : length M B =N= length B M)
@@ -153,121 +154,119 @@ assert (s58 : not_equal A E)
   by exact (diff_of_bet_1 A E C s52).
 assert (s59 : not_equal D F)
   by exact (diff_of_bet_1 D F B s56).
-assert (s60 : not_equal B C)
-  by exact (diff_of_ncoll_1 B C D s38).
-assert (s61 : between B F D)
+assert (s60 : between B F D)
   by exact (bet_of_mid B D F Hyp3 s39).
-assert (s62 : not_equal B F)
-  by exact (diff_of_bet_1 B F D s61).
-assert (s63 : not_collinear C D A)
+assert (s61 : not_equal B F)
+  by exact (diff_of_bet_1 B F D s60).
+assert (s62 : not_collinear C D A)
   by exact (quad_elim_3 A B C D Hyp0).
-assert (s64 : not_equal C A)
-  by exact (diff_of_ncoll_2 C D A s63).
-assert (s65 : between C E A)
-  by exact (bet_of_mid C A E s22 s64).
-assert (s66 : not_equal C E)
-  by exact (diff_of_bet_1 C E A s65).
-assert (s67 : direction E F =D= direction A D)
-  by exact (thales_3 A D B C E F s21 s23 s24 s51 s57 Hyp6 s29 s58 s55 s59 s60 s62 s66 s18).
-assert (s68 : collinear B B C)
+assert (s63 : not_equal C A)
+  by exact (diff_of_ncoll_2 C D A s62).
+assert (s64 : between C E A)
+  by exact (bet_of_mid C A E s22 s63).
+assert (s65 : not_equal C E)
+  by exact (diff_of_bet_1 C E A s64).
+assert (s66 : direction E F =D= direction A D)
+  by exact (thales_3 A D B C E F s21 s23 s24 s51 s57 Hyp6 s29 s58 s55 s59 Hyp7 s61 s65 s18).
+assert (s67 : collinear B B C)
   by exact (coll_triv B C).
-assert (s69 : collinear B C B)
-  by exact (coll_perm_1 B B C s68).
-assert (s70 : collinear C C B)
+assert (s68 : collinear B C B)
+  by exact (coll_perm_1 B B C s67).
+assert (s69 : collinear C C B)
   by exact (coll_triv C B).
-assert (s71 : collinear C C D)
-  by exact (coll_triv C D).
-assert (s72 : not_equal C B)
-  by exact (diff_off_line C B C D s71 s38).
-assert (s73 : direction C B =D= direction B C)
-  by exact (dir_of_coll B C C B s69 s70 s60 s72).
-assert (s74 : direction B C =D= direction C B)
-  by exact (symmetry s73).
-assert (s75 : direction E M =D= direction A D)
-  by exact (transitivity s20 s67).
-assert (s76 : direction E M =D= direction B C)
-  by exact (transitivity s75 s21).
-assert (s77 : direction E M =D= direction C B)
-  by exact (transitivity s76 s74).
-assert (s78 : collinear A E C)
+assert (s70 : not_equal C B)
+  by exact (diff_perm B C Hyp7).
+assert (s71 : direction C B =D= direction B C)
+  by exact (dir_of_coll B C C B s68 s69 Hyp7 s70).
+assert (s72 : direction B C =D= direction C B)
+  by exact (symmetry s71).
+assert (s73 : direction E M =D= direction A D)
+  by exact (transitivity s20 s66).
+assert (s74 : direction E M =D= direction B C)
+  by exact (transitivity s73 s21).
+assert (s75 : direction E M =D= direction C B)
+  by exact (transitivity s74 s72).
+assert (s76 : collinear A E C)
   by exact (coll_of_mid A E C Hyp2).
-assert (s79 : collinear E A C)
-  by exact (coll_perm_2 A E C s78).
-assert (s80 : collinear C C A)
+assert (s77 : collinear E A C)
+  by exact (coll_perm_2 A E C s76).
+assert (s78 : collinear C C A)
   by exact (coll_triv C A).
-assert (s81 : collinear C A C)
-  by exact (coll_perm_1 C C A s80).
-assert (s82 : collinear C A E)
-  by exact (coll_trans A C E C s79 s81 s29).
-assert (s83 : collinear A M B)
+assert (s79 : collinear C A C)
+  by exact (coll_perm_1 C C A s78).
+assert (s80 : collinear C A E)
+  by exact (coll_trans A C E C s77 s79 s29).
+assert (s81 : collinear A M B)
   by exact (coll_of_bet A M B Hyp5).
-assert (s84 : collinear M A B)
-  by exact (coll_perm_2 A M B s83).
-assert (s85 : collinear B B A)
+assert (s82 : collinear M A B)
+  by exact (coll_perm_2 A M B s81).
+assert (s83 : collinear B B A)
   by exact (coll_triv B A).
-assert (s86 : collinear B A B)
-  by exact (coll_perm_1 B B A s85).
-assert (s87 : not_equal A B)
+assert (s84 : collinear B A B)
+  by exact (coll_perm_1 B B A s83).
+assert (s85 : not_equal A B)
   by exact (diff_of_bet_2 A M B Hyp5).
-assert (s88 : collinear B A M)
-  by exact (coll_trans A B M B s84 s86 s87).
-assert (s89 : sameOrientation A M C A B C)
-  by exact (sor_of_bet_1 A M B C Hyp5 s28).
-assert (s90 : not_collinear A M C)
-  by exact (ncoll_of_sor_1 A M C A B C s89).
-assert (s91 : not_collinear A C M)
-  by exact (ncoll_perm_2 A M C s90).
-assert (s92 : collinear A C E)
-  by exact (coll_perm_1 A E C s78).
-assert (s93 : not_collinear A E M)
-  by exact (ncoll_of_coll A C M E s91 s92 s58).
-assert (s94 : not_equal E C)
-  by exact (diff_perm C E s66).
-assert (s95 : sameBetweenness M E F A M B)
+assert (s86 : collinear B A M)
+  by exact (coll_trans A B M B s82 s84 s85).
+assert (s87 : collinear A B M)
+  by exact (coll_perm_1 A M B s81).
+assert (s88 : not_equal A M)
+  by exact (diff_of_bet_1 A M B Hyp5).
+assert (s89 : not_collinear A M C)
+  by exact (ncoll_of_coll A B C M s28 s87 s88).
+assert (s90 : not_collinear A C M)
+  by exact (ncoll_perm_2 A M C s89).
+assert (s91 : collinear A C E)
+  by exact (coll_perm_1 A E C s76).
+assert (s92 : not_collinear A E M)
+  by exact (ncoll_of_coll A C M E s90 s91 s58).
+assert (s93 : not_equal E C)
+  by exact (diff_perm C E s65).
+assert (s94 : sameBetweenness M E F A M B)
   by exact (sbet_intro_1 M E F A M B Hyp4 Hyp5).
-assert (s96 : sameBetweenness M E F B M A)
-  by exact (sbet_perm_2 M E F A M B s95).
-assert (s97 : collinear B M A)
-  by exact (coll_perm_1 B A M s88).
-assert (s98 : between B M A)
-  by exact (sbet_elim_1 M E F B M A s96 Hyp4 s97).
-assert (s99 : not_equal B M)
-  by exact (diff_of_bet_1 B M A s98).
-assert (s100 : not_equal M B)
-  by exact (diff_perm B M s99).
-assert (s101 : not_equal B A)
-  by exact (diff_perm A B s87).
-assert (s102 : ratio (length A E) (length C E) =N= ratio (length A M) (length M B))
-  by exact (thales_1_2 E M C B A s77 s82 s88 s93 s94 s100 s72 s64 s101).
-assert (s103 : ratio (length A M) (length M B) =N= ratio (length A E) (length C E))
-  by exact (symmetry s102).
-assert (s104 : length C E =N= length E C)
+assert (s95 : sameBetweenness M E F B M A)
+  by exact (sbet_perm_2 M E F A M B s94).
+assert (s96 : collinear B M A)
+  by exact (coll_perm_1 B A M s86).
+assert (s97 : between B M A)
+  by exact (sbet_elim_1 M E F B M A s95 Hyp4 s96).
+assert (s98 : not_equal B M)
+  by exact (diff_of_bet_1 B M A s97).
+assert (s99 : not_equal M B)
+  by exact (diff_perm B M s98).
+assert (s100 : not_equal B A)
+  by exact (diff_perm A B s85).
+assert (s101 : ratio (length A E) (length C E) =N= ratio (length A M) (length M B))
+  by exact (thales_1_2 E M C B A s75 s80 s86 s92 s93 s99 s70 s63 s100).
+assert (s102 : ratio (length A M) (length M B) =N= ratio (length A E) (length C E))
+  by exact (symmetry s101).
+assert (s103 : length C E =N= length E C)
   by exact (len_perm C E).
-assert (s105 : length C E =N= length E A)
-  by exact (transitivity s104 s31).
-assert (s106 : length C E =N= length A E)
-  by exact (transitivity s105 s26).
-assert (s107 : ratio (length A E) (length C E) =N= ratio (length A E) (length A E))
-  by exact (ratio_morphism _ _ _ _ (reflexivity _) s106).
-assert (s108 : ratio (length A M) (length B M) =N= ratio (length A E) (length C E))
-  by exact (transitivity s3 s103).
-assert (s109 : ratio (length A M) (length B M) =N= ratio (length A E) (length A E))
-  by exact (transitivity s108 s107).
-assert (s110 : ratio (length A M) (length B M) =N= one)
-  by exact (transitivity s109 s35).
-assert (s111 : length A M =N= length B M)
-  by exact (ratio_one A M B M s110).
-assert (s112 : length B M =N= length A M)
-  by exact (symmetry s111).
-assert (s113 : length A M =N= length M A)
+assert (s104 : length C E =N= length E A)
+  by exact (transitivity s103 s31).
+assert (s105 : length C E =N= length A E)
+  by exact (transitivity s104 s26).
+assert (s106 : ratio (length A E) (length C E) =N= ratio (length A E) (length A E))
+  by exact (ratio_morphism _ _ _ _ (reflexivity _) s105).
+assert (s107 : ratio (length A M) (length B M) =N= ratio (length A E) (length C E))
+  by exact (transitivity s3 s102).
+assert (s108 : ratio (length A M) (length B M) =N= ratio (length A E) (length A E))
+  by exact (transitivity s107 s106).
+assert (s109 : ratio (length A M) (length B M) =N= one)
+  by exact (transitivity s108 s35).
+assert (s110 : length A M =N= length B M)
+  by exact (ratio_one A M B M s109).
+assert (s111 : length B M =N= length A M)
+  by exact (symmetry s110).
+assert (s112 : length A M =N= length M A)
   by exact (len_perm A M).
-assert (s114 : length M B =N= length A M)
-  by exact (transitivity s2 s112).
-assert (s115 : length M B =N= length M A)
-  by exact (transitivity s114 s113).
-assert (s116 : congruent M B M A)
-  by exact (len_elim M B M A s115).
-exact s116.
+assert (s113 : length M B =N= length A M)
+  by exact (transitivity s2 s111).
+assert (s114 : length M B =N= length M A)
+  by exact (transitivity s113 s112).
+assert (s115 : congruent M B M A)
+  by exact (len_elim M B M A s114).
+exact s115.
 Qed.
 
 End thm_gelertner_5.

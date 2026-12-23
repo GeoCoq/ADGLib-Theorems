@@ -69,9 +69,11 @@ Theorem thm_7_book_00ee_09_e071_2 :
   B <> D ->
   B <> E ->
   B <> F ->
-  (E <> D -> equalLineAngles A B A C E F E D).
+  E <> F ->
+  E <> D ->
+  equalLineAngles A B A C E F E D.
 Proof.
-intros D C B E A F Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8.
+intros D C B E A F Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -95,6 +97,8 @@ cut (forall (D C B E A F : Point),
   not_equal B D ->
   not_equal B E ->
   not_equal B F ->
+  not_equal E F ->
+  not_equal E D ->
   fullAngle A B A C =A= fullAngle E F E D).
 { intro hm0.
   pose proof (hm0 (pt D) (pt C) (pt B) (pt E) (pt A) (pt F)
@@ -106,9 +110,11 @@ cut (forall (D C B E A F : Point),
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A C) Hyp5)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B D) Hyp6)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B E) Hyp7)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B F) Hyp8)) as hm.
-  exact (fun g0_3 => (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og A B A C E F E D Hyp4 Hyp5 (proj1 (proj2 (proj2 (not_col_distincts C E F Hyp3)))) g0_3) hm)). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 D C B E A F.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B F) Hyp8)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og E F) Hyp9)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og E D) Hyp10)) as hm.
+  exact (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og A B A C E F E D Hyp4 Hyp5 (proj1 (proj2 (proj2 (not_col_distincts C E F Hyp3)))) Hyp10) hm). }
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 D C B E A F.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_thm_7_Book_00EE_09_E071_2.thm_7_book_00ee_09_e071_2 adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

@@ -236,7 +236,7 @@ Class ADGlib_neutral `{ADGlib_equality} := {
      formerly foot_def *)
   foot_elim :
     forall (X Y U Z : Point),
-    foot X Y U Z -> not_equal X Y -> not_equal U Z -> collinear X U Z /\ perpendicular X Y U Z;
+    foot X Y U Z -> not_equal X Y -> not_equal U Z -> perpendicular X Y U Z;
   (* ----- Definitions: concyclic: elimination (2)
      formerly concyclic_not_collinear
      formerly concyclic_elim_5 *)

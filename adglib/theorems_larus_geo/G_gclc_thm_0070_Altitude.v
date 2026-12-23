@@ -68,9 +68,10 @@ assert (s12 : direction C B =D= direction B C)
   by exact (symmetry s11).
 assert (s13 : fullAngleLines (direction A_1 A) (direction C B) =A= fullAngleLines (direction A_1 A) (direction B C))
   by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s12).
-destruct (foot_elim A_1 A B C Hyp2 s4 Hyp5) as [s14_1 s14_2].
+assert (s14 : perpendicular A_1 A B C)
+  by exact (foot_elim A_1 A B C Hyp2 s4 Hyp5).
 assert (s15 : fullAngleLines (direction A_1 A) (direction B C) =A= deg_90)
-  by exact (perp_elim A_1 A B C s14_2).
+  by exact (perp_elim A_1 A B C s14).
 assert (s16 : plus deg_0 deg_90 =A= deg_90)
   by exact d0_plus_d90.
 assert (s17 : deg_90 =A= plus deg_0 deg_90)
@@ -123,9 +124,10 @@ assert (s40 : fullAngleLines (direction C_1 C) (direction B A) =A= fullAngleLine
   by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s39).
 assert (s41 : fullAngleLines (direction H C) (direction B A) =A= fullAngleLines (direction C_1 C) (direction A B))
   by exact (transitivity s33 s40).
-destruct (foot_elim C_1 C A B Hyp4 s30 Hyp7) as [s42_1 s42_2].
+assert (s42 : perpendicular C_1 C A B)
+  by exact (foot_elim C_1 C A B Hyp4 s30 Hyp7).
 assert (s43 : fullAngleLines (direction C_1 C) (direction A B) =A= deg_90)
-  by exact (perp_elim C_1 C A B s42_2).
+  by exact (perp_elim C_1 C A B s42).
 assert (s44 : fullAngleLines (direction H C) (direction B A) =A= deg_90)
   by exact (transitivity s41 s43).
 assert (s45 : collinear H B_1 B)
@@ -160,9 +162,10 @@ assert (s59 : fullAngleLines (direction B_1 B) (direction C A) =A= fullAngleLine
   by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s58).
 assert (s60 : fullAngleLines (direction H B) (direction C A) =A= fullAngleLines (direction B_1 B) (direction A C))
   by exact (transitivity s52 s59).
-destruct (foot_elim B_1 B A C Hyp3 s49 Hyp6) as [s61_1 s61_2].
+assert (s61 : perpendicular B_1 B A C)
+  by exact (foot_elim B_1 B A C Hyp3 s49 Hyp6).
 assert (s62 : fullAngleLines (direction B_1 B) (direction A C) =A= deg_90)
-  by exact (perp_elim B_1 B A C s61_2).
+  by exact (perp_elim B_1 B A C s61).
 assert (s63 : fullAngleLines (direction H B) (direction C A) =A= deg_90)
   by exact (transitivity s60 s62).
 assert (s64 : not_equal H A)

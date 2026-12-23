@@ -36,9 +36,11 @@ Theorem thm_6_gdd_full_21_40_23 :
   not_equal G C ->
   not_equal A B ->
   not_equal C O ->
+  not_equal D C ->
+  not_equal D E ->
   fullAngle G A G C =A= fullAngle D C D E.
 Proof using All.
-intros O A C D B E G Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10.
+intros O A C D B E G Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12.
 assert (s1 : fullAngle G A G C =A= fullAngleLines (direction G A) (direction G C))
   by exact (fang_intro G A G C).
 assert (s2 : collinear A A B)

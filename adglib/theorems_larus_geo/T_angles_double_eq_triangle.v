@@ -73,9 +73,11 @@ Theorem angles_double_eq_triangle :
   lineAngleDegrees 120 A B A C ->
   A <> B ->
   C <> D ->
-  (A <> D -> lineAngleDegrees 120 A D A B).
+  A <> C ->
+  A <> D ->
+  lineAngleDegrees 120 A D A B.
 Proof.
-intros A B C D Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6.
+intros A B C D Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -99,6 +101,8 @@ cut (forall (A B C D : Point),
   fullAngle A B A C =A= deg_120 ->
   not_equal A B ->
   not_equal C D ->
+  not_equal A C ->
+  not_equal A D ->
   fullAngle A D A B =A= deg_120).
 { intro hm0.
   pose proof (hm0 (pt A) (pt B) (pt C) (pt D)
@@ -108,9 +112,11 @@ cut (forall (A B C D : Point),
     (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og congruent B C B D) Hyp3)
     (proj2 (proj2 Hyp4))
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A B) Hyp5)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C D) Hyp6)) as hm.
-  exact (fun g0_0 => (proj2 (hk 4%nat eq_refl A D A B) (conj g0_0 (conj (proj1 Hyp4) hm)))). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 A B C D.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C D) Hyp6)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A C) Hyp7)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A D) Hyp8)) as hm.
+  exact (proj2 (hk 4%nat eq_refl A D A B) (conj Hyp8 (conj (proj1 Hyp4) hm))). }
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 A B C D.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_angles_double_eq_triangle.angles_double_eq_triangle adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

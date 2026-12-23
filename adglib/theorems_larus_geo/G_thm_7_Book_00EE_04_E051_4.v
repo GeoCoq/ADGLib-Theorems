@@ -4,7 +4,7 @@
     (TPTP-ADGlib).  Each step is a step of Larus/geo: an axiom of ADGlib
     (a field of the classes of ADGlib split by geometry) applied to terms and to earlier facts, or an
     equality step (symmetry, transitivity, substitution: the morphisms of
-    [ADGlib_equality]).  313 steps. *)
+    [ADGlib_equality]).  317 steps. *)
 
 From ADGlib Require Import ADGlib_signature.
 From ADGlib Require Import ADGlib_neutral ADGlib_neutral_2D ADGlib_euclidean ADGlib_euclidean_2D.
@@ -318,9 +318,10 @@ assert (s136 : fullAngleLines (direction F D) (direction A B) =A= fullAngleLines
   by exact (transitivity s134 s135).
 assert (s137 : fullAngleLines (direction F G) (direction F B) =A= fullAngleLines (direction F D) (direction A B))
   by exact (symmetry s136).
-destruct (foot_elim F D A B Hyp6 s112 Hyp9) as [s138_1 s138_2].
+assert (s138 : perpendicular F D A B)
+  by exact (foot_elim F D A B Hyp6 s112 Hyp9).
 assert (s139 : fullAngleLines (direction F D) (direction A B) =A= deg_90)
-  by exact (perp_elim F D A B s138_2).
+  by exact (perp_elim F D A B s138).
 assert (s140 : deg_90 =A= fullAngleLines (direction A E) (direction A B))
   by exact (symmetry s93).
 assert (s141 : fullAngleLines (direction A E) (direction A C) =A= fullAngleLines (direction A E) (direction C B))
@@ -383,293 +384,301 @@ assert (s169 : collinear E E A)
   by exact (coll_triv E A).
 assert (s170 : collinear E A E)
   by exact (coll_perm_1 E E A s169).
-assert (s171 : congruent C A C B)
+assert (s171 : collinear A A E)
+  by exact (coll_triv A E).
+assert (s172 : collinear B B C)
+  by exact (coll_triv B C).
+assert (s173 : collinear B C B)
+  by exact (coll_perm_1 B B C s172).
+assert (s174 : congruent C A C B)
   by exact (len_elim C A C B s67).
-assert (s172 : sameSide A E C B)
-  by exact (ss_of_iso_apex A C B E s171 Hyp1 Hyp9).
-assert (s173 : sameOrientation C A E B A E)
-  by exact (ss_elim A E C B s172).
-assert (s174 : sameOrientation B A E C A E)
-  by exact (sor_perm_3 C A E B A E s173).
-assert (s175 : not_collinear B A E)
-  by exact (ncoll_of_sor_1 B A E C A E s174).
-assert (s176 : not_equal E B)
-  by exact (diff_off_line E B A E s170 s175).
-assert (s177 : foot F D B A)
+assert (s175 : sameSide A E C B)
+  by exact (ss_of_iso_apex A C B E s174 Hyp1 Hyp9).
+assert (s176 : sameOrientation C A E B A E)
+  by exact (ss_elim A E C B s175).
+assert (s177 : not_collinear C A E)
+  by exact (ncoll_of_sor_1 C A E B A E s176).
+assert (s178 : not_collinear B A E)
+  by exact (ncoll_lines_meet_once A C B A E B s46 s171 s173 s45 s177 s53).
+assert (s179 : not_equal E B)
+  by exact (diff_off_line E B A E s170 s178).
+assert (s180 : foot F D B A)
   by exact (foot_perm F D A B Hyp6).
-assert (s178 : collinear F B A)
-  by exact (coll_of_foot F D B A s177 s45).
-assert (s179 : collinear G D G)
+assert (s181 : collinear F B A)
+  by exact (coll_of_foot F D B A s180 s45).
+assert (s182 : collinear G D G)
   by exact (coll_perm_1 G G D s118).
-assert (s180 : not_equal G F)
+assert (s183 : not_equal G F)
   by exact (diff_perm F G Hyp15).
-assert (s181 : not_equal A D)
+assert (s184 : not_equal A D)
   by exact (diff_of_ncoll_1 A D E Hyp7).
-assert (s182 : not_equal D A)
-  by exact (diff_perm A D s181).
-assert (s183 : not_collinear D B A)
-  by exact (ncoll_of_circle C D B A s16 s182 s45 s69 s66).
-assert (s184 : not_collinear G B A)
-  by exact (ncoll_lines_meet_once F D G B A G s110 s178 s179 s180 s183 s108).
-assert (s185 : not_equal G B)
-  by exact (diff_of_ncoll_1 G B A s184).
-assert (s186 : ratio (length B E) (length B G) =N= ratio (length D E) (length D G))
-  by exact (bisector_ratio D E B G s166 s168 Hyp8 s16 s176 s185).
-assert (s187 : ratio (length D E) (length D G) =N= ratio (length B E) (length B G))
-  by exact (symmetry s186).
-assert (s188 : collinear A C A)
-  by exact (coll_perm_1 A A C s87).
-assert (s189 : direction C A =D= direction B A)
-  by exact (dir_of_coll B A C A s55 s188 s45 s50).
-assert (s190 : direction B A =D= direction C A)
+assert (s185 : not_equal D A)
+  by exact (diff_perm A D s184).
+assert (s186 : not_collinear D B A)
+  by exact (ncoll_of_circle C D B A s16 s185 s45 s69 s66).
+assert (s187 : not_collinear G B A)
+  by exact (ncoll_lines_meet_once F D G B A G s110 s181 s182 s183 s186 s108).
+assert (s188 : not_equal G B)
+  by exact (diff_of_ncoll_1 G B A s187).
+assert (s189 : ratio (length B E) (length B G) =N= ratio (length D E) (length D G))
+  by exact (bisector_ratio D E B G s166 s168 Hyp8 s16 s179 s188).
+assert (s190 : ratio (length D E) (length D G) =N= ratio (length B E) (length B G))
   by exact (symmetry s189).
-assert (s191 : direction B A =D= direction B C)
-  by exact (transitivity s190 s57).
-assert (s192 : fullAngleLines (direction B E) (direction B A) =A= fullAngleLines (direction B E) (direction B C))
-  by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s191).
-assert (s193 : collinear B B G)
+assert (s191 : collinear A C A)
+  by exact (coll_perm_1 A A C s87).
+assert (s192 : direction C A =D= direction B A)
+  by exact (dir_of_coll B A C A s55 s191 s45 s50).
+assert (s193 : direction B A =D= direction C A)
+  by exact (symmetry s192).
+assert (s194 : direction B A =D= direction B C)
+  by exact (transitivity s193 s57).
+assert (s195 : fullAngleLines (direction B E) (direction B A) =A= fullAngleLines (direction B E) (direction B C))
+  by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s194).
+assert (s196 : collinear B B G)
   by exact (coll_triv B G).
-assert (s194 : not_equal B E)
-  by exact (diff_of_ncoll_2 B A E s175).
-assert (s195 : not_equal B G)
-  by exact (diff_off_line B G B A s125 s184).
-assert (s196 : direction B G =D= direction B E)
-  by exact (dir_of_coll B E B G s193 s13 s194 s195).
-assert (s197 : fullAngleLines (direction B G) (direction B F) =A= fullAngleLines (direction B E) (direction B F))
-  by exact (fullAngleLines_morphism _ _ _ _ s196 (reflexivity _)).
-assert (s198 : collinear C A B)
+assert (s197 : not_equal B E)
+  by exact (diff_of_ncoll_2 B A E s178).
+assert (s198 : not_equal B G)
+  by exact (diff_off_line B G B A s125 s187).
+assert (s199 : direction B G =D= direction B E)
+  by exact (dir_of_coll B E B G s196 s13 s197 s198).
+assert (s200 : fullAngleLines (direction B G) (direction B F) =A= fullAngleLines (direction B E) (direction B F))
+  by exact (fullAngleLines_morphism _ _ _ _ s199 (reflexivity _)).
+assert (s201 : collinear C A B)
   by exact (coll_perm_2 A C B s46).
-assert (s199 : collinear F A C)
-  by exact (coll_trans A B C F s198 s124 Hyp9).
-assert (s200 : collinear F C A)
-  by exact (coll_perm_1 F A C s199).
-assert (s201 : direction C A =D= direction B F)
-  by exact (dir_of_coll B F C A s55 s200 Hyp11 s50).
-assert (s202 : direction B F =D= direction C A)
-  by exact (symmetry s201).
-assert (s203 : direction B F =D= direction B C)
-  by exact (transitivity s202 s57).
-assert (s204 : fullAngleLines (direction B E) (direction B F) =A= fullAngleLines (direction B E) (direction B C))
-  by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s203).
-assert (s205 : fullAngleLines (direction B G) (direction B F) =A= fullAngleLines (direction B E) (direction B C))
-  by exact (transitivity s197 s204).
-assert (s206 : fullAngleLines (direction B E) (direction B C) =A= fullAngleLines (direction B G) (direction B F))
-  by exact (symmetry s205).
-assert (s207 : fullAngleLines (direction B E) (direction B A) =A= fullAngleLines (direction B G) (direction B F))
-  by exact (transitivity s192 s206).
-assert (s208 : deg_90 =A= fullAngleLines (direction F D) (direction A B))
+assert (s202 : collinear F A C)
+  by exact (coll_trans A B C F s201 s124 Hyp9).
+assert (s203 : collinear F C A)
+  by exact (coll_perm_1 F A C s202).
+assert (s204 : direction C A =D= direction B F)
+  by exact (dir_of_coll B F C A s55 s203 Hyp11 s50).
+assert (s205 : direction B F =D= direction C A)
+  by exact (symmetry s204).
+assert (s206 : direction B F =D= direction B C)
+  by exact (transitivity s205 s57).
+assert (s207 : fullAngleLines (direction B E) (direction B F) =A= fullAngleLines (direction B E) (direction B C))
+  by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s206).
+assert (s208 : fullAngleLines (direction B G) (direction B F) =A= fullAngleLines (direction B E) (direction B C))
+  by exact (transitivity s200 s207).
+assert (s209 : fullAngleLines (direction B E) (direction B C) =A= fullAngleLines (direction B G) (direction B F))
+  by exact (symmetry s208).
+assert (s210 : fullAngleLines (direction B E) (direction B A) =A= fullAngleLines (direction B G) (direction B F))
+  by exact (transitivity s195 s209).
+assert (s211 : deg_90 =A= fullAngleLines (direction F D) (direction A B))
   by exact (symmetry s139).
-assert (s209 : fullAngleLines (direction A E) (direction A B) =A= fullAngleLines (direction F D) (direction A B))
-  by exact (transitivity s93 s208).
-assert (s210 : fullAngleLines (direction A E) (direction A B) =A= fullAngleLines (direction F G) (direction F B))
-  by exact (transitivity s209 s136).
-assert (s211 : not_collinear B E A)
-  by exact (ncoll_perm_2 B A E s175).
-assert (s212 : not_collinear E B A)
-  by exact (ncoll_perm_1 B E A s211).
-assert (s213 : not_equal E A)
+assert (s212 : fullAngleLines (direction A E) (direction A B) =A= fullAngleLines (direction F D) (direction A B))
+  by exact (transitivity s93 s211).
+assert (s213 : fullAngleLines (direction A E) (direction A B) =A= fullAngleLines (direction F G) (direction F B))
+  by exact (transitivity s212 s136).
+assert (s214 : not_collinear B E A)
+  by exact (ncoll_perm_2 B A E s178).
+assert (s215 : not_collinear E B A)
+  by exact (ncoll_perm_1 B E A s214).
+assert (s216 : not_equal E A)
   by exact (diff_perm A E Hyp10).
-assert (s214 : similarTrianglesDirectly E B A G B F)
-  by exact (simd_of_aa B E A B G F s207 s210 s212 s176 s213 s45 s185 s180 Hyp11).
-assert (s215 : ratio (length B E) (length B A) =N= ratio (length B G) (length B F))
-  by exact (simd_prop_4 E B A G B F s214 s176 s213 s45 s185 s180 Hyp11).
-assert (s216 : nonzero (length A B))
+assert (s217 : similarTrianglesDirectly E B A G B F)
+  by exact (simd_of_aa B E A B G F s210 s213 s215 s179 s216 s45 s188 s183 Hyp11).
+assert (s218 : ratio (length B E) (length B A) =N= ratio (length B G) (length B F))
+  by exact (simd_prop_4 E B A G B F s217 s179 s216 s45 s188 s183 Hyp11).
+assert (s219 : nonzero (length A B))
   by exact (nz_intro A B Hyp9).
-assert (s217 : length B A =N= length A B)
+assert (s220 : length B A =N= length A B)
   by exact (len_perm B A).
-assert (s218 : length A B =N= length B A)
-  by exact (symmetry s217).
-assert (s219 : nonzero (length B A))
-  by exact (nonzero_morphism _ _ s218 s216).
-assert (s220 : nonzero (length G B))
-  by exact (nz_intro G B s185).
-assert (s221 : length B G =N= length G B)
+assert (s221 : length A B =N= length B A)
+  by exact (symmetry s220).
+assert (s222 : nonzero (length B A))
+  by exact (nonzero_morphism _ _ s221 s219).
+assert (s223 : nonzero (length G B))
+  by exact (nz_intro G B s188).
+assert (s224 : length B G =N= length G B)
   by exact (len_perm B G).
-assert (s222 : length G B =N= length B G)
-  by exact (symmetry s221).
-assert (s223 : nonzero (length B G))
-  by exact (nonzero_morphism _ _ s222 s220).
-assert (s224 : ratio (length B E) (length B G) =N= ratio (length B A) (length B F))
-  by exact (ratio_swap_means B E B A B G B F s215 s219 s223).
-assert (s225 : ratio (length A E) (length B A) =N= ratio (length A E) (length A B))
-  by exact (ratio_morphism _ _ _ _ (reflexivity _) s217).
-assert (s226 : sameOrientation A E B C A E)
-  by exact (sor_perm_1 B A E C A E s174).
-assert (s227 : not_collinear A E B)
-  by exact (ncoll_of_sor_1 A E B C A E s226).
-assert (s228 : not_collinear E A B)
-  by exact (ncoll_perm_1 A E B s227).
-assert (s229 : similarTrianglesDirectly E A B G F B)
-  by exact (simd_of_aa A E B F G B s210 s207 s228 s213 s176 Hyp9 s180 s185 s127).
-assert (s230 : ratio (length A E) (length A B) =N= ratio (length F G) (length F B))
-  by exact (simd_prop_4 E A B G F B s229 s213 s176 Hyp9 s180 s185 s127).
-assert (s231 : length B F =N= length F B)
+assert (s225 : length G B =N= length B G)
+  by exact (symmetry s224).
+assert (s226 : nonzero (length B G))
+  by exact (nonzero_morphism _ _ s225 s223).
+assert (s227 : ratio (length B E) (length B G) =N= ratio (length B A) (length B F))
+  by exact (ratio_swap_means B E B A B G B F s218 s222 s226).
+assert (s228 : ratio (length A E) (length B A) =N= ratio (length A E) (length A B))
+  by exact (ratio_morphism _ _ _ _ (reflexivity _) s220).
+assert (s229 : sameOrientation B A E C A E)
+  by exact (sor_perm_3 C A E B A E s176).
+assert (s230 : sameOrientation A E B C A E)
+  by exact (sor_perm_1 B A E C A E s229).
+assert (s231 : not_collinear A E B)
+  by exact (ncoll_of_sor_1 A E B C A E s230).
+assert (s232 : not_collinear E A B)
+  by exact (ncoll_perm_1 A E B s231).
+assert (s233 : similarTrianglesDirectly E A B G F B)
+  by exact (simd_of_aa A E B F G B s213 s210 s232 s216 s179 Hyp9 s183 s188 s127).
+assert (s234 : ratio (length A E) (length A B) =N= ratio (length F G) (length F B))
+  by exact (simd_prop_4 E A B G F B s233 s216 s179 Hyp9 s183 s188 s127).
+assert (s235 : length B F =N= length F B)
   by exact (len_perm B F).
-assert (s232 : ratio (length F G) (length B F) =N= ratio (length F G) (length F B))
-  by exact (ratio_morphism _ _ _ _ (reflexivity _) s231).
-assert (s233 : ratio (length F G) (length F B) =N= ratio (length F G) (length B F))
-  by exact (symmetry s232).
-assert (s234 : ratio (length A E) (length B A) =N= ratio (length F G) (length F B))
-  by exact (transitivity s225 s230).
-assert (s235 : ratio (length A E) (length B A) =N= ratio (length F G) (length B F))
-  by exact (transitivity s234 s233).
-assert (s236 : nonzero (length F G))
+assert (s236 : ratio (length F G) (length B F) =N= ratio (length F G) (length F B))
+  by exact (ratio_morphism _ _ _ _ (reflexivity _) s235).
+assert (s237 : ratio (length F G) (length F B) =N= ratio (length F G) (length B F))
+  by exact (symmetry s236).
+assert (s238 : ratio (length A E) (length B A) =N= ratio (length F G) (length F B))
+  by exact (transitivity s228 s234).
+assert (s239 : ratio (length A E) (length B A) =N= ratio (length F G) (length B F))
+  by exact (transitivity s238 s237).
+assert (s240 : nonzero (length F G))
   by exact (nz_intro F G Hyp15).
-assert (s237 : ratio (length A E) (length F G) =N= ratio (length B A) (length B F))
-  by exact (ratio_swap_means A E B A F G B F s235 s219 s236).
-assert (s238 : ratio (length B A) (length B F) =N= ratio (length A E) (length F G))
-  by exact (symmetry s237).
-assert (s239 : ratio (length E D) (length D G) =N= ratio (length B E) (length B G))
-  by exact (transitivity s2 s187).
-assert (s240 : ratio (length E D) (length D G) =N= ratio (length B A) (length B F))
-  by exact (transitivity s239 s224).
-assert (s241 : ratio (length E D) (length D G) =N= ratio (length A E) (length F G))
-  by exact (transitivity s240 s238).
-assert (s242 : nonzero (length D G))
+assert (s241 : ratio (length A E) (length F G) =N= ratio (length B A) (length B F))
+  by exact (ratio_swap_means A E B A F G B F s239 s222 s240).
+assert (s242 : ratio (length B A) (length B F) =N= ratio (length A E) (length F G))
+  by exact (symmetry s241).
+assert (s243 : ratio (length E D) (length D G) =N= ratio (length B E) (length B G))
+  by exact (transitivity s2 s190).
+assert (s244 : ratio (length E D) (length D G) =N= ratio (length B A) (length B F))
+  by exact (transitivity s243 s227).
+assert (s245 : ratio (length E D) (length D G) =N= ratio (length A E) (length F G))
+  by exact (transitivity s244 s242).
+assert (s246 : nonzero (length D G))
   by exact (nz_intro D G s108).
-assert (s243 : nonzero (length A E))
+assert (s247 : nonzero (length A E))
   by exact (nz_intro A E Hyp10).
-assert (s244 : ratio (length E D) (length A E) =N= ratio (length D G) (length F G))
-  by exact (ratio_swap_means E D D G A E F G s241 s242 s243).
-assert (s245 : ratio (length D G) (length F G) =N= ratio (length E D) (length A E))
-  by exact (symmetry s244).
-assert (s246 : length A D =N= length D A)
+assert (s248 : ratio (length E D) (length A E) =N= ratio (length D G) (length F G))
+  by exact (ratio_swap_means E D D G A E F G s245 s246 s247).
+assert (s249 : ratio (length D G) (length F G) =N= ratio (length E D) (length A E))
+  by exact (symmetry s248).
+assert (s250 : length A D =N= length D A)
   by exact (len_perm A D).
-assert (s247 : ratio (length A D) (length E D) =N= ratio (length D A) (length E D))
-  by exact (ratio_morphism _ _ _ _ s246 (reflexivity _)).
-assert (s248 : ratio (length D A) (length E D) =N= ratio (length D A) (length D E))
+assert (s251 : ratio (length A D) (length E D) =N= ratio (length D A) (length E D))
+  by exact (ratio_morphism _ _ _ _ s250 (reflexivity _)).
+assert (s252 : ratio (length D A) (length E D) =N= ratio (length D A) (length D E))
   by exact (ratio_morphism _ _ _ _ (reflexivity _) s1).
-assert (s249 : ratio (length A D) (length E D) =N= ratio (length D A) (length D E))
-  by exact (transitivity s247 s248).
-assert (s250 : collinear A A D)
+assert (s253 : ratio (length A D) (length E D) =N= ratio (length D A) (length D E))
+  by exact (transitivity s251 s252).
+assert (s254 : collinear A A D)
   by exact (coll_triv A D).
-assert (s251 : collinear A D A)
-  by exact (coll_perm_1 A A D s250).
-assert (s252 : collinear D D A)
+assert (s255 : collinear A D A)
+  by exact (coll_perm_1 A A D s254).
+assert (s256 : collinear D D A)
   by exact (coll_triv D A).
-assert (s253 : direction D A =D= direction A D)
-  by exact (dir_of_coll A D D A s251 s252 s181 s182).
-assert (s254 : direction A D =D= direction D A)
-  by exact (symmetry s253).
-assert (s255 : fullAngleLines (direction A D) (direction E D) =A= fullAngleLines (direction D A) (direction E D))
-  by exact (fullAngleLines_morphism _ _ _ _ s254 (reflexivity _)).
-assert (s256 : fullAngleLines (direction D A) (direction E D) =A= fullAngleLines (direction D A) (direction D E))
-  by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s8).
-assert (s257 : fullAngleLines (direction A D) (direction E D) =A= fullAngleLines (direction D A) (direction D E))
-  by exact (transitivity s255 s256).
-assert (s258 : fullAngleLines (direction D A) (direction D E) =A= fullAngleLines (direction A D) (direction E D))
+assert (s257 : direction D A =D= direction A D)
+  by exact (dir_of_coll A D D A s255 s256 s184 s185).
+assert (s258 : direction A D =D= direction D A)
   by exact (symmetry s257).
-assert (s259 : fullAngleLines (direction A D) (direction E D) =A= inverse (fullAngleLines (direction E D) (direction A D)))
-  by exact (ang_antisym E D A D).
-assert (s260 : fullAngleLines (direction A D) (direction A D) =A= deg_0)
-  by exact (ang_self A D).
-assert (s261 : plus (fullAngleLines (direction A D) (direction A D)) deg_90 =A= plus deg_0 deg_90)
-  by exact (plus_morphism _ _ _ _ s260 (reflexivity _)).
-assert (s262 : plus deg_0 deg_90 =A= plus (fullAngleLines (direction A D) (direction A D)) deg_90)
+assert (s259 : fullAngleLines (direction A D) (direction E D) =A= fullAngleLines (direction D A) (direction E D))
+  by exact (fullAngleLines_morphism _ _ _ _ s258 (reflexivity _)).
+assert (s260 : fullAngleLines (direction D A) (direction E D) =A= fullAngleLines (direction D A) (direction D E))
+  by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s8).
+assert (s261 : fullAngleLines (direction A D) (direction E D) =A= fullAngleLines (direction D A) (direction D E))
+  by exact (transitivity s259 s260).
+assert (s262 : fullAngleLines (direction D A) (direction D E) =A= fullAngleLines (direction A D) (direction E D))
   by exact (symmetry s261).
-assert (s263 : fullAngleLines (direction E D) (direction C D) =A= plus (fullAngleLines (direction A D) (direction A D)) deg_90)
-  by exact (transitivity s41 s262).
-assert (s264 : fullAngleLines (direction E D) (direction A D) =A= plus (fullAngleLines (direction C D) (direction A D)) deg_90)
-  by exact (ang_swap_means_90_1 E D C D A D A D s263).
-assert (s265 : fullAngleLines (direction A D) (direction C B) =A= fullAngleLines (direction A D) (direction A C))
+assert (s263 : fullAngleLines (direction A D) (direction E D) =A= inverse (fullAngleLines (direction E D) (direction A D)))
+  by exact (ang_antisym E D A D).
+assert (s264 : fullAngleLines (direction A D) (direction A D) =A= deg_0)
+  by exact (ang_self A D).
+assert (s265 : plus (fullAngleLines (direction A D) (direction A D)) deg_90 =A= plus deg_0 deg_90)
+  by exact (plus_morphism _ _ _ _ s264 (reflexivity _)).
+assert (s266 : plus deg_0 deg_90 =A= plus (fullAngleLines (direction A D) (direction A D)) deg_90)
+  by exact (symmetry s265).
+assert (s267 : fullAngleLines (direction E D) (direction C D) =A= plus (fullAngleLines (direction A D) (direction A D)) deg_90)
+  by exact (transitivity s41 s266).
+assert (s268 : fullAngleLines (direction E D) (direction A D) =A= plus (fullAngleLines (direction C D) (direction A D)) deg_90)
+  by exact (ang_swap_means_90_1 E D C D A D A D s267).
+assert (s269 : fullAngleLines (direction A D) (direction C B) =A= fullAngleLines (direction A D) (direction A C))
   by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s85).
-assert (s266 : fullAngleLines (direction D A) (direction C A) =A= fullAngleLines (direction A D) (direction C A))
-  by exact (fullAngleLines_morphism _ _ _ _ s253 (reflexivity _)).
-assert (s267 : direction C A =D= direction C B)
+assert (s270 : fullAngleLines (direction D A) (direction C A) =A= fullAngleLines (direction A D) (direction C A))
+  by exact (fullAngleLines_morphism _ _ _ _ s257 (reflexivity _)).
+assert (s271 : direction C A =D= direction C B)
   by exact (symmetry s54).
-assert (s268 : direction C A =D= direction A C)
-  by exact (transitivity s267 s85).
-assert (s269 : fullAngleLines (direction A D) (direction C A) =A= fullAngleLines (direction A D) (direction A C))
-  by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s268).
-assert (s270 : fullAngleLines (direction D A) (direction C A) =A= fullAngleLines (direction A D) (direction A C))
-  by exact (transitivity s266 s269).
-assert (s271 : fullAngleLines (direction A D) (direction A C) =A= fullAngleLines (direction D A) (direction C A))
-  by exact (symmetry s270).
-assert (s272 : fullAngleLines (direction C D) (direction D A) =A= fullAngleLines (direction D A) (direction C A))
-  by exact (iso_base_angles C D A s68 s182 s26 s49).
-assert (s273 : fullAngleLines (direction D A) (direction C A) =A= fullAngleLines (direction C D) (direction D A))
-  by exact (symmetry s272).
-assert (s274 : fullAngleLines (direction C D) (direction D A) =A= fullAngleLines (direction D C) (direction D A))
+assert (s272 : direction C A =D= direction A C)
+  by exact (transitivity s271 s85).
+assert (s273 : fullAngleLines (direction A D) (direction C A) =A= fullAngleLines (direction A D) (direction A C))
+  by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s272).
+assert (s274 : fullAngleLines (direction D A) (direction C A) =A= fullAngleLines (direction A D) (direction A C))
+  by exact (transitivity s270 s273).
+assert (s275 : fullAngleLines (direction A D) (direction A C) =A= fullAngleLines (direction D A) (direction C A))
+  by exact (symmetry s274).
+assert (s276 : fullAngleLines (direction C D) (direction D A) =A= fullAngleLines (direction D A) (direction C A))
+  by exact (iso_base_angles C D A s68 s185 s26 s49).
+assert (s277 : fullAngleLines (direction D A) (direction C A) =A= fullAngleLines (direction C D) (direction D A))
+  by exact (symmetry s276).
+assert (s278 : fullAngleLines (direction C D) (direction D A) =A= fullAngleLines (direction D C) (direction D A))
   by exact (fullAngleLines_morphism _ _ _ _ s28 (reflexivity _)).
-assert (s275 : fullAngleLines (direction C D) (direction A D) =A= fullAngleLines (direction D C) (direction A D))
+assert (s279 : fullAngleLines (direction C D) (direction A D) =A= fullAngleLines (direction D C) (direction A D))
   by exact (fullAngleLines_morphism _ _ _ _ s28 (reflexivity _)).
-assert (s276 : fullAngleLines (direction D C) (direction A D) =A= fullAngleLines (direction D C) (direction D A))
-  by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s254).
-assert (s277 : fullAngleLines (direction C D) (direction A D) =A= fullAngleLines (direction D C) (direction D A))
-  by exact (transitivity s275 s276).
-assert (s278 : fullAngleLines (direction D C) (direction D A) =A= fullAngleLines (direction C D) (direction A D))
-  by exact (symmetry s277).
-assert (s279 : fullAngleLines (direction A D) (direction C B) =A= fullAngleLines (direction D A) (direction C A))
-  by exact (transitivity s265 s271).
-assert (s280 : fullAngleLines (direction A D) (direction C B) =A= fullAngleLines (direction C D) (direction D A))
-  by exact (transitivity s279 s273).
-assert (s281 : fullAngleLines (direction A D) (direction C B) =A= fullAngleLines (direction D C) (direction D A))
-  by exact (transitivity s280 s274).
-assert (s282 : fullAngleLines (direction A D) (direction C B) =A= fullAngleLines (direction C D) (direction A D))
-  by exact (transitivity s281 s278).
-assert (s283 : plus (fullAngleLines (direction A D) (direction C B)) deg_90 =A= plus (fullAngleLines (direction C D) (direction A D)) deg_90)
-  by exact (plus_morphism _ _ _ _ s282 (reflexivity _)).
-assert (s284 : plus (fullAngleLines (direction C D) (direction A D)) deg_90 =A= plus (fullAngleLines (direction A D) (direction C B)) deg_90)
-  by exact (symmetry s283).
-assert (s285 : fullAngleLines (direction A D) (direction A D) =A= plus deg_90 deg_90)
-  by exact (transitivity s260 s84).
-assert (s286 : fullAngleLines (direction A D) (direction A D) =A= plus (fullAngleLines (direction A E) (direction C B)) deg_90)
-  by exact (transitivity s285 s97).
-assert (s287 : fullAngleLines (direction A D) (direction A E) =A= plus (fullAngleLines (direction A D) (direction C B)) deg_90)
-  by exact (ang_swap_means_90_1 A D A D A E C B s286).
-assert (s288 : plus (fullAngleLines (direction A D) (direction C B)) deg_90 =A= fullAngleLines (direction A D) (direction A E))
+assert (s280 : fullAngleLines (direction D C) (direction A D) =A= fullAngleLines (direction D C) (direction D A))
+  by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s258).
+assert (s281 : fullAngleLines (direction C D) (direction A D) =A= fullAngleLines (direction D C) (direction D A))
+  by exact (transitivity s279 s280).
+assert (s282 : fullAngleLines (direction D C) (direction D A) =A= fullAngleLines (direction C D) (direction A D))
+  by exact (symmetry s281).
+assert (s283 : fullAngleLines (direction A D) (direction C B) =A= fullAngleLines (direction D A) (direction C A))
+  by exact (transitivity s269 s275).
+assert (s284 : fullAngleLines (direction A D) (direction C B) =A= fullAngleLines (direction C D) (direction D A))
+  by exact (transitivity s283 s277).
+assert (s285 : fullAngleLines (direction A D) (direction C B) =A= fullAngleLines (direction D C) (direction D A))
+  by exact (transitivity s284 s278).
+assert (s286 : fullAngleLines (direction A D) (direction C B) =A= fullAngleLines (direction C D) (direction A D))
+  by exact (transitivity s285 s282).
+assert (s287 : plus (fullAngleLines (direction A D) (direction C B)) deg_90 =A= plus (fullAngleLines (direction C D) (direction A D)) deg_90)
+  by exact (plus_morphism _ _ _ _ s286 (reflexivity _)).
+assert (s288 : plus (fullAngleLines (direction C D) (direction A D)) deg_90 =A= plus (fullAngleLines (direction A D) (direction C B)) deg_90)
   by exact (symmetry s287).
-assert (s289 : fullAngleLines (direction E D) (direction A D) =A= plus (fullAngleLines (direction A D) (direction C B)) deg_90)
-  by exact (transitivity s264 s284).
-assert (s290 : fullAngleLines (direction E D) (direction A D) =A= fullAngleLines (direction A D) (direction A E))
-  by exact (transitivity s289 s288).
-assert (s291 : inverse (fullAngleLines (direction E D) (direction A D)) =A= inverse (fullAngleLines (direction A D) (direction A E)))
-  by exact (inverse_morphism _ _ s290).
-assert (s292 : fullAngleLines (direction A E) (direction A D) =A= inverse (fullAngleLines (direction A D) (direction A E)))
+assert (s289 : fullAngleLines (direction A D) (direction A D) =A= plus deg_90 deg_90)
+  by exact (transitivity s264 s84).
+assert (s290 : fullAngleLines (direction A D) (direction A D) =A= plus (fullAngleLines (direction A E) (direction C B)) deg_90)
+  by exact (transitivity s289 s97).
+assert (s291 : fullAngleLines (direction A D) (direction A E) =A= plus (fullAngleLines (direction A D) (direction C B)) deg_90)
+  by exact (ang_swap_means_90_1 A D A D A E C B s290).
+assert (s292 : plus (fullAngleLines (direction A D) (direction C B)) deg_90 =A= fullAngleLines (direction A D) (direction A E))
+  by exact (symmetry s291).
+assert (s293 : fullAngleLines (direction E D) (direction A D) =A= plus (fullAngleLines (direction A D) (direction C B)) deg_90)
+  by exact (transitivity s268 s288).
+assert (s294 : fullAngleLines (direction E D) (direction A D) =A= fullAngleLines (direction A D) (direction A E))
+  by exact (transitivity s293 s292).
+assert (s295 : inverse (fullAngleLines (direction E D) (direction A D)) =A= inverse (fullAngleLines (direction A D) (direction A E)))
+  by exact (inverse_morphism _ _ s294).
+assert (s296 : fullAngleLines (direction A E) (direction A D) =A= inverse (fullAngleLines (direction A D) (direction A E)))
   by exact (ang_antisym A D A E).
-assert (s293 : inverse (fullAngleLines (direction A D) (direction A E)) =A= fullAngleLines (direction A E) (direction A D))
-  by exact (symmetry s292).
-assert (s294 : fullAngleLines (direction D A) (direction D E) =A= inverse (fullAngleLines (direction E D) (direction A D)))
-  by exact (transitivity s258 s259).
-assert (s295 : fullAngleLines (direction D A) (direction D E) =A= inverse (fullAngleLines (direction A D) (direction A E)))
-  by exact (transitivity s294 s291).
-assert (s296 : fullAngleLines (direction D A) (direction D E) =A= fullAngleLines (direction A E) (direction A D))
-  by exact (transitivity s295 s293).
-assert (s297 : fullAngleLines (direction E A) (direction E D) =A= fullAngleLines (direction E A) (direction E D))
+assert (s297 : inverse (fullAngleLines (direction A D) (direction A E)) =A= fullAngleLines (direction A E) (direction A D))
+  by exact (symmetry s296).
+assert (s298 : fullAngleLines (direction D A) (direction D E) =A= inverse (fullAngleLines (direction E D) (direction A D)))
+  by exact (transitivity s262 s263).
+assert (s299 : fullAngleLines (direction D A) (direction D E) =A= inverse (fullAngleLines (direction A D) (direction A E)))
+  by exact (transitivity s298 s295).
+assert (s300 : fullAngleLines (direction D A) (direction D E) =A= fullAngleLines (direction A E) (direction A D))
+  by exact (transitivity s299 s297).
+assert (s301 : fullAngleLines (direction E A) (direction E D) =A= fullAngleLines (direction E A) (direction E D))
   by exact (reflexivity (fullAngleLines (direction E A) (direction E D))).
-assert (s298 : similarTrianglesOppositely A D E D A E)
-  by exact (simr_of_aa D A E A E D s296 s297 Hyp7 s181 Hyp10 Hyp13 s182 Hyp13 Hyp10).
-assert (s299 : ratio (length D A) (length D E) =N= ratio (length A D) (length A E))
-  by exact (simr_prop_4 A D E D A E s298 s181 Hyp10 Hyp13 s182 Hyp13 Hyp10).
-assert (s300 : ratio (length A D) (length E D) =N= ratio (length A D) (length A E))
-  by exact (transitivity s249 s299).
-assert (s301 : nonzero (length D E))
+assert (s302 : similarTrianglesOppositely A D E D A E)
+  by exact (simr_of_aa D A E A E D s300 s301 Hyp7 s184 Hyp10 Hyp13 s185 Hyp13 Hyp10).
+assert (s303 : ratio (length D A) (length D E) =N= ratio (length A D) (length A E))
+  by exact (simr_prop_4 A D E D A E s302 s184 Hyp10 Hyp13 s185 Hyp13 Hyp10).
+assert (s304 : ratio (length A D) (length E D) =N= ratio (length A D) (length A E))
+  by exact (transitivity s253 s303).
+assert (s305 : nonzero (length D E))
   by exact (nz_intro D E Hyp13).
-assert (s302 : length D E =N= length E D)
+assert (s306 : length D E =N= length E D)
   by exact (symmetry s1).
-assert (s303 : nonzero (length E D))
-  by exact (nonzero_morphism _ _ s302 s301).
-assert (s304 : nonzero (length A D))
-  by exact (nz_intro A D s181).
-assert (s305 : ratio (length A D) (length A D) =N= ratio (length E D) (length A E))
-  by exact (ratio_swap_means A D E D A D A E s300 s303 s304).
-assert (s306 : ratio (length E D) (length A E) =N= ratio (length A D) (length A D))
-  by exact (symmetry s305).
-assert (s307 : ratio (length A D) (length A D) =N= one)
+assert (s307 : nonzero (length E D))
+  by exact (nonzero_morphism _ _ s306 s305).
+assert (s308 : nonzero (length A D))
+  by exact (nz_intro A D s184).
+assert (s309 : ratio (length A D) (length A D) =N= ratio (length E D) (length A E))
+  by exact (ratio_swap_means A D E D A D A E s304 s307 s308).
+assert (s310 : ratio (length E D) (length A E) =N= ratio (length A D) (length A D))
+  by exact (symmetry s309).
+assert (s311 : ratio (length A D) (length A D) =N= one)
   by exact (ratio_self A D).
-assert (s308 : ratio (length D G) (length F G) =N= ratio (length A D) (length A D))
-  by exact (transitivity s245 s306).
-assert (s309 : ratio (length D G) (length F G) =N= one)
-  by exact (transitivity s308 s307).
-assert (s310 : length D G =N= length F G)
-  by exact (ratio_one D G F G s309).
-assert (s311 : length F G =N= length G F)
+assert (s312 : ratio (length D G) (length F G) =N= ratio (length A D) (length A D))
+  by exact (transitivity s249 s310).
+assert (s313 : ratio (length D G) (length F G) =N= one)
+  by exact (transitivity s312 s311).
+assert (s314 : length D G =N= length F G)
+  by exact (ratio_one D G F G s313).
+assert (s315 : length F G =N= length G F)
   by exact (len_perm F G).
-assert (s312 : length D G =N= length G F)
-  by exact (transitivity s310 s311).
-assert (s313 : congruent D G G F)
-  by exact (len_elim D G G F s312).
-exact s313.
+assert (s316 : length D G =N= length G F)
+  by exact (transitivity s314 s315).
+assert (s317 : congruent D G G F)
+  by exact (len_elim D G G F s316).
+exact s317.
 Qed.
 
 End thm_7_book_00ee_04_e051_4_needed_axioms.

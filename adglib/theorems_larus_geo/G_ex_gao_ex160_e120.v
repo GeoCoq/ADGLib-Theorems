@@ -4,7 +4,7 @@
     (TPTP-ADGlib).  Each step is a step of Larus/geo: an axiom of ADGlib
     (a field of the classes of ADGlib split by geometry) applied to terms and to earlier facts, or an
     equality step (symmetry, transitivity, substitution: the morphisms of
-    [ADGlib_equality]).  365 steps. *)
+    [ADGlib_equality]).  362 steps. *)
 
 From ADGlib Require Import ADGlib_signature.
 From ADGlib Require Import ADGlib_neutral ADGlib_neutral_2D ADGlib_euclidean ADGlib_euclidean_2D.
@@ -45,9 +45,10 @@ Theorem ex_gao_ex160_e120_needed_axioms :
   not_equal C D ->
   not_equal D E ->
   not_equal F G ->
+  not_equal D G ->
   parallel D G A E.
 Proof using All.
-intros A E B F C D G Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19.
+intros A E B F C D G Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20.
 assert (s1 : length A E =N= length E A)
   by exact (len_perm A E).
 assert (s2 : ratio (length A E) (length E D) =N= ratio (length E A) (length E D))
@@ -770,15 +771,9 @@ assert (s360 : direction D G =D= direction B F)
   by exact (transitivity s340 s344).
 assert (s361 : direction D G =D= direction A E)
   by exact (transitivity s360 s359).
-assert (s362 : sameOrientation D G E B E F)
-  by exact (sor_perm_3 B E F D G E Hyp8).
-assert (s363 : not_collinear D G E)
-  by exact (ncoll_of_sor_1 D G E B E F s362).
-assert (s364 : not_equal D G)
-  by exact (diff_of_ncoll_1 D G E s363).
-assert (s365 : parallel D G A E)
-  by exact (para_intro D G A E s361 s364 Hyp15).
-exact s365.
+assert (s362 : parallel D G A E)
+  by exact (para_intro D G A E s361 Hyp20 Hyp15).
+exact s362.
 Qed.
 
 End ex_gao_ex160_e120_needed_axioms.

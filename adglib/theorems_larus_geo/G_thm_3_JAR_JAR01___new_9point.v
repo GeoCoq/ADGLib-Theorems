@@ -119,9 +119,10 @@ assert (s36 : fullAngleLines (direction D A) (direction C B) =A= fullAngleLines 
   by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s35).
 assert (s37 : fullAngleLines (direction D A) (direction D B) =A= fullAngleLines (direction D A) (direction C B))
   by exact (symmetry s36).
-destruct (foot_elim D A C B s28 s15 s29) as [s38_1 s38_2].
+assert (s38 : perpendicular D A C B)
+  by exact (foot_elim D A C B s28 s15 s29).
 assert (s39 : fullAngleLines (direction D A) (direction C B) =A= deg_90)
-  by exact (perp_elim D A C B s38_2).
+  by exact (perp_elim D A C B s38).
 assert (s40 : plus deg_0 deg_90 =A= deg_90)
   by exact d0_plus_d90.
 assert (s41 : deg_90 =A= plus deg_0 deg_90)
@@ -148,9 +149,10 @@ assert (s51 : fullAngleLines (direction F C) (direction F B) =A= fullAngleLines 
   by exact (symmetry s50).
 assert (s52 : not_equal F C)
   by exact (diff_perm C F Hyp15).
-destruct (foot_elim F C A B Hyp5 s52 Hyp10) as [s53_1 s53_2].
+assert (s53 : perpendicular F C A B)
+  by exact (foot_elim F C A B Hyp5 s52 Hyp10).
 assert (s54 : fullAngleLines (direction F C) (direction A B) =A= deg_90)
-  by exact (perp_elim F C A B s53_2).
+  by exact (perp_elim F C A B s53).
 assert (s55 : deg_90 =A= fullAngleLines (direction D A) (direction C B))
   by exact (symmetry s39).
 assert (s56 : fullAngleLines (direction F C) (direction F B) =A= deg_90)
@@ -283,9 +285,10 @@ assert (s119 : not_equal B E)
   by exact (diff_of_ncoll_3 A B E Hyp6).
 assert (s120 : not_equal E B)
   by exact (diff_perm B E s119).
-destruct (foot_elim E B C A s113 s120 s114) as [s121_1 s121_2].
+assert (s121 : perpendicular E B C A)
+  by exact (foot_elim E B C A s113 s120 s114).
 assert (s122 : fullAngleLines (direction E B) (direction C A) =A= deg_90)
-  by exact (perp_elim E B C A s121_2).
+  by exact (perp_elim E B C A s121).
 assert (s123 : fullAngleLines (direction D B) (direction D B) =A= deg_0)
   by exact (ang_self D B).
 assert (s124 : plus (fullAngleLines (direction D B) (direction D B)) deg_90 =A= plus deg_0 deg_90)

@@ -193,9 +193,11 @@ Theorem thm_2000_p6_aux :
   H3 <> T3 ->
   H3 <> Y3 ->
   T3 <> Y3 ->
+  A <> I ->
+  C <> I ->
   congruent I T1 I Z.
 Proof.
-intros H3 A B T3 H2 C T2 H1 T1 Z X1 X2 Y2 Y3 I Q S H Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 Hyp24 Hyp25 Hyp26 Hyp27 Hyp28 Hyp29 Hyp30 Hyp31 Hyp32 Hyp33 Hyp34 Hyp35 Hyp36 Hyp37 Hyp38 Hyp39 Hyp40 Hyp41 Hyp42 Hyp43 Hyp44 Hyp45 Hyp46 Hyp47 Hyp48 Hyp49 Hyp50 Hyp51 Hyp52 Hyp53 Hyp54 Hyp55 Hyp56 Hyp57 Hyp58 Hyp59 Hyp60 Hyp61 Hyp62 Hyp63 Hyp64 Hyp65 Hyp66 Hyp67 Hyp68 Hyp69 Hyp70 Hyp71 Hyp72 Hyp73 Hyp74 Hyp75 Hyp76 Hyp77 Hyp78 Hyp79 Hyp80 Hyp81 Hyp82 Hyp83 Hyp84 Hyp85 Hyp86 Hyp87 Hyp88 Hyp89 Hyp90 Hyp91 Hyp92 Hyp93 Hyp94 Hyp95 Hyp96 Hyp97 Hyp98 Hyp99 Hyp100 Hyp101 Hyp102 Hyp103 Hyp104 Hyp105 Hyp106 Hyp107 Hyp108 Hyp109 Hyp110 Hyp111 Hyp112 Hyp113 Hyp114 Hyp115 Hyp116 Hyp117 Hyp118 Hyp119 Hyp120 Hyp121 Hyp122 Hyp123 Hyp124 Hyp125 Hyp126 Hyp127 Hyp128 Hyp129 Hyp130 Hyp131 Hyp132.
+intros H3 A B T3 H2 C T2 H1 T1 Z X1 X2 Y2 Y3 I Q S H Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 Hyp24 Hyp25 Hyp26 Hyp27 Hyp28 Hyp29 Hyp30 Hyp31 Hyp32 Hyp33 Hyp34 Hyp35 Hyp36 Hyp37 Hyp38 Hyp39 Hyp40 Hyp41 Hyp42 Hyp43 Hyp44 Hyp45 Hyp46 Hyp47 Hyp48 Hyp49 Hyp50 Hyp51 Hyp52 Hyp53 Hyp54 Hyp55 Hyp56 Hyp57 Hyp58 Hyp59 Hyp60 Hyp61 Hyp62 Hyp63 Hyp64 Hyp65 Hyp66 Hyp67 Hyp68 Hyp69 Hyp70 Hyp71 Hyp72 Hyp73 Hyp74 Hyp75 Hyp76 Hyp77 Hyp78 Hyp79 Hyp80 Hyp81 Hyp82 Hyp83 Hyp84 Hyp85 Hyp86 Hyp87 Hyp88 Hyp89 Hyp90 Hyp91 Hyp92 Hyp93 Hyp94 Hyp95 Hyp96 Hyp97 Hyp98 Hyp99 Hyp100 Hyp101 Hyp102 Hyp103 Hyp104 Hyp105 Hyp106 Hyp107 Hyp108 Hyp109 Hyp110 Hyp111 Hyp112 Hyp113 Hyp114 Hyp115 Hyp116 Hyp117 Hyp118 Hyp119 Hyp120 Hyp121 Hyp122 Hyp123 Hyp124 Hyp125 Hyp126 Hyp127 Hyp128 Hyp129 Hyp130 Hyp131 Hyp132 Hyp133 Hyp134.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -343,6 +345,8 @@ cut (forall (H3 A B T3 H2 C T2 H1 T1 Z X1 X2 Y2 Y3 I Q S H : Point),
   not_equal H3 T3 ->
   not_equal H3 Y3 ->
   not_equal T3 Y3 ->
+  not_equal A I ->
+  not_equal C I ->
   adg_congruent I T1 I Z).
 { intro hm0.
   pose proof (hm0 (pt H3) (pt A) (pt B) (pt T3) (pt H2) (pt C) (pt T2) (pt H1) (pt T1) (pt Z) (pt X1) (pt X2) (pt Y2) (pt Y3) (pt I) (pt Q) (pt S) (pt H)
@@ -478,9 +482,11 @@ cut (forall (H3 A B T3 H2 C T2 H1 T1 Z X1 X2 Y2 Y3 I Q S H : Point),
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og Y2 T3) Hyp129)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og H3 T3) Hyp130)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og H3 Y3) Hyp131)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og T3 Y3) Hyp132)) as hm.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og T3 Y3) Hyp132)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A I) Hyp133)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C I) Hyp134)) as hm.
   exact (proj1 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og congruent I T1 I Z) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 Hyp24 Hyp25 Hyp26 Hyp27 Hyp28 Hyp29 Hyp30 Hyp31 Hyp32 Hyp33 Hyp34 Hyp35 Hyp36 Hyp37 Hyp38 Hyp39 Hyp40 Hyp41 Hyp42 Hyp43 Hyp44 Hyp45 Hyp46 Hyp47 Hyp48 Hyp49 Hyp50 Hyp51 Hyp52 Hyp53 Hyp54 Hyp55 Hyp56 Hyp57 Hyp58 Hyp59 Hyp60 Hyp61 Hyp62 Hyp63 Hyp64 Hyp65 Hyp66 Hyp67 Hyp68 Hyp69 Hyp70 Hyp71 Hyp72 Hyp73 Hyp74 Hyp75 Hyp76 Hyp77 Hyp78 Hyp79 Hyp80 Hyp81 Hyp82 Hyp83 Hyp84 Hyp85 Hyp86 Hyp87 Hyp88 Hyp89 Hyp90 Hyp91 Hyp92 Hyp93 Hyp94 Hyp95 Hyp96 Hyp97 Hyp98 Hyp99 Hyp100 Hyp101 Hyp102 Hyp103 Hyp104 Hyp105 Hyp106 Hyp107 Hyp108 Hyp109 Hyp110 Hyp111 Hyp112 Hyp113 Hyp114 Hyp115 Hyp116 Hyp117 Hyp118 Hyp119 Hyp120 Hyp121 Hyp122 Hyp123 Hyp124 Hyp125 Hyp126 Hyp127 Hyp128 Hyp129 Hyp130 Hyp131 Hyp132 H3 A B T3 H2 C T2 H1 T1 Z X1 X2 Y2 Y3 I Q S H.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 Hyp24 Hyp25 Hyp26 Hyp27 Hyp28 Hyp29 Hyp30 Hyp31 Hyp32 Hyp33 Hyp34 Hyp35 Hyp36 Hyp37 Hyp38 Hyp39 Hyp40 Hyp41 Hyp42 Hyp43 Hyp44 Hyp45 Hyp46 Hyp47 Hyp48 Hyp49 Hyp50 Hyp51 Hyp52 Hyp53 Hyp54 Hyp55 Hyp56 Hyp57 Hyp58 Hyp59 Hyp60 Hyp61 Hyp62 Hyp63 Hyp64 Hyp65 Hyp66 Hyp67 Hyp68 Hyp69 Hyp70 Hyp71 Hyp72 Hyp73 Hyp74 Hyp75 Hyp76 Hyp77 Hyp78 Hyp79 Hyp80 Hyp81 Hyp82 Hyp83 Hyp84 Hyp85 Hyp86 Hyp87 Hyp88 Hyp89 Hyp90 Hyp91 Hyp92 Hyp93 Hyp94 Hyp95 Hyp96 Hyp97 Hyp98 Hyp99 Hyp100 Hyp101 Hyp102 Hyp103 Hyp104 Hyp105 Hyp106 Hyp107 Hyp108 Hyp109 Hyp110 Hyp111 Hyp112 Hyp113 Hyp114 Hyp115 Hyp116 Hyp117 Hyp118 Hyp119 Hyp120 Hyp121 Hyp122 Hyp123 Hyp124 Hyp125 Hyp126 Hyp127 Hyp128 Hyp129 Hyp130 Hyp131 Hyp132 Hyp133 Hyp134 H3 A B T3 H2 C T2 H1 T1 Z X1 X2 Y2 Y3 I Q S H.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_thm_2000_p6_aux.thm_2000_p6_aux adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

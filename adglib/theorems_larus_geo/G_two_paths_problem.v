@@ -27,9 +27,15 @@ Theorem two_paths_problem :
   forall (A B C P Q S T : Point),
   fullAngle A B A C =A= fullAngle P Q P S ->
   fullAngle A B B C =A= fullAngle P Q Q T ->
+  not_equal A B ->
+  not_equal A C ->
+  not_equal P Q ->
+  not_equal P S ->
+  not_equal B C ->
+  not_equal Q T ->
   fullAngle A C B C =A= fullAngle P S Q T.
 Proof using All.
-intros A B C P Q S T Hyp0 Hyp1.
+intros A B C P Q S T Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7.
 assert (s1 : fullAngle A C B C =A= fullAngleLines (direction A C) (direction B C))
   by exact (fang_intro A C B C).
 assert (s2 : fullAngle A B A C =A= fullAngleLines (direction A B) (direction A C))

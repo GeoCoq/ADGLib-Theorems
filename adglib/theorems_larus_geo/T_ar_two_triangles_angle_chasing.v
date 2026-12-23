@@ -69,9 +69,13 @@ Theorem ar_two_triangles_angle_chasing :
   lineAngleDegrees 30 A B A C ->
   lineAngleDegrees 150 A B B C ->
   lineAngleDegrees 20 A C A D ->
+  A <> B ->
+  A <> C ->
+  B <> C ->
+  A <> D ->
   lineAngleDegrees 100 A D B C.
 Proof.
-intros A B C D Hyp0 Hyp1 Hyp2.
+intros A B C D Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -93,14 +97,22 @@ cut (forall (A B C D : Point),
   fullAngle A B A C =A= deg_30 ->
   fullAngle A B B C =A= deg_150 ->
   fullAngle A C A D =A= deg_20 ->
+  not_equal A B ->
+  not_equal A C ->
+  not_equal B C ->
+  not_equal A D ->
   fullAngle A D B C =A= deg_100).
 { intro hm0.
   pose proof (hm0 (pt A) (pt B) (pt C) (pt D)
     (proj2 (proj2 Hyp0))
     (proj2 (proj2 Hyp1))
-    (proj2 (proj2 Hyp2))) as hm.
+    (proj2 (proj2 Hyp2))
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A B) Hyp3)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A C) Hyp4)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B C) Hyp5)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A D) Hyp6)) as hm.
   exact (proj2 (hk 10%nat eq_refl A D B C) (conj (proj1 (proj2 Hyp2)) (conj (proj1 (proj2 Hyp1)) hm))). }
-clear Hyp0 Hyp1 Hyp2 A B C D.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 A B C D.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_ar_two_triangles_angle_chasing.ar_two_triangles_angle_chasing adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

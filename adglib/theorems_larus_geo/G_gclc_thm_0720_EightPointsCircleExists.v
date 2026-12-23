@@ -66,9 +66,10 @@ assert (s15 : fullAngleLines (direction A_2 A_1) (direction A_2 C_1) =A= fullAng
   by exact (fullAngleLines_morphism _ _ _ _ (reflexivity _) s14).
 assert (s16 : fullAngleLines (direction A_1 A_2) (direction A_2 C_1) =A= fullAngleLines (direction A_2 A_1) (direction C D))
   by exact (transitivity s8 s15).
-destruct (foot_elim A_2 A_1 C D Hyp2 s5 Hyp3) as [s17_1 s17_2].
+assert (s17 : perpendicular A_2 A_1 C D)
+  by exact (foot_elim A_2 A_1 C D Hyp2 s5 Hyp3).
 assert (s18 : fullAngleLines (direction A_2 A_1) (direction C D) =A= deg_90)
-  by exact (perp_elim A_2 A_1 C D s17_2).
+  by exact (perp_elim A_2 A_1 C D s17).
 assert (s19 : fullAngleLines (direction A_1 A_2) (direction A_2 C_1) =A= deg_90)
   by exact (transitivity s16 s18).
 assert (s20 : perpendicular A_1 A_2 A_2 C_1)

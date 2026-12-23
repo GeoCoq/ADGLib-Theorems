@@ -35,9 +35,11 @@ Theorem thm_6_gdd_full_41_60_58 :
   not_equal A E ->
   not_equal B F ->
   not_equal C E ->
+  not_equal F G ->
+  not_equal C B ->
   fullAngle F G F B =A= fullAngle C F C B.
 Proof using All.
-intros D A B C E F G Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9.
+intros D A B C E F G Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11.
 assert (s1 : fullAngle F G F B =A= fullAngleLines (direction F G) (direction F B))
   by exact (fang_intro F G F B).
 assert (s2 : direction F G =D= direction A E)

@@ -62,9 +62,15 @@ Theorem two_paths_problem :
   forall (A B C P Q S T : Tpoint),
   equalLineAngles A B A C P Q P S ->
   equalLineAngles A B B C P Q Q T ->
+  A <> B ->
+  A <> C ->
+  P <> Q ->
+  P <> S ->
+  B <> C ->
+  Q <> T ->
   equalLineAngles A C B C P S Q T.
 Proof.
-intros A B C P Q S T Hyp0 Hyp1.
+intros A B C P Q S T Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -81,13 +87,25 @@ destruct (ADGlib_constants_from_GeoCoq s0 u1 u2 og u Hu) as [adg_c adg_c2].
 cut (forall (A B C P Q S T : Point),
   fullAngle A B A C =A= fullAngle P Q P S ->
   fullAngle A B B C =A= fullAngle P Q Q T ->
+  not_equal A B ->
+  not_equal A C ->
+  not_equal P Q ->
+  not_equal P S ->
+  not_equal B C ->
+  not_equal Q T ->
   fullAngle A C B C =A= fullAngle P S Q T).
 { intro hm0.
   pose proof (hm0 (pt A) (pt B) (pt C) (pt P) (pt Q) (pt S) (pt T)
     (proj2 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og A B A C P Q P S (proj1 Hyp0) (proj1 (proj2 Hyp0)) (proj1 (proj2 (proj2 Hyp0))) (proj1 (proj2 (proj2 (proj2 Hyp0))))) Hyp0)
-    (proj2 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og A B B C P Q Q T (proj1 Hyp0) (proj1 (proj2 Hyp1)) (proj1 (proj2 (proj2 Hyp0))) (proj1 (proj2 (proj2 (proj2 Hyp1))))) Hyp1)) as hm.
+    (proj2 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og A B B C P Q Q T (proj1 Hyp0) (proj1 (proj2 Hyp1)) (proj1 (proj2 (proj2 Hyp0))) (proj1 (proj2 (proj2 (proj2 Hyp1))))) Hyp1)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A B) Hyp2)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A C) Hyp3)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og P Q) Hyp4)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og P S) Hyp5)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B C) Hyp6)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og Q T) Hyp7)) as hm.
   exact (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og A C B C P S Q T (proj1 (proj2 Hyp0)) (proj1 (proj2 Hyp1)) (proj1 (proj2 (proj2 (proj2 Hyp0)))) (proj1 (proj2 (proj2 (proj2 Hyp1))))) hm). }
-clear Hyp0 Hyp1 A B C P Q S T.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 A B C P Q S T.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_two_paths_problem.two_paths_problem adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

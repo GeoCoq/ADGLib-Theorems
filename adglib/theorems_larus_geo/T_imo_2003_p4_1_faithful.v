@@ -69,9 +69,16 @@ Theorem imo_2003_p4_1_faithful :
   equalLineAngles B A B X B X B C ->
   between A X C ->
   congruent P Q Q R ->
-  (D <> A -> D <> X -> D <> X -> D <> C -> equalLineAngles D A D X D X D C).
+  B <> C ->
+  C <> A ->
+  A <> B ->
+  B <> X ->
+  D <> A ->
+  D <> X ->
+  D <> C ->
+  equalLineAngles D A D X D X D C.
 Proof.
-intros A B C D P Q R X Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8.
+intros A B C D P Q R X Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -95,6 +102,13 @@ cut (forall (A B C D P Q R X : Point),
   fullAngle B A B X =A= fullAngle B X B C ->
   adg_between A X C ->
   adg_congruent P Q Q R ->
+  not_equal B C ->
+  not_equal C A ->
+  not_equal A B ->
+  not_equal B X ->
+  not_equal D A ->
+  not_equal D X ->
+  not_equal D C ->
   fullAngle D A D X =A= fullAngle D X D C).
 { intro hm0.
   pose proof (hm0 (pt A) (pt B) (pt C) (pt D) (pt P) (pt Q) (pt R) (pt X)
@@ -106,9 +120,16 @@ cut (forall (A B C D P Q R X : Point),
     (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og ADGlib.ADGlib_model.footT R D A B) Hyp5)
     (proj2 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og B A B X B X B C (proj1 Hyp6) (proj1 (proj2 Hyp6)) (proj1 (proj2 Hyp6)) (proj1 (proj2 (proj2 (proj2 Hyp6))))) Hyp6)
     (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og between A X C) Hyp7)
-    (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og congruent P Q Q R) Hyp8)) as hm.
-  exact (fun g0_0 g0_1 g0_2 g0_3 => (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og D A D X D X D C g0_0 g0_1 g0_2 g0_3) hm)). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 A B C D P Q R X.
+    (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og congruent P Q Q R) Hyp8)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B C) Hyp9)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C A) Hyp10)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A B) Hyp11)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B X) Hyp12)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og D A) Hyp13)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og D X) Hyp14)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og D C) Hyp15)) as hm.
+  exact (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og D A D X D X D C Hyp13 Hyp14 Hyp14 Hyp15) hm). }
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 A B C D P Q R X.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_imo_2003_p4_1_faithful.imo_2003_p4_1_faithful adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

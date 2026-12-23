@@ -72,9 +72,12 @@ Theorem thm_7_book_00ee_09_e066_03 :
   A <> B ->
   A <> D ->
   C <> D ->
-  (F <> B -> F <> C -> equalLineAngles F B F E F E F C).
+  F <> B ->
+  F <> E ->
+  F <> C ->
+  equalLineAngles F B F E F E F C.
 Proof.
-intros A B C D E F Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11.
+intros A B C D E F Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -101,6 +104,9 @@ cut (forall (A B C D E F : Point),
   not_equal A B ->
   not_equal A D ->
   not_equal C D ->
+  not_equal F B ->
+  not_equal F E ->
+  not_equal F C ->
   fullAngle F B F E =A= fullAngle F E F C).
 { intro hm0.
   pose proof (hm0 (pt A) (pt B) (pt C) (pt D) (pt E) (pt F)
@@ -115,9 +121,12 @@ cut (forall (A B C D E F : Point),
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og E B) Hyp8)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A B) Hyp9)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A D) Hyp10)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C D) Hyp11)) as hm.
-  exact (fun g0_0 g0_3 => (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og F B F E F E F C g0_0 (not_eq_sym (proj1 (proj2 (proj2 (not_col_distincts A E F Hyp6))))) (not_eq_sym (proj1 (proj2 (proj2 (not_col_distincts A E F Hyp6))))) g0_3) hm)). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 A B C D E F.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C D) Hyp11)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og F B) Hyp12)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og F E) Hyp13)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og F C) Hyp14)) as hm.
+  exact (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og F B F E F E F C Hyp12 (not_eq_sym (proj1 (proj2 (proj2 (not_col_distincts A E F Hyp6))))) (not_eq_sym (proj1 (proj2 (proj2 (not_col_distincts A E F Hyp6))))) Hyp14) hm). }
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 A B C D E F.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_thm_7_Book_00EE_09_E066_03.thm_7_book_00ee_09_e066_03 adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

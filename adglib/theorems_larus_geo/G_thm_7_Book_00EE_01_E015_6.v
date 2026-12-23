@@ -4,7 +4,7 @@
     (TPTP-ADGlib).  Each step is a step of Larus/geo: an axiom of ADGlib
     (a field of the classes of ADGlib split by geometry) applied to terms and to earlier facts, or an
     equality step (symmetry, transitivity, substitution: the morphisms of
-    [ADGlib_equality]).  108 steps. *)
+    [ADGlib_equality]).  106 steps. *)
 
 From ADGlib Require Import ADGlib_signature.
 From ADGlib Require Import ADGlib_neutral ADGlib_neutral_2D ADGlib_euclidean ADGlib_euclidean_2D.
@@ -39,9 +39,11 @@ Theorem thm_7_book_00ee_01_e015_6 :
   not_equal A B ->
   not_equal A C ->
   not_equal B C ->
+  not_equal C E ->
+  not_equal G B ->
   parallel C E G B.
 Proof using All.
-intros D A C E B F G Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13.
+intros D A C E B F G Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15.
 assert (s1 : collinear A D C)
   by exact (coll_of_mid A D C Hyp0).
 assert (s2 : collinear D D C)
@@ -250,15 +252,11 @@ assert (s103 : signedRatio E F F G =N= one)
   by exact (vec_sr_one E F F G s102 Hyp10).
 assert (s104 : midpoint F E G)
   by exact (sr_midpoint_converse F E G s103 Hyp10).
-assert (s105 : not_equal C E)
-  by exact (diff_of_ncoll_1 C E D s7).
-assert (s106 : not_collinear B F G)
-  by exact (ncoll_of_sor_1 B F G C E D Hyp5).
-assert (s107 : not_equal B G)
-  by exact (diff_of_ncoll_2 B F G s106).
-assert (s108 : parallel C E G B)
-  by exact (para_of_bisect_diags F C B E G Hyp2 s104 s105 s107).
-exact s108.
+assert (s105 : not_equal B G)
+  by exact (diff_perm G B Hyp15).
+assert (s106 : parallel C E G B)
+  by exact (para_of_bisect_diags F C B E G Hyp2 s104 Hyp14 s105).
+exact s106.
 Qed.
 
 End thm_7_book_00ee_01_e015_6.

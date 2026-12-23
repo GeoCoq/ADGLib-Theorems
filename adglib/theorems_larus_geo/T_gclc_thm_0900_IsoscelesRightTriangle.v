@@ -89,9 +89,10 @@ Theorem gclc_thm_0900_isoscelesrighttriangle :
   E <> D ->
   D <> K ->
   L <> K ->
+  B <> E ->
   midpoint L K A.
 Proof.
-intros B C A B1 E D L K Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 Hyp24 Hyp25 Hyp26 Hyp27 Hyp28.
+intros B C A B1 E D L K Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 Hyp24 Hyp25 Hyp26 Hyp27 Hyp28 Hyp29.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -135,6 +136,7 @@ cut (forall (B C A B1 E D L K : Point),
   not_equal E D ->
   not_equal D K ->
   not_equal L K ->
+  not_equal B E ->
   adg_midpoint L K A).
 { intro hm0.
   pose proof (hm0 (pt B) (pt C) (pt A) (pt B1) (pt E) (pt D) (pt L) (pt K)
@@ -166,9 +168,10 @@ cut (forall (B C A B1 E D L K : Point),
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B1 D) Hyp25)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og E D) Hyp26)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og D K) Hyp27)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og L K) Hyp28)) as hm.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og L K) Hyp28)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B E) Hyp29)) as hm.
   exact (proj1 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og midpoint L K A) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 Hyp24 Hyp25 Hyp26 Hyp27 Hyp28 B C A B1 E D L K.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 Hyp19 Hyp20 Hyp21 Hyp22 Hyp23 Hyp24 Hyp25 Hyp26 Hyp27 Hyp28 Hyp29 B C A B1 E D L K.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_gclc_thm_0900_IsoscelesRightTriangle.gclc_thm_0900_isoscelesrighttriangle adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

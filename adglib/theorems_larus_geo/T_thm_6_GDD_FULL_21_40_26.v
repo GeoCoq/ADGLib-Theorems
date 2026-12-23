@@ -74,9 +74,11 @@ Theorem thm_6_gdd_full_21_40_26 :
   OC <> OA ->
   OC <> OB ->
   OA <> OB ->
+  B <> C ->
+  A <> C ->
   (similarTriangles A B C OA OB OC /\ eqo A B C OA OB OC).
 Proof.
-intros H A B C OC OA OB Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13.
+intros H A B C OC OA OB Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -105,6 +107,8 @@ cut (forall (H A B C OC OA OB : Point),
   not_equal OC OA ->
   not_equal OC OB ->
   not_equal OA OB ->
+  not_equal B C ->
+  not_equal A C ->
   similarTrianglesDirectly A B C OA OB OC).
 { intro hm0.
   pose proof (hm0 (pt H) (pt A) (pt B) (pt C) (pt OC) (pt OA) (pt OB)
@@ -121,9 +125,11 @@ cut (forall (H A B C OC OA OB : Point),
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B H) Hyp10)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og OC OA) Hyp11)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og OC OB) Hyp12)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og OA OB) Hyp13)) as hm.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og OA OB) Hyp13)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og B C) Hyp14)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A C) Hyp15)) as hm.
   exact (proj1 (ADGlib.ADGlib_model.lift6_pt s0 u1 u2 og similarTrianglesDirect A B C OA OB OC) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 H A B C OC OA OB.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 H A B C OC OA OB.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_thm_6_GDD_FULL_21_40_26.thm_6_gdd_full_21_40_26 adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

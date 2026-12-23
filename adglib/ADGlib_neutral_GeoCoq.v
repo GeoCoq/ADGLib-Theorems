@@ -585,11 +585,11 @@ Qed.
 
 Lemma foot_elim_proof :
   forall (X Y U Z : Point),
-  foot X Y U Z -> not_equal X Y -> not_equal U Z -> collinear X U Z /\ perpendicular X Y U Z.
+  foot X Y U Z -> not_equal X Y -> not_equal U Z -> perpendicular X Y U Z.
 Proof.
 prep.
 first [ solve [ unshelve (match goal with Hf : footT _ _ _ _ |- _ => destruct Hf as [? [? [?|?]]] end;
-[contradiction|split; assumption]); try exact tt; try assumption ] | point_auto ].
+[contradiction|assumption]); try exact tt; try assumption ] | point_auto ].
 Unshelve. all: first [ exact tt | assumption ].
 Qed.
 

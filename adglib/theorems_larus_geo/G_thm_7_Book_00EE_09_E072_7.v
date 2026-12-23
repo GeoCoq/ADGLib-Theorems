@@ -36,9 +36,11 @@ Theorem thm_7_book_00ee_09_e072_7 :
   not_equal C D ->
   not_equal D E ->
   not_equal D F ->
+  not_equal B A ->
+  not_equal C A ->
   fullAngle D B D E =A= fullAngle D F D C.
 Proof using All.
-intros B C D A E F Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10.
+intros B C D A E F Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12.
 assert (s1 : fullAngle D B D E =A= fullAngleLines (direction D B) (direction D E))
   by exact (fang_intro D B D E).
 assert (s2 : collinear B B D)
@@ -179,9 +181,10 @@ assert (s69 : direction D F =D= direction F D)
   by exact (symmetry s68).
 assert (s70 : fullAngleLines (direction D F) (direction B C) =A= fullAngleLines (direction F D) (direction B C))
   by exact (fullAngleLines_morphism _ _ _ _ s69 (reflexivity _)).
-destruct (foot_elim F D B C Hyp3 s67 Hyp6) as [s71_1 s71_2].
+assert (s71 : perpendicular F D B C)
+  by exact (foot_elim F D B C Hyp3 s67 Hyp6).
 assert (s72 : fullAngleLines (direction F D) (direction B C) =A= deg_90)
-  by exact (perp_elim F D B C s71_2).
+  by exact (perp_elim F D B C s71).
 assert (s73 : plus deg_0 deg_90 =A= deg_90)
   by exact d0_plus_d90.
 assert (s74 : deg_90 =A= plus deg_0 deg_90)

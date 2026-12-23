@@ -500,11 +500,11 @@ Qed.
 
 Lemma foot_elim :
   forall (X Y U Z : Point),
-  foot X Y U Z -> not_equal X Y -> not_equal U Z -> collinear X U Z /\ perpendicular X Y U Z.
+  foot X Y U Z -> not_equal X Y -> not_equal U Z -> perpendicular X Y U Z.
 Proof.
 prep.
 match goal with Hf : footT _ _ _ _ |- _ => destruct Hf as [? [? [?|?]]] end;
-[contradiction|split; assumption].
+[contradiction|assumption].
 Qed.
 
 Lemma cyc_intro_1 :

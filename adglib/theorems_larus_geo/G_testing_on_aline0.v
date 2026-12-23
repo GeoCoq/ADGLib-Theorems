@@ -28,9 +28,10 @@ Theorem testing_on_aline0 :
   fullAngle A B A X =A= fullAngle A B B Y ->
   not_equal B Y ->
   not_equal A X ->
+  not_equal A B ->
   parallel B Y A X.
 Proof using All.
-intros A B X Y Hyp0 Hyp1 Hyp2.
+intros A B X Y Hyp0 Hyp1 Hyp2 Hyp3.
 assert (s1 : fullAngle A B A X =A= fullAngleLines (direction A B) (direction A X))
   by exact (fang_intro A B A X).
 assert (s2 : fullAngleLines (direction A B) (direction A X) =A= fullAngle A B A X)

@@ -78,9 +78,10 @@ Theorem imo_2002_p2_1_faithful :
   collinear J A C ->
   O <> J ->
   A <> D ->
-  (E <> J -> E <> J -> equalLineAngles E C E J E J E F).
+  E <> J ->
+  equalLineAngles E C E J E J E F.
 Proof.
-intros B C O A E F D J Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17.
+intros B C O A E F D J Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -113,6 +114,7 @@ cut (forall (B C O A E F D J : Point),
   adg_collinear J A C ->
   not_equal O J ->
   not_equal A D ->
+  not_equal E J ->
   fullAngle E C E J =A= fullAngle E J E F).
 { intro hm0.
   pose proof (hm0 (pt B) (pt C) (pt O) (pt A) (pt E) (pt F) (pt D) (pt J)
@@ -133,9 +135,10 @@ cut (forall (B C O A E F D J : Point),
     (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og parallel O J A D) Hyp14)
     (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og collinear J A C) Hyp15)
     (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og O J) Hyp16)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A D) Hyp17)) as hm.
-  exact (fun g0_1 g0_2 => (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og E C E J E J E F (not_eq_sym Hyp9) g0_1 g0_2 Hyp8) hm)). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 B C O A E F D J.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A D) Hyp17)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og E J) Hyp18)) as hm.
+  exact (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og E C E J E J E F (not_eq_sym Hyp9) Hyp18 Hyp18 Hyp8) hm). }
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 Hyp10 Hyp11 Hyp12 Hyp13 Hyp14 Hyp15 Hyp16 Hyp17 Hyp18 B C O A E F D J.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_imo_2002_p2_1_faithful.imo_2002_p2_1_faithful adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

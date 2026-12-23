@@ -66,9 +66,13 @@ Theorem gclc_thm_0750_inscribedquadrilateral :
   ~ collinear A B C ->
   ~ collinear A B D ->
   A <> O ->
+  C <> A ->
+  C <> B ->
+  D <> A ->
+  D <> B ->
   equalLineAngles C A C B D A D B.
 Proof.
-intros O A B C D Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5.
+intros O A B C D Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9.
 (* A grid, and the model of ADGlib built from its coordinates. *)
 destruct exists_grid_spec as [s0 [u1 [u2 og]]].
 pose (pt := ADGlib.ADGlib_model.pt s0 u1 u2 og).
@@ -89,6 +93,10 @@ cut (forall (O A B C D : Point),
   not_collinear A B C ->
   not_collinear A B D ->
   not_equal A O ->
+  not_equal C A ->
+  not_equal C B ->
+  not_equal D A ->
+  not_equal D B ->
   fullAngle C A C B =A= fullAngle D A D B).
 { intro hm0.
   pose proof (hm0 (pt O) (pt A) (pt B) (pt C) (pt D)
@@ -97,9 +105,13 @@ cut (forall (O A B C D : Point),
     (proj2 (ADGlib.ADGlib_model.lift4_pt s0 u1 u2 og congruent O D O A) Hyp2)
     (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og (fun A B C => ~ collinear A B C) A B C) Hyp3)
     (proj2 (ADGlib.ADGlib_model.lift3_pt s0 u1 u2 og (fun A B C => ~ collinear A B C) A B D) Hyp4)
-    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A O) Hyp5)) as hm.
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og A O) Hyp5)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C A) Hyp6)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og C B) Hyp7)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og D A) Hyp8)
+    (proj2 (ADGlib.ADGlib_bridges.pt_neq_iff s0 u1 u2 og D B) Hyp9)) as hm.
   exact (proj1 (ADGlib.ADGlib_bridges.fal_equalLineAngles s0 u1 u2 og C A C B D A D B (not_eq_sym (proj2 (proj2 (proj2 (not_col_distincts A B C Hyp3))))) (not_eq_sym (proj1 (proj2 (proj2 (not_col_distincts A B C Hyp3))))) (not_eq_sym (proj2 (proj2 (proj2 (not_col_distincts A B D Hyp4))))) (not_eq_sym (proj1 (proj2 (proj2 (not_col_distincts A B D Hyp4)))))) hm). }
-clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 O A B C D.
+clear Hyp0 Hyp1 Hyp2 Hyp3 Hyp4 Hyp5 Hyp6 Hyp7 Hyp8 Hyp9 O A B C D.
 (* The theorem over the type classes of ADGlib, proved by Larus/geo. *)
 exact (@ADGlib.theorems_larus_geo.G_gclc_thm_0750_InscribedQuadrilateral.gclc_thm_0750_inscribedquadrilateral adg_m adg_e adg_n adg_np adg_n2 adg_n2p adg_u adg_up adg_u2 adg_s adg_c adg_c2).
 Qed.

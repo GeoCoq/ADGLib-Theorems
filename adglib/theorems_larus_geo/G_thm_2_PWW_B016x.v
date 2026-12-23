@@ -4,7 +4,7 @@
     (TPTP-ADGlib).  Each step is a step of Larus/geo: an axiom of ADGlib
     (a field of the classes of ADGlib split by geometry) applied to terms and to earlier facts, or an
     equality step (symmetry, transitivity, substitution: the morphisms of
-    [ADGlib_equality]).  575 steps. *)
+    [ADGlib_equality]).  576 steps. *)
 
 From ADGlib Require Import ADGlib_signature.
 From ADGlib Require Import ADGlib_neutral ADGlib_neutral_2D ADGlib_euclidean ADGlib_euclidean_2D.
@@ -1118,79 +1118,81 @@ assert (s538 : fullAngleLines (direction D G) (direction D B) =A= fullAngleLines
   by exact (transitivity s537 s536).
 assert (s539 : between C D B)
   by exact (bet_of_mid C B D s20 s31).
-assert (s540 : sameOrientation D G C B D F)
-  by exact (sor_perm_1 C D G B D F s14).
-assert (s541 : not_collinear D G C)
-  by exact (ncoll_of_sor_1 D G C B D F s540).
-assert (s542 : not_collinear G D C)
-  by exact (ncoll_perm_1 D G C s541).
-assert (s543 : sameOrientation G D B D G C)
-  by exact (sor_of_opposite_side C D B G D s539 s480 s542).
-assert (s544 : sameOrientation C D G D F B)
-  by exact (sor_perm_3 D F B C D G s337).
-assert (s545 : sameOrientation D G C D F B)
-  by exact (sor_perm_1 C D G D F B s544).
-assert (s546 : collinear C F C)
-  by exact (coll_perm_1 C C F s30).
-assert (s547 : not_collinear D F C)
-  by exact (ncoll_lines_meet_once C B C F C D s203 s546 s109 s16 s55 s12).
-assert (s548 : sameOrientation D F B F D C)
-  by exact (sor_of_opposite_side C D B D F s539 s22 s547).
-assert (s549 : sameOrientation D G C F D C)
-  by exact (sor_trans D G C D F B F D C s545 s548).
-assert (s550 : sameOrientation G D B F D C)
-  by exact (sor_trans G D B D G C F D C s543 s549).
-assert (s551 : collinear G G C)
-  by exact (coll_triv G C).
-assert (s552 : sameOrientation B G C B C F)
+assert (s540 : collinear C C G)
+  by exact (coll_triv C G).
+assert (s541 : collinear C G C)
+  by exact (coll_perm_1 C C G s540).
+assert (s542 : sameOrientation B G C B C F)
   by exact (sor_perm_3 B C F B G C Hyp6).
-assert (s553 : not_collinear B G C)
-  by exact (ncoll_of_sor_1 B G C B C F s552).
-assert (s554 : not_equal G B)
-  by exact (diff_off_line G B G C s551 s553).
-assert (s555 : not_equal C F)
+assert (s543 : not_collinear B G C)
+  by exact (ncoll_of_sor_1 B G C B C F s542).
+assert (s544 : not_collinear D G C)
+  by exact (ncoll_lines_meet_once C B C G C D s203 s541 s109 s16 s543 s12).
+assert (s545 : not_collinear G D C)
+  by exact (ncoll_perm_1 D G C s544).
+assert (s546 : sameOrientation G D B D G C)
+  by exact (sor_of_opposite_side C D B G D s539 s480 s545).
+assert (s547 : sameOrientation C D G D F B)
+  by exact (sor_perm_3 D F B C D G s337).
+assert (s548 : sameOrientation D G C D F B)
+  by exact (sor_perm_1 C D G D F B s547).
+assert (s549 : collinear C F C)
+  by exact (coll_perm_1 C C F s30).
+assert (s550 : not_collinear D F C)
+  by exact (ncoll_lines_meet_once C B C F C D s203 s549 s109 s16 s55 s12).
+assert (s551 : sameOrientation D F B F D C)
+  by exact (sor_of_opposite_side C D B D F s539 s22 s550).
+assert (s552 : sameOrientation D G C F D C)
+  by exact (sor_trans D G C D F B F D C s548 s551).
+assert (s553 : sameOrientation G D B F D C)
+  by exact (sor_trans G D B D G C F D C s546 s552).
+assert (s554 : collinear G G C)
+  by exact (coll_triv G C).
+assert (s555 : not_equal G B)
+  by exact (diff_off_line G B G C s554 s543).
+assert (s556 : not_equal C F)
   by exact (diff_of_ncoll_3 B C F s11).
-assert (s556 : not_equal F C)
-  by exact (diff_perm C F s555).
-assert (s557 : similarTrianglesDirectly G D B F D C)
-  by exact (simd_of_sas D G B D F C s479 s538 s550 s482 s554 s24 s181 s556 s16).
-assert (s558 : similarTrianglesDirectly D B G D C F)
-  by exact (simd_perm_2 G D B F D C s557).
-assert (s559 : not_equal B G)
-  by exact (diff_of_ncoll_1 B G C s553).
-assert (s560 : ratio (length B D) (length B G) =N= ratio (length C D) (length C F))
-  by exact (simd_prop_4 D B G D C F s558 s24 s419 s559 s16 s180 s555).
-assert (s561 : length D B =N= length C D)
+assert (s557 : not_equal F C)
+  by exact (diff_perm C F s556).
+assert (s558 : similarTrianglesDirectly G D B F D C)
+  by exact (simd_of_sas D G B D F C s479 s538 s553 s482 s555 s24 s181 s557 s16).
+assert (s559 : similarTrianglesDirectly D B G D C F)
+  by exact (simd_perm_2 G D B F D C s558).
+assert (s560 : not_equal B G)
+  by exact (diff_of_ncoll_1 B G C s543).
+assert (s561 : ratio (length B D) (length B G) =N= ratio (length C D) (length C F))
+  by exact (simd_prop_4 D B G D C F s559 s24 s419 s560 s16 s180 s556).
+assert (s562 : length D B =N= length C D)
   by exact (transitivity s247 s443).
-assert (s562 : ratio (length D B) (length C F) =N= ratio (length C D) (length C F))
-  by exact (ratio_morphism _ _ _ _ s561 (reflexivity _)).
-assert (s563 : ratio (length C D) (length C F) =N= ratio (length D B) (length C F))
-  by exact (symmetry s562).
-assert (s564 : ratio (length D B) (length B G) =N= ratio (length C D) (length C F))
-  by exact (transitivity s2 s560).
-assert (s565 : ratio (length D B) (length B G) =N= ratio (length D B) (length C F))
-  by exact (transitivity s564 s563).
-assert (s566 : nonzero (length B G))
-  by exact (nz_intro B G s559).
-assert (s567 : ratio (length D B) (length D B) =N= ratio (length B G) (length C F))
-  by exact (ratio_swap_means D B B G D B C F s565 s566 s144).
-assert (s568 : ratio (length B G) (length C F) =N= ratio (length D B) (length D B))
-  by exact (symmetry s567).
-assert (s569 : ratio (length D B) (length D B) =N= one)
+assert (s563 : ratio (length D B) (length C F) =N= ratio (length C D) (length C F))
+  by exact (ratio_morphism _ _ _ _ s562 (reflexivity _)).
+assert (s564 : ratio (length C D) (length C F) =N= ratio (length D B) (length C F))
+  by exact (symmetry s563).
+assert (s565 : ratio (length D B) (length B G) =N= ratio (length C D) (length C F))
+  by exact (transitivity s2 s561).
+assert (s566 : ratio (length D B) (length B G) =N= ratio (length D B) (length C F))
+  by exact (transitivity s565 s564).
+assert (s567 : nonzero (length B G))
+  by exact (nz_intro B G s560).
+assert (s568 : ratio (length D B) (length D B) =N= ratio (length B G) (length C F))
+  by exact (ratio_swap_means D B B G D B C F s566 s567 s144).
+assert (s569 : ratio (length B G) (length C F) =N= ratio (length D B) (length D B))
+  by exact (symmetry s568).
+assert (s570 : ratio (length D B) (length D B) =N= one)
   by exact (ratio_self D B).
-assert (s570 : ratio (length B G) (length C F) =N= one)
-  by exact (transitivity s568 s569).
-assert (s571 : length B G =N= length C F)
-  by exact (ratio_one B G C F s570).
-assert (s572 : length C F =N= length B G)
-  by exact (symmetry s571).
-assert (s573 : length B G =N= length G B)
+assert (s571 : ratio (length B G) (length C F) =N= one)
+  by exact (transitivity s569 s570).
+assert (s572 : length B G =N= length C F)
+  by exact (ratio_one B G C F s571).
+assert (s573 : length C F =N= length B G)
+  by exact (symmetry s572).
+assert (s574 : length B G =N= length G B)
   by exact (len_perm B G).
-assert (s574 : length C F =N= length G B)
-  by exact (transitivity s572 s573).
-assert (s575 : congruent C F G B)
-  by exact (len_elim C F G B s574).
-exact s575.
+assert (s575 : length C F =N= length G B)
+  by exact (transitivity s573 s574).
+assert (s576 : congruent C F G B)
+  by exact (len_elim C F G B s575).
+exact s576.
 Qed.
 
 End thm_2_pww_b016x.
