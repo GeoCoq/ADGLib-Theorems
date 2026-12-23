@@ -55,13 +55,13 @@ Definition unit_relations (m : nat) (n : nat -> nat) : bool :=
     k; otherwise deg_20 = 0, deg_30 is 30 degrees, or 90 degrees when G does
     not divide 30, and the others follow. *)
 Definition unit_index (G k : nat) : nat :=
-  let is l := existsb (Nat.eqb k) l in
+  let among l := existsb (Nat.eqb k) l in
   (if k mod G =? 0 then k / G
    else if 30 mod G =? 0 then
-     if is (10 :: 50 :: nil) then 30 / G
-     else if is (70 :: 110 :: 153 :: nil) then 90 / G
-     else if is (80 :: 100 :: nil) then 120 / G else 0
-   else if is (10 :: 30 :: 50 :: 70 :: 110 :: 150 :: 153 :: nil) then 90 / G else 0)%nat.
+     if among (10 :: 50 :: nil) then 30 / G
+     else if among (70 :: 110 :: 153 :: nil) then 90 / G
+     else if among (80 :: 100 :: nil) then 120 / G else 0
+   else if among (10 :: 30 :: 50 :: 70 :: 110 :: 150 :: 153 :: nil) then 90 / G else 0)%nat.
 
 Lemma unit_relations_check :
   forallb (fun G => unit_relations (90 / G) (unit_index G)) (1 :: 6 :: 9 :: 10 :: 15 :: 18 :: 30 :: 45 :: 90 :: nil)

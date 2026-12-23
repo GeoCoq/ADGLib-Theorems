@@ -22,8 +22,8 @@ See [adglib/README.md](adglib/README.md) for the lemmas and their models, and
 
 ## Installation
 
-The library needs Rocq 9.0 or later and the package `coq-geocoq-main` of GeoCoq (development version). With
-[opam](https://opam.ocaml.org), which also installs GeoCoq:
+The library needs Rocq 9.1 or later, version 9.1 or later of its standard library, and the package `coq-geocoq-main`
+of GeoCoq (development version). With [opam](https://opam.ocaml.org), which also installs GeoCoq:
 
 ```
 opam repo add rocq-released https://rocq-prover.org/opam/released
