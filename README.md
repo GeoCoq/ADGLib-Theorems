@@ -6,7 +6,7 @@ Theorems of plane geometry proved automatically and checked by [Rocq](https://ro
 
 - **The lemmas of ADGlib**, the TPTP library of the [ADG Foundation](https://github.com/ADG-Foundation/ADG-Lib), are
   proved from Tarski's axioms with [GeoCoq](https://github.com/GeoCoq/GeoCoq).
-- **660 theorems** of its
+- **661 theorems** of its
   [corpus](https://github.com/ADG-Foundation/ADG-Lib/tree/main/TPTP/ADGlib_corpus_v1) (from Java Geometry Expert,
   Newclid, GCLC, the IMO, etc.) are proved from these lemmas by the automated prover Larus/geo, the engine `geo` of
   [Larus](https://github.com/janicicpredrag/Larus), and its proofs are translated into Rocq.

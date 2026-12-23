@@ -10,7 +10,7 @@ license:      "GPL-3.0-or-later"
 synopsis:     "Theorems of plane geometry proved automatically, from Tarski's axioms"
 description: """
 The lemmas of ADGlib, the TPTP library of the ADG Foundation, proved in Rocq
-from Tarski's axioms with GeoCoq, and 660 theorems of plane geometry proved
+from Tarski's axioms with GeoCoq, and 661 theorems of plane geometry proved
 from these lemmas by the automated prover Larus/geo, whose proofs are checked
 by Rocq."""
 
